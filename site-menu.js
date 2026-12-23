@@ -11,13 +11,16 @@
     book: '<path d="M5 4h10a4 4 0 0 1 4 4v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>',
     scale: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/>',
     ask: '<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.9-1.1 1.7M12 16.4v.1"/>',
+    ear: '<path d="M4 15v-2a8 8 0 0 1 16 0v2"/><path d="M4 14.5h2.5v5H5a1 1 0 0 1-1-1zM20 14.5h-2.5v5H19a1 1 0 0 0 1-1z"/>',
     exam: '<path d="M8 4h8M7 5H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1"/><path d="M8.5 13l2.4 2.4 4.6-5"/>'
   };
+
+  var AUDIO = {"1": 19, "2": 20, "3": 13, "4": 19, "5": 19, "6": 20, "7": 26, "8": 23}; /* דקות לכל פרק מוקלט. נכתב על ידי build_page.py */
 
   var MENU = [
     { href: 'index.html', icon: 'home', color: '#141B2D', label: 'דף הבית' },
     { title: 'לומדים' },
-    { icon: 'film', color: '#2546D4', label: 'סרטים ואודיו', note: '8 פרקים עם קריינות', id: 'films', children: [
+    { icon: 'film', color: '#2546D4', label: 'סרטים', note: '8 פרקים עם קריינות', id: 'films', children: [
       { href: 'chapter1.html', n: 1, label: 'התקשרות, תכנון והערכת סיכונים', note: '210 · 300 · 315' },
       { href: 'chapter2.html', n: 2, label: 'סיכונים ומענה', note: '240 · 320 · 330 · 500' },
       { href: 'chapter3.html', n: 3, label: 'מהראיה אל המסקנה', note: '501 · 505 · 520 · 450' },
@@ -27,6 +30,7 @@
       { href: 'chapter7.html', n: 7, label: 'סקירה, בקרה פנימית, אתיקה ואיכות', note: '2410 · 910 · 911 · 200 · 220' },
       { href: 'chapter8.html', n: 8, label: 'חוק ורגולציה, לשכת שירות וסיכום', note: '250 · 402' }
     ] },
+    { href: 'listen.html', icon: 'ear', color: '#9D174D', label: 'פודקאסט', note: 'הפרקים להאזנה, גם במסך כבוי' },
     { href: 'not-in-exam.html', icon: 'book', color: '#1D4ED8', label: 'מה לא נכנס למבחן', note: 'דגשים מהחוקים והעמדות' },
     { href: 'independence.html', icon: 'scale', color: '#5B3FD1', label: 'אי תלות', note: 'ציבורית מול פרטית' },
     { title: 'מתרגלים' },
@@ -64,6 +68,7 @@
   '.sm-sub .sm-tx b{font-size:14.5px;font-weight:600}.sm-sub .sm-tx small{font-size:12.5px;font-variant-numeric:tabular-nums}' +
   '.sm-num{flex:none;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--c);background:var(--s)}' +
   '.sm-item[aria-current] .sm-num{background:var(--c);color:#fff}' +
+  '.sm-listen{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:14px;border:1px solid var(--active-border,rgba(20,27,45,.14));background:#fff;color:var(--active-accent,#141B2D);font:700 14px/1.2 Heebo,-apple-system,Arial,sans-serif;text-decoration:none}.sm-listen span{flex:1}.sm-listen small{font-size:13px;font-weight:500;color:#455066}' +
   '.sm-ready .topbar .nav-right{margin-inline-start:auto}' +
   /* מסך צר: בפרקים כפתור התפריט מחליף את כפתור הבית, כי דף הבית הוא השורה הראשונה בתפריט */
   '@media(max-width:1179px){html.sm-lock{overflow:hidden}.sm-ready .chapter-brand .home-link{display:none}}' +
@@ -105,6 +110,15 @@
     if (film) { btn.classList.add('sm-small'); film.insertBefore(btn, film.firstChild); }
     else if (top) { top.style.justifyContent = 'flex-start'; top.insertBefore(btn, top.firstChild); }
     else { btn.classList.add('sm-float'); body.appendChild(btn); }
+
+    /* בכל פרק מוקלט: שורה שפותחת את הפודקאסט באותה סצנה */
+    var ch = /^chapter(\d)$/.exec(here), chrome = document.querySelector('.top-chrome');
+    if (ch && AUDIO[ch[1]] && chrome) {
+      var a = document.createElement('a'); a.className = 'sm-listen'; a.href = 'listen.html#ch' + ch[1];
+      a.innerHTML = svg(ICON.ear, 19) + '<span>האזנה כפודקאסט</span><small>' + AUDIO[ch[1]] + ' דק׳</small>';
+      a.addEventListener('click', function () { var c = document.getElementById('sceneCounter'), s = c && parseInt(c.textContent, 10); if (s > 1) a.href = 'listen.html#ch' + ch[1] + '-' + s; });
+      chrome.insertBefore(a, chrome.children[1] || null);
+    }
 
     body.appendChild(back); body.appendChild(panel); body.classList.add('sm-ready');
 

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="פודקאסט ביקורת">
+<meta name="description" content="פרקי סרט הביקורת כהקלטות שמע, להאזנה גם כשהמסך כבוי">
+<link rel="apple-touch-icon" href="study-icon.png">
+<link rel="icon" href="study-icon.png">
+<title>פודקאסט · סרט הביקורת</title>
+<meta name="claude:search" content="Hebrew audio player for the chapters of an auditing study site. Pick a chapter, play, skip back or forward, change the speed, jump to a scene and continue from the last position. Looks like a podcast app: one large player card and a chapter list on a warm paper background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F6F5F1; --surface: #FFFFFF; --ink: #141B2D; --ink-soft: #455066; --ink-muted: #626D84;
+    --hairline: rgba(20, 27, 45, 0.08); --hairline-strong: rgba(20, 27, 45, 0.14);
+    --shadow-card: 0 18px 42px -20px rgba(20, 27, 45, 0.12), 0 2px 6px rgba(20, 27, 45, 0.04);
+    --c: #2546D4;
+  }
+  * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; min-height: 100vh; font: 16px/1.5 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  button, a { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid rgba(37, 70, 212, .45); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  .topbar { position: sticky; top: 0; z-index: 40; background: rgba(246, 245, 241, .9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid var(--hairline); padding-top: env(safe-area-inset-top); }
+  .topbar-inner { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; }
+  .brand { text-decoration: none; line-height: 1.2; }
+  .brand b { display: block; font-size: 16px; font-weight: 800; }
+  .brand small { font-size: 13px; color: var(--ink-muted); }
+
+  .page { max-width: 1040px; margin: 0 auto; padding: 20px 16px calc(48px + env(safe-area-inset-bottom)); display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .page { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; padding-top: 32px; } .player { position: sticky; top: 92px; } }
+
+  .player { background: var(--c); color: #fff; border-radius: 30px; padding: 24px 22px 20px; box-shadow: 0 28px 60px -28px var(--c); transition: background .3s; }
+  .player h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.15; font-weight: 900; text-wrap: balance; }
+  .player .num { font-weight: 700; }
+  .player .scene { margin: 0; min-height: 3em; font-size: 16px; }
+  .wave { display: flex; align-items: center; gap: 3px; height: 46px; margin: 14px 0 6px; direction: ltr; }
+  .wave i { flex: 1; border-radius: 3px; background: #fff; opacity: .3; }
+  .wave i.on { opacity: 1; }
+  .seek { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 32px; margin: 0; background: none; direction: ltr; cursor: pointer; }
+  .seek::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(to right, #fff var(--p, 0%), rgba(255,255,255,.32) var(--p, 0%)); }
+  .seek::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.28); }
+  .seek::-moz-range-track { height: 6px; border-radius: 6px; background: rgba(255,255,255,.32); }
+  .seek::-moz-range-progress { height: 6px; border-radius: 6px; background: #fff; }
+  .seek::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; }
+  .player :focus-visible { outline-color: #fff; }
+  .times { display: flex; justify-content: space-between; direction: ltr; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .ctrl { display: flex; align-items: center; justify-content: center; gap: 26px; direction: ltr; margin: 10px 0 18px; }
+  .ctrl button { border: 0; background: none; color: #fff; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; position: relative; }
+  .ctrl .go { width: 78px; height: 78px; background: #fff; color: var(--c); }
+  .ctrl .skip span { position: absolute; font-size: 13px; font-weight: 800; padding-top: 3px; }
+  .speeds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; direction: ltr; }
+  .speeds button { min-height: 44px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 14px; background: none; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .speeds [aria-pressed=true] { background: #fff; color: var(--c); border-color: #fff; }
+  .msg { margin: 14px 0 0; font-size: 15px; font-weight: 600; }
+
+  h2 { margin: 0 4px 10px; font-size: 20px; font-weight: 800; }
+  .list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--hairline); border-radius: 24px; box-shadow: var(--shadow-card); overflow: hidden; }
+  .list > li + li { border-top: 1px solid var(--hairline); }
+  .row { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 72px; padding: 11px 14px; border: 0; background: none; text-align: right; }
+  .row .n { flex: none; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-weight: 800; background: color-mix(in srgb, var(--k) 12%, #fff); color: var(--k); }
+  .row .t { flex: 1; }
+  .row b { display: block; font-size: 16px; line-height: 1.3; }
+  .row small { display: block; font-size: 14px; color: var(--ink-muted); }
+  .row .bar { display: block; height: 4px; margin-top: 6px; border-radius: 4px; background: var(--hairline-strong); overflow: hidden; }
+  .row .bar i { display: block; height: 100%; background: var(--k); }
+  .row .ic { flex: none; color: var(--k); }
+  [aria-current=true] > .row { background: color-mix(in srgb, var(--k) 7%, #fff); }
+  [aria-current=true] .n { background: var(--k); color: #fff; }
+  .wait .row { cursor: default; } .wait .n { background: var(--bg); color: var(--ink-muted); } .wait b { color: var(--ink-soft); }
+  .more { display: flex; gap: 4px; padding: 0 60px 10px 10px; }
+  .more button, .more a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: var(--k); font-size: 15px; font-weight: 700; text-decoration: none; }
+  .scenes { list-style: none; margin: 0; padding: 0 8px 10px; }
+  .scenes button { display: flex; gap: 10px; width: 100%; min-height: 46px; align-items: center; padding: 7px 10px; border: 0; border-radius: 12px; background: none; text-align: right; font-size: 15px; line-height: 1.35; }
+  .scenes span:first-child { flex: 1; } .scenes span:last-child { flex: none; color: var(--ink-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .scenes [aria-current] { background: color-mix(in srgb, var(--k) 12%, #fff); font-weight: 700; }
+  .scenes button:disabled { color: var(--ink-muted); cursor: default; }
+  .note { margin: 14px 6px 0; font-size: 14px; color: var(--ink-soft); }
+  @media (hover: hover) { button.row:hover, .scenes button:not(:disabled):hover, .more > :hover { background: #F6F5F1; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><b>סרט הביקורת</b><small>פודקאסט</small></a></div></header>
+<main class="page">
+  <section class="player" id="player" aria-label="נגן">
+    <div class="num" id="pNum"></div>
+    <h1 id="pTitle"></h1>
+    <p class="scene" id="pScene"></p>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="מיקום בפרק">
+    <div class="times"><span id="tNow">0:00</span><span id="tLeft"></span></div>
+    <div class="ctrl">
+      <button type="button" class="skip" id="back" aria-label="15 שניות אחורה"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5a7.5 7.5 0 1 0 3-6"/><path d="M8 2.8L7.2 6.8l4 .7"/></svg><span>15</span></button>
+      <button type="button" class="go" id="go" aria-label="נגן"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="goIcon" d=""/></svg></button>
+      <button type="button" class="skip" id="fwd" aria-label="30 שניות קדימה"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.5a7.5 7.5 0 1 1-3-6"/><path d="M16 2.8l.8 4-4 .7"/></svg><span>30</span></button>
+    </div>
+    <div class="speeds" id="speeds" role="group" aria-label="מהירות"></div>
+    <p class="msg" id="msg" role="status" hidden></p>
+  </section>
+  <section>
+    <h2>הפרקים</h2>
+    <ol class="list" id="list"></ol>
+    <p class="note">הקול ממוחשב. בסוף פרק מתחיל הפרק המוקלט הבא, והנגן זוכר איפה עצרת.</p>
+  </section>
+</main>
+<audio id="audio" preload="metadata"></audio>
+<script>
+{
+  /* נבנה אוטומטית על ידי build_page.py. לא לערוך כאן את הנתונים. */
+  const DATA = [
+{"n": 1, "title": "התקשרות, תכנון והערכת סיכונים", "color": "#2546D4", "scenes": [{"n": 1, "title": "שלושת שערי הפתיחה: מה חובה לבדוק לפני שמתחילים ביקורת", "start": 0.0}, {"n": 2, "title": "מכתב ההתקשרות: מה חייב להופיע בו ומה אסור להכניס", "start": 94.61}, {"n": 3, "title": "החתימה הכפולה, ביקורת חוזרת וחברות בנות: מתי אסור להתחיל", "start": 215.22}, {"n": 4, "title": "התכנון הכולל של הביקורת: איך בונים אסטרטגיה חכמה", "start": 329.91}, {"n": 5, "title": "תוכנית הביקורת, גבול התיאום עם ההנהלה, ותכנון מתמשך", "start": 431.13}, {"n": 6, "title": "שלושת נהלי הערכת הסיכונים ודיון החובה בצוות ההתקשרות", "start": 541.86}, {"n": 7, "title": "הבנת הגוף המבוקר וסביבתו: איך סיכון עסקי הופך לסיכון בדוח", "start": 647.58}, {"n": 8, "title": "חמשת מרכיבי הבקרה הפנימית, מערכות מידע, ותכנון מול יישום", "start": 763.26}, {"n": 9, "title": "מפת הסיכונים: רמת הדוחות הכספיים מול רמת המצגים", "start": 904.23}, {"n": 10, "title": "סיכון משמעותי, מערכות ממוחשבות, תקשור ותיעוד — סוגרים פרק 1", "start": 1013.18}], "seconds": 1164.3, "src": "audio/chapter1.mp3"},
+{"n": 2, "title": "סיכונים ומענה", "color": "#B91C1C", "scenes": [{"n": 1, "title": "טעות מול תרמית, משולש התרמית ודיון הצוות", "start": 0.0}, {"n": 2, "title": "סיכון תרמית הוא תמיד משמעותי, ושלושת הנהלים נגד עקיפת בקרות", "start": 129.92}, {"n": 3, "title": "כשמתגלה חשד לתרמית: הערכה, הצהרות, דיווח ופרישה", "start": 244.68}, {"n": 4, "title": "מהותיות לדוחות בכללותם, נקודת ייחוס ומהותיות ספציפית", "start": 381.89}, {"n": 5, "title": "מהותיות ביצוע, ישויות מוחזקות, סף זניח בעליל ועדכון", "start": 495.65}, {"n": 6, "title": "מענה כולל ברמת הדוחות מול מענה ממוקד ברמת המצגים", "start": 608.53}, {"n": 7, "title": "בדיקות בקרה: מתי חובה לבדוק, עבודה בביניים וכלל 3 השנים", "start": 700.84}, {"n": 8, "title": "נהלים מבססים, מענה לסיכון משמעותי, תהליך הסגירה ותיעוד", "start": 849.27}, {"n": 9, "title": "ראיות נאותות ומספיקות, הכללות המהימנות ומידע שהפיק הגוף המבוקר (סעיף 11)", "start": 955.92}, {"n": 10, "title": "שלוש קבוצות המצגים, נהלי השגת הראיות וסגירת פרק 2", "start": 1063.5}], "seconds": 1185.3, "src": "audio/chapter2.mp3"},
+{"n": 3, "title": "מהראיה אל המסקנה", "color": "#1E3A8A", "scenes": [{"n": 1, "title": "פתיחה: מאיסוף הראיות בשטח אל המסקנה", "start": 0.0}, {"n": 2, "title": "ספירת המלאי הפיזית והרשומות הסופיות", "start": 35.85}, {"n": 3, "title": "ספירה במועד אחר, מלאי אצל צד שלישי ואי מעשיות", "start": 75.06}, {"n": 4, "title": "תביעות והליכים משפטיים ותקשורת עם עורך הדין", "start": 120.35}, {"n": 5, "title": "מידע מגזרי: הבנת השיטות ובדיקת הגילוי", "start": 158.03}, {"n": 6, "title": "השקעות לזמן ארוך: יכולת החזקה, שווי וירידת ערך", "start": 186.26}, {"n": 7, "title": "שליטה מלאה של המבקר בתהליך האישור החיצוני", "start": 250.25}, {"n": 8, "title": "אישור חיובי מול אישור שלילי וארבעת התנאים", "start": 312.81}, {"n": 9, "title": "סירוב ההנהלה, אי תגובה וחקירת חריגים", "start": 353.26}, {"n": 10, "title": "נוהל אנליטי מבסס: בניית ציפייה וסף פער", "start": 406.45}, {"n": 11, "title": "חקירת תנודות חריגות וראיות מאששות", "start": 483.55}, {"n": 12, "title": "נהלים אנליטיים לקראת סיום הביקורת", "start": 537.63}, {"n": 13, "title": "צבירת ההצגות המוטעות ושלושת הסוגים", "start": 582.36}, {"n": 14, "title": "התקשורת עם ההנהלה ובחינה מחודשת של האסטרטגיה", "start": 618.77}, {"n": 15, "title": "ההערכה הסופית, הדיווח בכתב וההצהרה מהדירקטוריון וההנהלה", "start": 654.43}, {"n": 16, "title": "סיום: כשהתמונה שלמה עוברים אל הדוח", "start": 737.51}], "seconds": 767.9, "src": "audio/chapter3.mp3"},
+{"n": 4, "title": "הראיות האחרונות", "color": "#0F766E", "scenes": [{"n": 1, "title": "חדר הישיבות, ערב: חמש התחנות של הראיות האחרונות", "start": 0.0}, {"n": 2, "title": "ארון התיקים: מהי דגימה וכיוון הבדיקה", "start": 53.16}, {"n": 3, "title": "שני סוגי סיכון: סיכון דגימה מול סיכון שאינו מדגימה", "start": 107.55}, {"n": 4, "title": "איך בוחרים: גודל המדגם ושיטות בחירה", "start": 162.78}, {"n": 5, "title": "מה עושים עם הטעות: חקירה, הקרנה וטעות חריגה", "start": 219.89}, {"n": 6, "title": "המספרים שאינם עובדות: שלוש הגישות וארבעת שלבי התהליך", "start": 275.61}, {"n": 7, "title": "הערכת התוצאות וההפרשים באומדנים", "start": 337.72}, {"n": 8, "title": "הסתכלות לאחור ומעקב אחר הטיה אפשרית של ההנהלה", "start": 404.49}, {"n": 9, "title": "העסקה שלא נראית: ששת נהלי איתור צדדים קשורים ובקרות", "start": 459.51}, {"n": 10, "title": "ערנות מתמשכת: חמשת סוגי העסקאות החריגות", "start": 528.02}, {"n": 11, "title": "נהלי הבדיקה, ההשפעה על הדוח והצהרות הדירקטוריון וההנהלה", "start": 589.96}, {"n": 12, "title": "העולם לא עוצר ב-31 בדצמבר: אירוע מתאים מול שאינו מתאים", "start": 668.11}, {"n": 13, "title": "שלוש תקופות, שלוש חובות: מחובה אקטיבית ועד תגובה", "start": 721.04}, {"n": 14, "title": "השאלה הגדולה: עסק חי ותקופת העתיד הנראה לעין", "start": 809.16}, {"n": 15, "title": "שתי קבוצות סימני אזהרה, גורמים מקלים ונהלים נוספים", "start": 864.21}, {"n": 16, "title": "הבחנה בין סעיפים 16-19 ופסקת ספקות משמעותיים בדבר העסק החי", "start": 1001.03}, {"n": 17, "title": "האור האחרון במשרד: סגירת התיק לקראת חוות הדעת", "start": 1087.05}], "seconds": 1130.8, "src": "audio/chapter4.mp3"},
+{"n": 5, "title": "האחריות של החתימה", "color": "#5B3FD1", "scenes": [{"n": 1, "title": "האחריות של החתימה: מהראיות אל חוות הדעת", "start": 0.0}, {"n": 2, "title": "תקן 580: מי מצהיר בכתב, ועל מה", "start": 56.27}, {"n": 3, "title": "תקן 580: תאריך ההצהרות, ומה עושים בספק או בסירוב", "start": 167.07}, {"n": 4, "title": "תקן 600: מבקרים אחרים, שתי גישות וביקורת עריכת המאוחדים", "start": 261.86}, {"n": 5, "title": "מבקרים אחרים: אי תלות, פנייה ישירה, מידע ונהלים נוספים", "start": 390.55}, {"n": 6, "title": "תקן 610: ארבעה קריטריונים להערכת הביקורת הפנימית", "start": 501.11}, {"n": 7, "title": "תקן 610: תיאום, ובדיקה של עבודה מסוימת", "start": 586.37}, {"n": 8, "title": "תקן 620: מיהו מומחה, ואיך בודקים את העבודה שלו", "start": 676.9}, {"n": 9, "title": "תקן 700: גיבוש חוות הדעת והמבנה הקבוע של הדוח", "start": 784.96}, {"n": 10, "title": "תקן 705: מתי משנים מהנוסח האחיד, ומהי השפעה נרחבת", "start": 893.92}, {"n": 11, "title": "תקן 705: מגבלה מההנהלה, ומה כותבים בדוח", "start": 980.15}, {"n": 12, "title": "סיום: מההצהרות בכתב ועד החתימה בתחתית הדוח", "start": 1077.85}], "seconds": 1138.2, "src": "audio/chapter5.mp3"},
+{"n": 6, "title": "מעבר לחוות הדעת", "color": "#B45309", "scenes": [{"n": 1, "title": "מעבר לחוות הדעת: הדוח המלא, הממשל והתיעוד", "start": 0.0}, {"n": 2, "title": "תקן 706: פסקת הדגש עניין", "start": 52.09}, {"n": 3, "title": "תקן 706: פסקת עניין אחר", "start": 133.66}, {"n": 4, "title": "תקן 701: איך קובעים עניין מפתח בביקורת", "start": 194.95}, {"n": 5, "title": "תקן 701: מה כותבים על כל עניין, ומתי אין סעיף", "start": 285.18}, {"n": 6, "title": "תקן 710: מספרים מקבילים מול דוחות השוואתיים", "start": 373.06}, {"n": 7, "title": "תקן 710: מבקר קודם ותקופה שלא בוקרה", "start": 453.6}, {"n": 8, "title": "תקן 720: מה המבקר עושה עם המידע האחר", "start": 534.13}, {"n": 9, "title": "תקן 720: אי התאמה, הצגה מוטעית של עובדה ומה עושים", "start": 620.9}, {"n": 10, "title": "תקן 260: מה מתקשרים למופקדים על ממשל תאגידי", "start": 719.89}, {"n": 11, "title": "תקן 260: הדירקטוריון חייב לקבל את התמצית, וכשהתקשורת לא עובדת", "start": 843.13}, {"n": 12, "title": "תקן 265: ליקוי, ליקוי משמעותי וחולשה מהותית", "start": 949.39}, {"n": 13, "title": "תקן 230: מה התיעוד בתיק הביקורת צריך לאפשר", "start": 1057.57}, {"n": 14, "title": "תקן 230: הרכבת התיק ושינויים אחרי תאריך הדוח", "start": 1122.75}, {"n": 15, "title": "סיום: מעבר לחוות הדעת, הממשל ותיק הביקורת", "start": 1189.76}], "seconds": 1225.6, "src": "audio/chapter6.mp3"},
+{"n": 7, "title": "סקירה, בקרה פנימית, אתיקה ובקרת איכות", "color": "#0369A1", "scenes": [{"n": 1, "title": "סקירה, בקרה פנימית, אתיקה ובקרת איכות", "start": 0.0}, {"n": 2, "title": "מהי סקירת ביניים", "start": 53.74}, {"n": 3, "title": "מטרת הסקירה ורמת הביטחון", "start": 99.16}, {"n": 4, "title": "נהלי הסקירה", "start": 146.28}, {"n": 5, "title": "עסק חי, אירועים לאחר תאריך המאזן והצהרות בכתב", "start": 234.85}, {"n": 6, "title": "דוח הסקירה: סטייה, הגבלה והמסקנה", "start": 314.43}, {"n": 7, "title": "בקרה פנימית על דיווח כספי: הרקע", "start": 418.88}, {"n": 8, "title": "תקן 910 מול תקן 911", "start": 479.92}, {"n": 9, "title": "מהלך הביקורת על הבקרה הפנימית", "start": 753.78}, {"n": 10, "title": "ליקויים וחולשה מהותית", "start": 829.44}, {"n": 11, "title": "כללי ההתנהגות: שני מקורות ואיסורים מרכזיים", "start": 903.21}, {"n": 12, "title": "סודיות, שלושה חריגים ושכר מותנה", "start": 994.49}, {"n": 13, "title": "אי תלות: החזקות בתקנות והכללים בחברה ציבורית", "start": 1050.98}, {"n": 14, "title": "תקן 200: המטרות הכוללות של המבקר", "start": 1159.84}, {"n": 15, "title": "ביטחון סביר ומגבלות מובנות", "start": 1214.91}, {"n": 16, "title": "סיכון ביקורת, ספקנות ושיקול דעת", "start": 1274.83}, {"n": 17, "title": "תקן 220: בקרת איכות ברמת הביקורת", "start": 1341.38}, {"n": 18, "title": "התייעצות, חילוקי דעות וסקירת בקרת איכות", "start": 1418.21}, {"n": 19, "title": "סיכום: מסקירה ובקרה פנימית ועד אתיקה ואיכות", "start": 1509.56}], "seconds": 1575.9, "src": "audio/chapter7.mp3"},
+{"n": 8, "title": "חוק ורגולציה, לשכת שירות וסיכום", "color": "#9D174D", "scenes": [{"n": 1, "title": "חוק ורגולציה, לשכות שירות וסיכום הסדרה", "start": 0.0}, {"n": 2, "title": "תקן 250: המסגרת החוקית ומי אחראי לקיים אותה", "start": 48.85}, {"n": 3, "title": "למה קשה במיוחד לזהות אי קיום", "start": 118.77}, {"n": 4, "title": "שתי הקטגוריות: הלב של תקן 250", "start": 183.87}, {"n": 5, "title": "נהלים לגבי קטגוריה א'", "start": 261.46}, {"n": 6, "title": "נהלים לגבי קטגוריה ב' והצהרות בכתב", "start": 316.3}, {"n": 7, "title": "סממנים לאי קיום והערכת ההשפעה", "start": 442.89}, {"n": 8, "title": "דיון עם ההנהלה וייעוץ משפטי", "start": 531.23}, {"n": 9, "title": "השלכות על שאר הביקורת ופרישה מההתקשרות", "start": 597.61}, {"n": 10, "title": "תקשורת עם הדירקטוריון וגבול הדיווח החיצוני", "start": 672.06}, {"n": 11, "title": "ההשפעה על דוח המבקר והתיעוד", "start": 759.45}, {"n": 12, "title": "תקן 402: מהי לשכת שירות", "start": 826.78}, {"n": 13, "title": "קביעת החשיבות של לשכת השירות", "start": 892.81}, {"n": 14, "title": "הבנה מספקת ושלוש הדרכים לראיות על בקרות", "start": 964.89}, {"n": 15, "title": "דוח מסוג א' ודוח מסוג ב'", "start": 1046.1}, {"n": 16, "title": "בדיקות מבססות בלשכה ודוח המבקר", "start": 1135.89}, {"n": 17, "title": "סיכום פרק 8: תקן 250 ותקן 402", "start": 1184.22}, {"n": 18, "title": "סיכום הסדרה: מההתקשרות ועד הדוח", "start": 1251.83}, {"n": 19, "title": "מילה אחרונה: ביטחון סביר ושלוש השאלות לבחינה", "start": 1348.18}], "seconds": 1391.3, "src": "audio/chapter8.mp3"}];
+  const KEY = 'auditPodcast', SPEEDS = [1, 1.25, 1.5, 2];
+  const PLAY = 'M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z', PAUSE = 'M7 4.5h3.2v15H7zM13.8 4.5H17v15h-3.2z';
+  const $ = id => document.getElementById(id), audio = $('audio');
+  const ready = DATA.filter(c => c.seconds);
+  let st = { ch: ready[0].n, pos: {}, done: {}, rate: 1 };
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+  if (!SPEEDS.includes(st.rate)) st.rate = 1;
+  let cur = null, pending = null, openCh = null, lastSave = 0, dragging = false;
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const fmt = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x; };
+  const mins = s => Math.max(1, Math.round(s / 60)) + ' דק׳';
+  const get = n => DATA.find(c => c.n === n);
+  const now = () => pending != null ? pending : audio.currentTime || 0;
+  const sceneAt = t => cur.scenes.filter(s => s.start != null && s.start <= t + .05).pop() || cur.scenes[0];
+  const say = t => { $('msg').textContent = t || ''; $('msg').hidden = !t; };
+
+  function load(n, at, play) {
+    const c = get(n); if (!c || !c.seconds) return;
+    if (cur !== c) {
+      if (cur) st.pos[cur.n] = now();
+      cur = c; st.ch = n;
+      audio.src = c.src;
+    }
+    let t = at != null ? at : st.pos[n] || 0;
+    if (t > c.seconds - 3) t = 0;
+    seek(t); setRate(st.rate); if (play) start(); meta(); drawAll(); save();
+  }
+  function seek(t) {
+    t = Math.min(Math.max(0, t), cur.seconds - .5);
+    if (audio.readyState >= 1) { audio.currentTime = t; pending = null; } else pending = t;
+    st.pos[cur.n] = t; delete st.done[cur.n]; tick();
+  }
+  function start() {
+    say('');
+    const p = audio.play();
+    if (p) p.catch(e => { if (e.name === 'NotAllowedError') say('לחיצה על הכפתור הלבן מתחילה את ההשמעה.'); else if (e.name !== 'AbortError') say('הקובץ לא נטען. כדאי לבדוק את החיבור ולנסות שוב.'); });
+  }
+  const applyPending = () => { if (pending != null && audio.readyState >= 1) { audio.currentTime = pending; pending = null; } audio.playbackRate = st.rate; tick(); };
+  function setRate(r) { st.rate = r; audio.defaultPlaybackRate = r; audio.playbackRate = r; [...$('speeds').children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === r)); position(); }
+  const next = () => ready[ready.indexOf(cur) + 1];
+
+  /* המסך הנעול */
+  const ms = 'mediaSession' in navigator ? navigator.mediaSession : null;
+  let metaKey = '';
+  function meta() {
+    if (!ms || !window.MediaMetadata) return;
+    const s = sceneAt(now()), k = cur.n + '-' + s.n; if (k === metaKey) return; metaKey = k;
+    ms.metadata = new MediaMetadata({ title: s.title, artist: 'פרק ' + cur.n + ': ' + cur.title, album: 'סרט הביקורת', artwork: [{ src: new URL('study-icon.png', location.href).href, sizes: '180x180', type: 'image/png' }] });
+  }
+  function position() { try { if (ms && ms.setPositionState && cur) ms.setPositionState({ duration: cur.seconds, playbackRate: st.rate, position: Math.min(now(), cur.seconds) }); } catch (e) {} }
+  if (ms) {
+    const on = (a, f) => { try { ms.setActionHandler(a, f); } catch (e) {} };
+    on('play', start); on('pause', () => audio.pause());
+    on('seekbackward', d => seek(now() - (d.seekOffset || 15))); on('seekforward', d => seek(now() + (d.seekOffset || 30)));
+    on('seekto', d => seek(d.seekTime));
+  }
+
+  /* ציור. הטקסטים מגיעים מהנתונים, ולכן נכנסים כטקסט ולא כקוד */
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  function drawList() {
+    const list = $('list'); list.textContent = '';
+    DATA.forEach(c => {
+      const li = el('li', c.seconds ? '' : 'wait'); li.style.setProperty('--k', c.color); if (c === cur) li.setAttribute('aria-current', 'true');
+      const row = el(c.seconds ? 'button' : 'div', 'row'), t = el('span', 't'); row.append(el('span', 'n', c.n), t); t.append(el('b', '', c.title));
+      const sm = el('small', '', c.seconds ? mins(c.seconds) : 'יוקלט אחרי התיקונים בפרק'); sm.id = 's' + c.n; t.append(sm);
+      li.append(row); list.append(li);
+      if (!c.seconds) return;
+      row.type = 'button'; row.addEventListener('click', () => { if (c === cur) audio.paused ? start() : audio.pause(); else { openCh = null; load(c.n, null, true); } });
+      const bar = el('span', 'bar'), fill = el('i'); fill.id = 'b' + c.n; bar.append(fill); t.append(bar);
+      const more = el('div', 'more'), b = el('button', '', openCh === c.n ? 'הסתרת הסצנות' : c.scenes.length + ' סצנות'), a = el('a', '', 'הורדה');
+      b.type = 'button'; b.setAttribute('aria-expanded', openCh === c.n); b.addEventListener('click', () => { openCh = openCh === c.n ? null : c.n; drawAll(); });
+      a.href = c.src; a.setAttribute('download', 'ביקורת פרק ' + c.n + '.mp3'); a.setAttribute('aria-label', 'הורדת פרק ' + c.n);
+      more.append(b, a); li.append(more);
+      if (openCh === c.n) {
+        const ol = el('ol', 'scenes');
+        c.scenes.forEach(s => { const x = el('li'), q = el('button'); q.type = 'button'; q.dataset.s = s.n; q.append(el('span', '', s.n + '. ' + s.title), el('span', '', s.start == null ? 'בקרוב' : fmt(s.start))); q.disabled = s.start == null; q.addEventListener('click', () => load(c.n, s.start, true)); x.append(q); ol.append(x); });
+        li.append(ol);
+      }
+    });
+  }
+  function drawAll() {
+    $('player').style.setProperty('--c', cur.color); $('pNum').textContent = 'פרק ' + cur.n; $('pTitle').textContent = cur.title;
+    drawList(); tick();
+  }
+  const N = 48; $('wave').innerHTML = Array.from({ length: N }, (_, i) => '<i style="height:' + Math.round(22 + 78 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .53))) + '%"></i>').join('');
+  let shown = '';
+  function tick() {
+    const t = now(), d = cur.seconds, p = Math.min(1, t / d);
+    if (!dragging) { $('seek').value = Math.round(p * 1000); $('seek').style.setProperty('--p', p * 100 + '%'); }
+    $('seek').setAttribute('aria-valuetext', fmt(t) + ' מתוך ' + fmt(d));
+    $('tNow').textContent = fmt(t); $('tLeft').textContent = '-' + fmt((d - t) / st.rate);
+    const on = Math.round(p * N); [...$('wave').children].forEach((e, i) => e.classList.toggle('on', i < on));
+    const s = sceneAt(t), key = cur.n + '-' + s.n + '-' + openCh;
+    if (key !== shown) { shown = key; $('pScene').textContent = s.title; meta(); }
+    document.querySelectorAll('.scenes button').forEach(b => openCh === cur.n && +b.dataset.s === s.n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    ready.forEach(c => { const q = c === cur ? t : st.pos[c.n] || 0, f = $('b' + c.n); if (!f) return; const done = st.done[c.n]; f.style.width = (done ? 100 : q / c.seconds * 100) + '%'; $('s' + c.n).textContent = mins(c.seconds) + (done ? ' · הסתיים' : q > 20 ? ' · נשארו ' + mins(c.seconds - q) : ''); });
+  }
+  function icon() { const p = audio.paused; $('goIcon').setAttribute('d', p ? PLAY : PAUSE); $('go').setAttribute('aria-label', p ? 'נגן' : 'השהה'); if (ms) ms.playbackState = p ? 'paused' : 'playing'; }
+
+  SPEEDS.forEach(r => { const b = el('button', '', r + '×'); b.type = 'button'; b.dataset.r = r; b.setAttribute('aria-label', 'מהירות ' + r); b.addEventListener('click', () => { setRate(r); tick(); save(); }); $('speeds').append(b); });
+  $('go').addEventListener('click', () => audio.paused ? start() : audio.pause());
+  $('back').addEventListener('click', () => seek(now() - 15)); $('fwd').addEventListener('click', () => seek(now() + 30));
+  $('seek').addEventListener('input', e => { dragging = true; const p = e.target.value / 1000; e.target.style.setProperty('--p', p * 100 + '%'); $('tNow').textContent = fmt(p * cur.seconds); });
+  $('seek').addEventListener('change', e => { dragging = false; seek(e.target.value / 1000 * cur.seconds); save(); });
+  ['loadedmetadata', 'canplay'].forEach(e => audio.addEventListener(e, applyPending));
+  audio.addEventListener('timeupdate', () => { if (pending != null) return; st.pos[cur.n] = audio.currentTime; tick(); if (Date.now() - lastSave > 4000) { lastSave = Date.now(); save(); } });
+  audio.addEventListener('play', icon); audio.addEventListener('playing', position); audio.addEventListener('seeked', () => { meta(); position(); });
+  audio.addEventListener('pause', () => { icon(); save(); });
+  audio.addEventListener('error', () => { if (audio.src) say('הקובץ לא נטען. כדאי לבדוק את החיבור ולנסות שוב.'); });
+  audio.addEventListener('ended', () => { const c = cur, n = next(); st.pos[c.n] = 0; if (n) load(n.n, null, true); st.pos[c.n] = 0; st.done[c.n] = 1; save(); tick(); icon(); });
+  addEventListener('pagehide', save); document.addEventListener('visibilitychange', save);
+
+  /* קישור מפרק: listen.html#ch3 או listen.html#ch3-7 (סצנה 7) */
+  function route(first) {
+    const m = /^#ch(\d)(?:-(\d+))?$/.exec(location.hash), c = m && get(+m[1]);
+    if (c && c.seconds) { const s = m[2] && c.scenes.find(x => x.n === +m[2]); openCh = null; load(c.n, s && s.n > 1 ? s.start : null, false); }
+    else if (first) load(get(st.ch) && get(st.ch).seconds ? st.ch : ready[0].n, null, false);
+  }
+  addEventListener('hashchange', () => route(false));
+  route(true); icon();
+}
+</script>
+<script src="site-menu.js" defer></script>
+</body>
+</html>
