@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F1">
+<title>סרט הביקורת · הסדרה המלאה (פרקים 1-8)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F5F1;
+    --bg-deep: #ECE9E1;
+    --surface: #FFFFFF;
+    --surface-glass: rgba(255, 255, 255, 0.82);
+    --ink: #141B2D;
+    --ink-soft: #455066;
+    --ink-muted: #727D94;
+    --hairline: rgba(20, 27, 45, 0.08);
+    --hairline-strong: rgba(20, 27, 45, 0.14);
+
+    /* Series standard palette (aligned with Chapters 1-8) */
+    --ch1: #2546D4;
+    --ch1-soft: #EEF2FF;
+    --ch1-border: rgba(37, 70, 212, 0.24);
+    --ch1-alt: #0F766E;
+    --ch1-plum: #5B3FD1;
+
+    --ch2: #B91C1C;
+    --ch2-soft: #FEF2F2;
+    --ch2-border: rgba(185, 28, 28, 0.22);
+    --ch2-sky: #0369A1;
+    --ch2-indigo: #4F46E5;
+
+    --ch3: #1E3A8A;
+    --ch3-soft: #EFF6FF;
+    --ch3-border: rgba(30, 58, 138, 0.24);
+
+    --ch4: #0F766E;
+    --ch4-soft: #ECFDF5;
+    --ch4-border: rgba(15, 118, 110, 0.24);
+
+    --ch5: #5B3FD1;
+    --ch5-soft: #F3F0FF;
+    --ch5-border: rgba(91, 63, 209, 0.24);
+
+    --ch6: #B45309;
+    --ch6-soft: #FFFBEB;
+    --ch6-border: rgba(180, 83, 9, 0.24);
+
+    --ch7: #0369A1;
+    --ch7-soft: #F0F9FF;
+    --ch7-border: rgba(3, 105, 161, 0.24);
+
+    --ch8: #9D174D;
+    --ch8-soft: #FDF2F8;
+    --ch8-border: rgba(157, 23, 77, 0.24);
+
+    --gold: #C86D17;
+    --gold-soft: #FFFBF2;
+    --gold-border: rgba(196, 122, 34, 0.28);
+
+    --radius-2xl: 30px;
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+
+    --shadow-hero: 0 28px 70px -24px rgba(20, 27, 45, 0.14), 0 4px 18px -6px rgba(20, 27, 45, 0.06);
+    --shadow-card: 0 18px 42px -20px rgba(20, 27, 45, 0.12), 0 2px 6px rgba(20, 27, 45, 0.04);
+    --shadow-hover: 0 28px 56px -22px rgba(20, 27, 45, 0.18), 0 4px 12px rgba(20, 27, 45, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(900px 560px at 88% -8%, rgba(37, 70, 212, 0.09), transparent 62%),
+      radial-gradient(760px 500px at 8% 18%, rgba(15, 118, 110, 0.08), transparent 60%),
+      radial-gradient(840px 520px at 50% 102%, rgba(91, 63, 209, 0.07), transparent 64%);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle architectural paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(rgba(20, 27, 45, 0.045) 0.75px, transparent 0.75px);
+    background-size: 24px 24px;
+    opacity: 0.45;
+  }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    background: rgba(246, 245, 241, 0.8);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1A2B6D 0%, #2546D4 55%, #0F766E 100%);
+    box-shadow: 0 8px 18px -6px rgba(37, 70, 212, 0.42);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  .brand-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .brand-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .rate-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    color: #8C4A08;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rate-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200, 109, 23, 0.18);
+  }
+
+  .nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--hairline-strong);
+  }
+
+  .nav-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .nav-pill:hover {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  /* Main Container */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 28px 20px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 251, 248, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-hero), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-2xl);
+    padding: 36px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid var(--hairline);
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: -180px;
+    left: -120px;
+    background: radial-gradient(circle, rgba(37, 70, 212, 0.12) 0%, rgba(15, 118, 110, 0.06) 45%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--ch1-soft);
+    border: 1px solid var(--ch1-border);
+    color: var(--ch1);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ch1);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(37, 70, 212, 0.4); }
+    50% { transform: scale(1.18); opacity: 0.85; box-shadow: 0 0 0 6px rgba(37, 70, 212, 0); }
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: clamp(32px, 4.4vw, 48px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .hero-title span {
+    display: block;
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 600;
+    margin-top: 8px;
+    background: linear-gradient(95deg, #2546D4 0%, #0F766E 55%, #5B3FD1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.015em;
+  }
+
+  .hero-lead {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.68;
+    color: var(--ink-soft);
+    max-width: 56ch;
+  }
+
+  .hero-lead strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #182342 0%, #2546D4 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 14px 30px -12px rgba(37, 70, 212, 0.55);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 36px -12px rgba(37, 70, 212, 0.62);
+    filter: brightness(1.05);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline-strong);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(20, 27, 45, 0.26);
+    background: #FAF9F6;
+    transform: translateY(-1px);
+  }
+
+  /* Hero Visual Stage */
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    border-radius: 22px;
+    background: linear-gradient(155deg, #F8FAFF 0%, #F4F2EC 58%, #F2FBF8 100%);
+    border: 1px solid var(--hairline);
+    padding: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .arc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .arc-tag {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .arc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .arc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--hairline);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .arc-item:hover {
+    transform: translateX(-4px);
+    border-color: var(--item-border, var(--ch1-border));
+    box-shadow: 0 10px 22px -14px rgba(20, 27, 45, 0.22);
+  }
+
+  .arc-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    background: var(--item-soft);
+    color: var(--item-color);
+    border: 1px solid var(--item-border);
+  }
+
+  .arc-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .arc-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .arc-stds {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .arc-arrow {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .arc-item:hover .arc-arrow {
+    transform: translateX(-3px);
+    color: var(--item-color);
+  }
+
+  /* Metrics Ribbon */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .metric-card {
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 6px 18px -12px rgba(20, 27, 45, 0.1);
+  }
+
+  .metric-val {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .metric-val.accent {
+    color: var(--gold);
+  }
+
+  .metric-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  /* Section Header */
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: -14px;
+  }
+
+  .section-kicker {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .section-note {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  /* Chapters Grid */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .chapter-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+
+  .chapter-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--card-border);
+  }
+
+  .chapter-poster {
+    position: relative;
+    height: 158px;
+    padding: 18px 20px;
+    background: var(--poster-bg);
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .poster-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .poster-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ep-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--card-border);
+    color: var(--card-accent);
+    font-size: 12px;
+    font-weight: 800;
+    backdrop-filter: blur(8px);
+  }
+
+  .ep-scenes-pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(20, 27, 45, 0.06);
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .poster-watermark {
+    position: absolute;
+    left: 18px;
+    bottom: -14px;
+    font-size: 92px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--card-accent);
+    opacity: 0.1;
+    user-select: none;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .poster-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .std-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(20, 27, 45, 0.09);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    transition: all 0.18s ease;
+  }
+
+  .std-chip b {
+    color: var(--chip-color, var(--card-accent));
+    font-weight: 800;
+  }
+
+  .std-chip:hover {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+
+  .std-chip:hover b {
+    color: #93C5FD;
+  }
+
+  .chapter-body {
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .chapter-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .chapter-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+
+  .chapter-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: #F6F5F1;
+    border: 1px solid var(--hairline);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta-tag.speed {
+    background: var(--gold-soft);
+    border-color: var(--gold-border);
+    color: #8C4A08;
+    font-weight: 700;
+  }
+
+  /* Expandable Scene List */
+  .scene-details {
+    border-top: 1px solid var(--hairline);
+    padding-top: 12px;
+    margin-top: auto;
+  }
+
+  .scene-details summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    padding: 4px 2px;
+    user-select: none;
+    transition: color 0.18s ease;
+  }
+
+  .scene-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .scene-details summary:hover {
+    color: var(--card-accent);
+  }
+
+  .summary-chevron {
+    transition: transform 0.22s ease;
+    font-size: 12px;
+  }
+
+  .scene-details[open] .summary-chevron {
+    transform: rotate(180deg);
+  }
+
+  .scene-list {
+    margin: 10px 0 2px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  .scene-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.4;
+    background: #FAF9F6;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+  }
+
+  .scene-link:hover {
+    background: var(--card-soft);
+    border-color: var(--card-border);
+    color: var(--ink);
+  }
+
+  .scene-idx {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--card-accent);
+    font-variant-numeric: tabular-nums;
+    min-width: 18px;
+  }
+
+  .chapter-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: var(--card-accent);
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 12px 24px -12px var(--card-accent);
+    transition: filter 0.2s ease, transform 0.2s ease;
+    margin-top: 6px;
+  }
+
+  .chapter-cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .chapter-cta span.cta-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 14px;
+    transition: transform 0.2s ease;
+  }
+
+  .chapter-cta:hover span.cta-arrow {
+    transform: translateX(-3px);
+  }
+
+  /* Quick Standards Index */
+  .standards-panel {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xl);
+    padding: 24px 26px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .standards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .std-index-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 13px;
+    background: #FAF9F6;
+    border: 1px solid var(--hairline);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .std-index-pill:hover {
+    background: var(--pill-soft);
+    border-color: var(--pill-border);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -12px rgba(20, 27, 45, 0.25);
+  }
+
+  .std-num {
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--pill-color);
+  }
+
+  .std-ch-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--hairline);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--hairline);
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--ink-muted);
+    font-size: 13px;
+  }
+
+  .footer-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kbd-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--hairline);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 26px;
+    }
+    .chapters-grid {
+      grid-template-columns: 1fr;
+    }
+    .metrics-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .topbar-inner {
+      padding: 10px 14px;
+    }
+    .nav-pills {
+      display: none;
+    }
+    .page {
+      padding: 18px 14px 48px;
+      gap: 24px;
+    }
+    .hero {
+      padding: 22px 18px;
+      border-radius: 24px;
+    }
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .btn-primary, .btn-secondary {
+      width: 100%;
+    }
+    .standards-panel {
+      padding: 18px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" aria-label="סרט הביקורת · דף הבית">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="7 4 20 12 7 20 7 4" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">סרט הביקורת</span>
+          <span class="brand-sub">הסדרה המלאה · תקני ביקורת למועצת רו"ח</span>
+        </span>
+      </a>
+
+      <div class="nav-right">
+        <span class="rate-badge" title="קצב הקראה ברירת מחדל בכל הפרקים">
+          <span class="rate-dot" aria-hidden="true"></span>
+          קצב ברירת מחדל 1.25×
+        </span>
+        <nav class="nav-pills" aria-label="מעבר מהיר לפרקים">
+          <a class="nav-pill" href="chapter1.html">פרק 1</a>
+          <a class="nav-pill" href="chapter2.html">פרק 2</a>
+          <a class="nav-pill" href="chapter3.html">פרק 3</a>
+          <a class="nav-pill" href="chapter4.html">פרק 4</a>
+          <a class="nav-pill" href="chapter5.html">פרק 5</a>
+          <a class="nav-pill" href="chapter6.html">פרק 6</a>
+          <a class="nav-pill" href="chapter7.html">פרק 7</a>
+          <a class="nav-pill" href="chapter8.html">פרק 8</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- Editorial Hero -->
+    <section class="hero" aria-label="פתיחת הסדרה">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="kicker-row">
+          <span class="kicker-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            סדרה אינטראקטיבית מדובבת · פרקים 1-8
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          סרט הביקורת
+          <span>מהתקשרות ותכנון ועד החתימה, סקירה, אתיקה, רגולציה וסיכום הסדרה</span>
+        </h1>
+
+        <p class="hero-lead">
+          שמונה פרקים קולנועיים מדורגים המכסים את <strong>36 תקני הביקורת, הסקירה והבקרה וכללי האתיקה</strong> באמצעות דיאלוג חי בין רו"ח נועה לוי ללקוח, קריינות עברית מלאה בקצב ברירת מחדל <strong>1.25×</strong> ונקודות מבחן ממוקדות למועצה בכל סצנה.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="chapter1.html">
+            <span>התחל לצפות מפרק 1</span>
+            <span aria-hidden="true">←</span>
+          </a>
+          <a class="btn-secondary" href="#chapters">
+            <span>כל הפרקים והסצנות</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Audit Arc Navigator Card -->
+      <aside class="hero-visual" aria-label="מסלול הסדרה">
+        <div class="arc-header">
+          <span>מסלול הצפייה המומלץ</span>
+          <span class="arc-tag">117 סצנות · 1.25×</span>
+        </div>
+        <div class="arc-list">
+          <a class="arc-item" href="chapter1.html" style="--item-color:#2546D4; --item-soft:#EEF2FF; --item-border:rgba(37,70,212,0.25);">
+            <span class="arc-num">01</span>
+            <span class="arc-text">
+              <span class="arc-title">התקשרות, תכנון והערכת סיכונים</span>
+              <span class="arc-stds">תקנים 210 · 300 · 315 · 10 סצנות</span>
+            </span>
+            <span class="arc-arrow" aria-hidden="true">←</span>
+          </a>
+
+          <a class="arc-item" href="chapter2.html" style="--item-color:#B91C1C; --item-soft:#FEF2F2; --item-border:rgba(185,28,28,0.24);">
+            <span class="arc-num">02</span>
+            <span class="arc-text">
+              <span class="arc-title">סיכונים ומענה</span>
+              <span class="arc-stds">תקנים 240 · 320 · 330 · 500 · 10 סצנות</span>
+            </span>
+            <span class="arc-arrow" aria-hidden="true">←</span>
+          </a>
+
+          <a class="arc-item" href="chapter3.html" style="--item-color:#1E3A8A; --item-soft:#EFF6FF; --item-border:rgba(30,58,138,0.25);">
+            <span class="arc-num">03</span>
+            <span class="arc-text">
+              <span class="arc-title">מהראיה אל המסקנה</span>
+              <span class="arc-stds">תקנים 501 · 505 · 520 · 450 · 15 סצנות</span>
+            </span>
+            <span class="arc-arrow" aria-hidden="true">←</span>
+          </a>
+
+          <a class="arc-item" href="chapter4.html" style="--item-color:#0F766E; --item-soft:#ECFDF5; --item-border:rgba(15,118,110,0.25);">
+            <span class="arc-num">04</span>
+            <span class="arc-text">
+              <span class="arc-title">הראיות האחרונות</span>
+              <span class="arc-stds">תקנים 530 · 540 · 550 · 560 · 570 · 17 סצנות</span>
+            </span>
+            <span class="arc-arrow" aria-hidden="true">←</span>
+          </a>
+
+          <a class="arc-item" href="chapter5.html" style="--item-color:#5B3FD1; --item-soft:#F3F0FF; --item-border:rgba(91,63,209,0.25);">
+            <span class="arc-num">05</span>
+            <span class="arc-text">
+              <span class="arc-title">האחריות של החתימה</span>
+              <span class="arc-stds">תקנים 580 · 600 · 610 · 620 · 700 · 705 · 12 סצנות</span>
+            </span>
+            <span class="arc-arrow" aria-hidden="true">←</span>
+          </a>
+
+          <a class="arc-item" href="chapter6.html" style="--item-color:#B45309; --item-soft:#FFFBEB; --item-border:rgba(180,83,9,0.25);">
+            <span class="arc-num">06</span>
+            <span class="arc-text">
+              <span class="arc-title">מעבר לחוות הדעת</span>
+              <span class="arc-stds">תקנים 706 · 701 · 710 · 720 · 260 · 265 · 230 · 15 סצנות</span>
+            </span>
+            <span class="arc-arrow" aria-hidden="true">←</span>
+          </a>
+
+          <a class="arc-item" href="chapter7.html" style="--item-color:#0369A1; --item-soft:#F0F9FF; --item-border:rgba(3,105,161,0.25);">
+            <span class="arc-num">07</span>
+            <span class="arc-text">
+              <span class="arc-title">סקירה, בקרה פנימית, אתיקה ובקרת איכות</span>
+              <span class="arc-stds">תקנים 2410 · 910 ו-911 · אתיקה · 200 · 220 · 19 סצנות</span>
+            </span>
+            <span class="arc-arrow" aria-hidden="true">←</span>
+          </a>
+
+          <a class="arc-item" href="chapter8.html" style="--item-color:#9D174D; --item-soft:#FDF2F8; --item-border:rgba(157,23,77,0.25);">
+            <span class="arc-num">08</span>
+            <span class="arc-text">
+              <span class="arc-title">חוק ורגולציה, לשכות שירות וסיכום הסדרה</span>
+              <span class="arc-stds">תקנים 250 · 402 · סיכום הסדרה · 19 סצנות</span>
+            </span>
+            <span class="arc-arrow" aria-hidden="true">←</span>
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Series Metrics -->
+    <section class="metrics-grid" aria-label="נתוני הסדרה">
+      <div class="metric-card">
+        <span class="metric-val">8</span>
+        <span class="metric-label">פרקים מלאים ומעודכנים</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-val">36</span>
+        <span class="metric-label">תקני ביקורת, סקירה ובקרה + אתיקה</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-val">117</span>
+        <span class="metric-label">סצנות ונקודות מבחן למועצה</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-val accent">1.25×</span>
+        <span class="metric-label">קצב הקראה ברירת מחדל בכל פרק</span>
+      </div>
+    </section>
+
+    <!-- Chapters Section -->
+    <div class="section-head" id="chapters">
+      <div>
+        <span class="section-kicker">בחר פרק לצפייה והאזנה</span>
+        <h2 class="section-title">פרקי הסדרה</h2>
+      </div>
+      <span class="section-note">ניתן לקפוץ ישירות לכל תקן או לכל סצנה מתוך הכרטיס</span>
+    </div>
+
+    <section class="chapters-grid" aria-label="פרקי סרט הביקורת">
+
+      <!-- CHAPTER 1 -->
+      <article class="chapter-card" style="--card-accent:#2546D4; --card-soft:#EEF2FF; --card-border:rgba(37,70,212,0.28); --poster-bg:linear-gradient(135deg, #EEF2FF 0%, #ECFDF5 58%, #F3F0FF 100%);">
+        <div class="chapter-poster">
+          <svg class="poster-svg" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="62" cy="40" r="64" fill="rgba(37,70,212,0.08)"/>
+            <circle cx="310" cy="130" r="56" fill="rgba(15,118,110,0.09)"/>
+            <g stroke="rgba(37,70,212,0.16)" stroke-width="1.4" fill="none">
+              <rect x="26" y="46" width="52" height="66" rx="10" fill="rgba(255,255,255,0.45)"/>
+              <line x1="36" y1="64" x2="68" y2="64"/>
+              <line x1="36" y1="76" x2="62" y2="76"/>
+              <line x1="36" y1="88" x2="54" y2="88"/>
+              <path d="M92 78 L126 78" stroke-dasharray="3 3"/>
+              <circle cx="144" cy="78" r="18" fill="rgba(255,255,255,0.5)"/>
+              <path d="M137 78 L142 83 L152 72" stroke="#0F766E" stroke-width="2"/>
+            </g>
+          </svg>
+          <span class="poster-watermark">01</span>
+
+          <div class="poster-top">
+            <span class="ep-badge">פרק 01</span>
+            <span class="ep-scenes-pill">10 סצנות · 30 שלבים</span>
+          </div>
+
+          <div class="poster-bottom">
+            <a class="std-chip" href="chapter1.html?scene=0" style="--chip-color:#2546D4;"><b>210</b> התקשרות</a>
+            <a class="std-chip" href="chapter1.html?scene=3" style="--chip-color:#0F766E;"><b>300</b> תכנון</a>
+            <a class="std-chip" href="chapter1.html?scene=5" style="--chip-color:#5B3FD1;"><b>315</b> סיכונים</a>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <h3 class="chapter-title">התקשרות, תכנון והערכת סיכונים</h3>
+          <p class="chapter-desc">
+            שערי הפתיחה ומכתב ההתקשרות, בניית אסטרטגיה ותוכנית ביקורת, הבנת הגוף המבוקר, חמשת מרכיבי הבקרה הפנימית ומפת הסיכונים.
+          </p>
+
+          <div class="chapter-meta">
+            <span class="meta-tag speed">⚡ קצב 1.25×</span>
+            <span class="meta-tag">★ 10 נקודות מבחן</span>
+          </div>
+
+          <details class="scene-details">
+            <summary>
+              <span>הצג את 10 הסצנות בפרק 1</span>
+              <span class="summary-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <ol class="scene-list">
+              <li><a class="scene-link" href="chapter1.html?scene=0"><span class="scene-idx">01</span><span>שלושת שערי הפתיחה לפני תחילת ביקורת</span></a></li>
+              <li><a class="scene-link" href="chapter1.html?scene=1"><span class="scene-idx">02</span><span>מכתב ההתקשרות: מה חובה ומה אסור להכניס</span></a></li>
+              <li><a class="scene-link" href="chapter1.html?scene=2"><span class="scene-idx">03</span><span>חתימה כפולה, ביקורת חוזרת וחברות בנות</span></a></li>
+              <li><a class="scene-link" href="chapter1.html?scene=3"><span class="scene-idx">04</span><span>התכנון הכולל של הביקורת ובניית אסטרטגיה</span></a></li>
+              <li><a class="scene-link" href="chapter1.html?scene=4"><span class="scene-idx">05</span><span>תוכנית הביקורת, גבול התיאום ותכנון מתמשך</span></a></li>
+              <li><a class="scene-link" href="chapter1.html?scene=5"><span class="scene-idx">06</span><span>שלושת נהלי הערכת הסיכונים ודיון הצוות</span></a></li>
+              <li><a class="scene-link" href="chapter1.html?scene=6"><span class="scene-idx">07</span><span>הבנת הגוף המבוקר: מסיכון עסקי לסיכון בדוח</span></a></li>
+              <li><a class="scene-link" href="chapter1.html?scene=7"><span class="scene-idx">08</span><span>חמשת מרכיבי הבקרה הפנימית ותכנון מול יישום</span></a></li>
+              <li><a class="scene-link" href="chapter1.html?scene=8"><span class="scene-idx">09</span><span>מפת הסיכונים: רמת הדוחות מול רמת המצגים</span></a></li>
+              <li><a class="scene-link" href="chapter1.html?scene=9"><span class="scene-idx">10</span><span>סיכון משמעותי, מערכות ממוחשבות ותיעוד</span></a></li>
+            </ol>
+          </details>
+
+          <a class="chapter-cta" href="chapter1.html">
+            <span>כניסה לפרק 1</span>
+            <span class="cta-arrow" aria-hidden="true">←</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- CHAPTER 2 -->
+      <article class="chapter-card" style="--card-accent:#B91C1C; --card-soft:#FEF2F2; --card-border:rgba(185,28,28,0.26); --poster-bg:linear-gradient(135deg, #FEF2F2 0%, #F0F9FF 52%, #EEF2FF 100%);">
+        <div class="chapter-poster">
+          <svg class="poster-svg" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="58" cy="36" r="62" fill="rgba(185,28,28,0.08)"/>
+            <circle cx="300" cy="126" r="58" fill="rgba(79,70,229,0.08)"/>
+            <g stroke="rgba(185,28,28,0.2)" stroke-width="1.5" fill="none">
+              <polygon points="62,48 92,102 32,102" fill="rgba(255,255,255,0.5)"/>
+              <circle cx="62" cy="83" r="4" fill="#B91C1C" stroke="none"/>
+              <line x1="62" y1="65" x2="62" y2="75" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+              <path d="M108 78 L138 78" stroke="rgba(3,105,161,0.28)" stroke-dasharray="3 3"/>
+              <rect x="148" y="56" width="44" height="44" rx="11" stroke="rgba(3,105,161,0.28)" fill="rgba(255,255,255,0.5)"/>
+              <path d="M158 84 L166 76 L173 81 L182 68" stroke="#0369A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <span class="poster-watermark">02</span>
+
+          <div class="poster-top">
+            <span class="ep-badge">פרק 02</span>
+            <span class="ep-scenes-pill">10 סצנות · 30 שלבים</span>
+          </div>
+
+          <div class="poster-bottom">
+            <a class="std-chip" href="chapter2.html?scene=0" style="--chip-color:#B91C1C;"><b>240</b> תרמית</a>
+            <a class="std-chip" href="chapter2.html?scene=3" style="--chip-color:#0369A1;"><b>320</b> מהותיות</a>
+            <a class="std-chip" href="chapter2.html?scene=5" style="--chip-color:#0F766E;"><b>330</b> מענה</a>
+            <a class="std-chip" href="chapter2.html?scene=8" style="--chip-color:#4F46E5;"><b>500</b> ראיות</a>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <h3 class="chapter-title">סיכונים ומענה</h3>
+          <p class="chapter-desc">
+            משולש התרמית ועקיפת בקרות הנהלה, חישוב מהותיות ביצוע וסף זניח, בדיקות בקרה ונהלים מבססים, מדרג המהימנות וכלל ה-IPE.
+          </p>
+
+          <div class="chapter-meta">
+            <span class="meta-tag speed">⚡ קצב 1.25×</span>
+            <span class="meta-tag">★ 10 נקודות מבחן</span>
+          </div>
+
+          <details class="scene-details">
+            <summary>
+              <span>הצג את 10 הסצנות בפרק 2</span>
+              <span class="summary-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <ol class="scene-list">
+              <li><a class="scene-link" href="chapter2.html?scene=0"><span class="scene-idx">01</span><span>טעות מול תרמית, משולש התרמית וספקנות מקצועית</span></a></li>
+              <li><a class="scene-link" href="chapter2.html?scene=1"><span class="scene-idx">02</span><span>חזקת הכרה בהכנסה ושלושת נהלי עקיפת בקרות</span></a></li>
+              <li><a class="scene-link" href="chapter2.html?scene=2"><span class="scene-idx">03</span><span>חשד לתרמית: הערכה, הסלמה, דיווח ופרישה</span></a></li>
+              <li><a class="scene-link" href="chapter2.html?scene=3"><span class="scene-idx">04</span><span>מהותיות לדוחות בכללותם ונקודת הייחוס</span></a></li>
+              <li><a class="scene-link" href="chapter2.html?scene=4"><span class="scene-idx">05</span><span>מהותיות ביצוע, סף זניח בעליל ועדכון שוטף</span></a></li>
+              <li><a class="scene-link" href="chapter2.html?scene=5"><span class="scene-idx">06</span><span>מענה כולל ברמת הדוחות מול מענה ממוקד במצגים</span></a></li>
+              <li><a class="scene-link" href="chapter2.html?scene=6"><span class="scene-idx">07</span><span>בדיקות בקרה, עבודה בביניים וכלל 3 השנים</span></a></li>
+              <li><a class="scene-link" href="chapter2.html?scene=7"><span class="scene-idx">08</span><span>נהלים מבססים, מענה לסיכון משמעותי וסגירה</span></a></li>
+              <li><a class="scene-link" href="chapter2.html?scene=8"><span class="scene-idx">09</span><span>ראיות נאותות ומספיקות, מהימנות וכלל ה-IPE</span></a></li>
+              <li><a class="scene-link" href="chapter2.html?scene=9"><span class="scene-idx">10</span><span>שלוש קבוצות המצגים ושמונת נהלי הביקורת</span></a></li>
+            </ol>
+          </details>
+
+          <a class="chapter-cta" href="chapter2.html">
+            <span>כניסה לפרק 2</span>
+            <span class="cta-arrow" aria-hidden="true">←</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- CHAPTER 3 -->
+      <article class="chapter-card" style="--card-accent:#1E3A8A; --card-soft:#EFF6FF; --card-border:rgba(30,58,138,0.28); --poster-bg:linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 48%, #F3F0FF 100%);">
+        <div class="chapter-poster">
+          <svg class="poster-svg" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="56" cy="36" r="64" fill="rgba(30,58,138,0.08)"/>
+            <circle cx="308" cy="128" r="56" fill="rgba(91,63,209,0.09)"/>
+            <g stroke="rgba(30,58,138,0.2)" stroke-width="1.5" fill="none">
+              <rect x="28" y="54" width="48" height="44" rx="9" fill="rgba(255,255,255,0.52)"/>
+              <path d="M28 66 L52 82 L76 66" stroke="#0F766E" stroke-width="1.7"/>
+              <path d="M90 76 L120 76" stroke-dasharray="3 3"/>
+              <circle cx="144" cy="76" r="21" fill="rgba(255,255,255,0.52)" stroke="rgba(91,63,209,0.28)"/>
+              <path d="M134 83 C139 68, 149 68, 154 79" stroke="#5B3FD1" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="144" cy="72" r="2.6" fill="#5B3FD1" stroke="none"/>
+            </g>
+          </svg>
+          <span class="poster-watermark">03</span>
+
+          <div class="poster-top">
+            <span class="ep-badge">פרק 03</span>
+            <span class="ep-scenes-pill">15 סצנות · 45 שלבים</span>
+          </div>
+
+          <div class="poster-bottom">
+            <a class="std-chip" href="chapter3.html?scene=1" style="--chip-color:#2546D4;"><b>501</b> פריטים</a>
+            <a class="std-chip" href="chapter3.html?scene=5" style="--chip-color:#0F766E;"><b>505</b> אישורים</a>
+            <a class="std-chip" href="chapter3.html?scene=8" style="--chip-color:#5B3FD1;"><b>520</b> אנליטי</a>
+            <a class="std-chip" href="chapter3.html?scene=11" style="--chip-color:#B91C1C;"><b>450</b> מוטעות</a>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <h3 class="chapter-title">מהראיה אל המסקנה</h3>
+          <p class="chapter-desc">
+            ספירת מלאי, תביעות ומגזרים, שליטה מלאה באישורים חיצוניים, בניית ציפייה בנהלים אנליטיים וצבירה והערכת הצגות מוטעות לקראת הדוח.
+          </p>
+
+          <div class="chapter-meta">
+            <span class="meta-tag speed">⚡ קצב 1.25×</span>
+            <span class="meta-tag">★ 15 נקודות מבחן</span>
+          </div>
+
+          <details class="scene-details">
+            <summary>
+              <span>הצג את 15 הסצנות בפרק 3</span>
+              <span class="summary-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <ol class="scene-list">
+              <li><a class="scene-link" href="chapter3.html?scene=0"><span class="scene-idx">01</span><span>פתיחה: מאיסוף הראיות בשטח אל המסקנה</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=1"><span class="scene-idx">02</span><span>ספירת המלאי הפיזית והרשומות הסופיות</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=2"><span class="scene-idx">03</span><span>ספירה במועד אחר, צד שלישי ואי מעשיות</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=3"><span class="scene-idx">04</span><span>תביעות משפטיות ותקשורת עם עורך הדין</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=4"><span class="scene-idx">05</span><span>מידע מגזרי: הבנת השיטות ובדיקת הגילוי</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=5"><span class="scene-idx">06</span><span>שליטה מלאה של המבקר בתהליך האישור החיצוני</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=6"><span class="scene-idx">07</span><span>אישור חיובי מול שלילי וארבעת התנאים</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=7"><span class="scene-idx">08</span><span>סירוב ההנהלה, אי תגובה וחקירת חריגים</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=8"><span class="scene-idx">09</span><span>נוהל אנליטי מבסס: בניית ציפייה וסף פער</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=9"><span class="scene-idx">10</span><span>חקירת תנודות חריגות וראיות מאששות</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=10"><span class="scene-idx">11</span><span>נהלים אנליטיים לקראת סיום הביקורת</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=11"><span class="scene-idx">12</span><span>צבירת ההצגות המוטעות ושלושת הסוגים</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=12"><span class="scene-idx">13</span><span>תקשורת עם ההנהלה ובחינה מחודשת של האסטרטגיה</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=13"><span class="scene-idx">14</span><span>ההערכה הסופית, הממשל התאגידי והמצג בכתב</span></a></li>
+              <li><a class="scene-link" href="chapter3.html?scene=14"><span class="scene-idx">15</span><span>סיום: כשהתמונה שלמה עוברים אל הדוח</span></a></li>
+            </ol>
+          </details>
+
+          <a class="chapter-cta" href="chapter3.html">
+            <span>כניסה לפרק 3</span>
+            <span class="cta-arrow" aria-hidden="true">←</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- CHAPTER 4 -->
+      <article class="chapter-card" style="--card-accent:#0F766E; --card-soft:#ECFDF5; --card-border:rgba(15,118,110,0.28); --poster-bg:linear-gradient(135deg, #ECFDF5 0%, #EEF2FF 52%, #FFFBEB 100%);">
+        <div class="chapter-poster">
+          <svg class="poster-svg" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="58" cy="38" r="62" fill="rgba(15,118,110,0.09)"/>
+            <circle cx="306" cy="128" r="56" fill="rgba(180,83,9,0.08)"/>
+            <g stroke="rgba(15,118,110,0.22)" stroke-width="1.5" fill="none">
+              <rect x="28" y="54" width="46" height="46" rx="10" fill="rgba(255,255,255,0.55)"/>
+              <line x1="38" y1="88" x2="38" y2="74" stroke="#2546D4" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="48" y1="88" x2="48" y2="66" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="58" y1="88" x2="58" y2="78" stroke="#5B3FD1" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M88 77 L118 77" stroke-dasharray="3 3"/>
+              <circle cx="142" cy="77" r="20" fill="rgba(255,255,255,0.55)" stroke="rgba(185,28,28,0.26)"/>
+              <path d="M128 77 L135 77 L139 67 L145 87 L149 77 L156 77" stroke="#B91C1C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <span class="poster-watermark">04</span>
+
+          <div class="poster-top">
+            <span class="ep-badge">פרק 04</span>
+            <span class="ep-scenes-pill">17 סצנות · 51 שלבים</span>
+          </div>
+
+          <div class="poster-bottom">
+            <a class="std-chip" href="chapter4.html?scene=1" style="--chip-color:#2546D4;"><b>530</b> דגימה</a>
+            <a class="std-chip" href="chapter4.html?scene=5" style="--chip-color:#5B3FD1;"><b>540</b> אומדנים</a>
+            <a class="std-chip" href="chapter4.html?scene=8" style="--chip-color:#B45309;"><b>550</b> קשורים</a>
+            <a class="std-chip" href="chapter4.html?scene=11" style="--chip-color:#0369A1;"><b>560</b> אירועים</a>
+            <a class="std-chip" href="chapter4.html?scene=13" style="--chip-color:#B91C1C;"><b>570</b> עסק חי</a>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <h3 class="chapter-title">הראיות האחרונות</h3>
+          <p class="chapter-desc">
+            דגימה והקרנת טעויות, אומדנים חשבונאיים וסקירה בדיעבד, חשיפת צדדים קשורים, אירועים לאחר תאריך המאזן והערכת עסק חי באורן תעשיות.
+          </p>
+
+          <div class="chapter-meta">
+            <span class="meta-tag speed">⚡ קצב 1.25×</span>
+            <span class="meta-tag">★ 17 נקודות מבחן</span>
+          </div>
+
+          <details class="scene-details">
+            <summary>
+              <span>הצג את 17 הסצנות בפרק 4</span>
+              <span class="summary-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <ol class="scene-list">
+              <li><a class="scene-link" href="chapter4.html?scene=0"><span class="scene-idx">01</span><span>פתיחה: חדר הישיבות, ערב וחמש התחנות</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=1"><span class="scene-idx">02</span><span>ארון התיקים: מהי דגימה וכיוון הבדיקה</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=2"><span class="scene-idx">03</span><span>שני סוגי סיכון: דגימה מול שאינו מדגימה</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=3"><span class="scene-idx">04</span><span>איך בוחרים: גודל המדגם ושיטות בחירה</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=4"><span class="scene-idx">05</span><span>מה עושים עם הטעות: חקירה, הקרנה וחריגה</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=5"><span class="scene-idx">06</span><span>המספרים שאינם עובדות: סיכון טבוע באומדן</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=6"><span class="scene-idx">07</span><span>שלוש דרכים לבדוק אומדנים וכלל הטווח</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=7"><span class="scene-idx">08</span><span>הסתכלות לאחור ומעקב אחר הטיה</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=8"><span class="scene-idx">09</span><span>העסקה שלא נראית: צדדים קשורים ובקרות</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=9"><span class="scene-idx">10</span><span>להישאר ערני: כשמתגלה צד קשור שלא נמסר</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=10"><span class="scene-idx">11</span><span>הטענה על תנאי שוק, הצהרה ודיווח לממשל</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=11"><span class="scene-idx">12</span><span>העולם לא עוצר ב-31 בדצמבר: התאמה מול גילוי</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=12"><span class="scene-idx">13</span><span>שלוש תקופות, שלוש חובות לאחר המאזן</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=13"><span class="scene-idx">14</span><span>השאלה הגדולה: עסק חי ותקופת 12 החודשים</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=14"><span class="scene-idx">15</span><span>התוכניות של ההנהלה: סימנים ונהלים נוספים</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=15"><span class="scene-idx">16</span><span>ארבע מסקנות אפשריות והשלכות על הדוח</span></a></li>
+              <li><a class="scene-link" href="chapter4.html?scene=16"><span class="scene-idx">17</span><span>סיום: האור האחרון במשרד לקראת חוות הדעת</span></a></li>
+            </ol>
+          </details>
+
+          <a class="chapter-cta" href="chapter4.html">
+            <span>כניסה לפרק 4</span>
+            <span class="cta-arrow" aria-hidden="true">←</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- CHAPTER 5 -->
+      <article class="chapter-card" style="--card-accent:#5B3FD1; --card-soft:#F3F0FF; --card-border:rgba(91,63,209,0.28); --poster-bg:linear-gradient(135deg, #F3F0FF 0%, #EEF2FF 52%, #FEF2F2 100%);">
+        <div class="chapter-poster">
+          <svg class="poster-svg" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="58" cy="38" r="62" fill="rgba(91,63,209,0.09)"/>
+            <circle cx="306" cy="128" r="56" fill="rgba(185,28,28,0.08)"/>
+            <g stroke="rgba(91,63,209,0.22)" stroke-width="1.5" fill="none">
+              <rect x="28" y="48" width="48" height="58" rx="10" fill="rgba(255,255,255,0.58)"/>
+              <line x1="38" y1="64" x2="66" y2="64"/>
+              <line x1="38" y1="75" x2="62" y2="75"/>
+              <path d="M38 92 C44 86, 52 94, 65 86" stroke="#5B3FD1" stroke-width="2" stroke-linecap="round"/>
+              <path d="M88 77 L118 77" stroke-dasharray="3 3"/>
+              <circle cx="144" cy="77" r="20" fill="rgba(255,255,255,0.58)" stroke="rgba(30,58,138,0.26)"/>
+              <path d="M135 77 L141 83 L154 70" stroke="#1E3A8A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <span class="poster-watermark">05</span>
+
+          <div class="poster-top">
+            <span class="ep-badge">פרק 05</span>
+            <span class="ep-scenes-pill">12 סצנות · 36 שלבים</span>
+          </div>
+
+          <div class="poster-bottom">
+            <a class="std-chip" href="chapter5.html?scene=1" style="--chip-color:#2546D4;"><b>580</b> הצהרות</a>
+            <a class="std-chip" href="chapter5.html?scene=3" style="--chip-color:#0369A1;"><b>600</b> קבוצה</a>
+            <a class="std-chip" href="chapter5.html?scene=5" style="--chip-color:#0F766E;"><b>610</b> פנימית</a>
+            <a class="std-chip" href="chapter5.html?scene=7" style="--chip-color:#B45309;"><b>620</b> מומחה</a>
+            <a class="std-chip" href="chapter5.html?scene=8" style="--chip-color:#1E3A8A;"><b>700</b> חוות דעת</a>
+            <a class="std-chip" href="chapter5.html?scene=9" style="--chip-color:#B91C1C;"><b>705</b> התאמות</a>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <h3 class="chapter-title">האחריות של החתימה</h3>
+          <p class="chapter-desc">
+            הצהרות בכתב של ההנהלה, ביקורת קבוצה ומבקרי רכיבים, הסתייעות בביקורת פנימית ובמומחה מטעם המבקר, גיבוש חוות דעת ומטריצת ההתאמות בדוח.
+          </p>
+
+          <div class="chapter-meta">
+            <span class="meta-tag speed">⚡ קצב 1.25×</span>
+            <span class="meta-tag">★ 12 נקודות מבחן</span>
+          </div>
+
+          <details class="scene-details">
+            <summary>
+              <span>הצג את 12 הסצנות בפרק 5</span>
+              <span class="summary-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <ol class="scene-list">
+              <li><a class="scene-link" href="chapter5.html?scene=0"><span class="scene-idx">01</span><span>פתיח: האחריות של החתימה ומהראיות אל הדוח</span></a></li>
+              <li><a class="scene-link" href="chapter5.html?scene=1"><span class="scene-idx">02</span><span>תקן 580: מכתב ההצהרות של ההנהלה</span></a></li>
+              <li><a class="scene-link" href="chapter5.html?scene=2"><span class="scene-idx">03</span><span>תאריך ההצהרה ומה עושים כשההנהלה מסרבת</span></a></li>
+              <li><a class="scene-link" href="chapter5.html?scene=3"><span class="scene-idx">04</span><span>תקן 600: ביקורת קבוצה מבוססת סיכון וסיכון הצבירה</span></a></li>
+              <li><a class="scene-link" href="chapter5.html?scene=4"><span class="scene-idx">05</span><span>מבקרי רכיבים: אתיקה, תקשורת דו כיוונית ואחריות</span></a></li>
+              <li><a class="scene-link" href="chapter5.html?scene=5"><span class="scene-idx">06</span><span>תקן 610: שלושת המבחנים לשימוש בביקורת הפנימית</span></a></li>
+              <li><a class="scene-link" href="chapter5.html?scene=6"><span class="scene-idx">07</span><span>סיוע ישיר מהמבקרים הפנימיים: תנאים ואיסורים</span></a></li>
+              <li><a class="scene-link" href="chapter5.html?scene=7"><span class="scene-idx">08</span><span>תקן 620: שימוש בעבודת מומחה מטעם המבקר</span></a></li>
+              <li><a class="scene-link" href="chapter5.html?scene=8"><span class="scene-idx">09</span><span>תקן 700: גיבוש חוות הדעת והמבנה הקבוע של הדוח</span></a></li>
+              <li><a class="scene-link" href="chapter5.html?scene=9"><span class="scene-idx">10</span><span>תקן 705: מתי מתאימים את חוות הדעת ומטריצת ההתאמות</span></a></li>
+              <li><a class="scene-link" href="chapter5.html?scene=10"><span class="scene-idx">11</span><span>מגבלה שההנהלה הטילה וניסוח הדוח המותאם</span></a></li>
+              <li><a class="scene-link" href="chapter5.html?scene=11"><span class="scene-idx">12</span><span>סיום: מהצהרת ההנהלה ועד החתימה בתחתית הדוח</span></a></li>
+            </ol>
+          </details>
+
+          <a class="chapter-cta" href="chapter5.html">
+            <span>כניסה לפרק 5</span>
+            <span class="cta-arrow" aria-hidden="true">←</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- CHAPTER 6 -->
+      <article class="chapter-card" style="--card-accent:#B45309; --card-soft:#FFFBEB; --card-border:rgba(180,83,9,0.28); --poster-bg:linear-gradient(135deg, #FFFBEB 0%, #EFF6FF 52%, #ECFDF5 100%);">
+        <div class="chapter-poster">
+          <svg class="poster-svg" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="58" cy="38" r="62" fill="rgba(180,83,9,0.09)"/>
+            <circle cx="306" cy="128" r="56" fill="rgba(30,58,138,0.08)"/>
+            <g stroke="rgba(180,83,9,0.22)" stroke-width="1.5" fill="none">
+              <rect x="26" y="48" width="48" height="58" rx="10" fill="rgba(255,255,255,0.58)"/>
+              <line x1="36" y1="64" x2="64" y2="64" stroke="#2546D4" stroke-width="1.8"/>
+              <line x1="36" y1="75" x2="60" y2="75" stroke="#5B3FD1" stroke-width="1.8"/>
+              <line x1="36" y1="86" x2="54" y2="86" stroke="#B45309" stroke-width="1.8"/>
+              <path d="M86 77 L116 77" stroke-dasharray="3 3"/>
+              <rect x="124" y="54" width="52" height="44" rx="10" fill="rgba(255,255,255,0.58)" stroke="rgba(30,58,138,0.26)"/>
+              <path d="M124 65 L142 65 L146 70 L176 70" stroke="#1E3A8A" stroke-width="1.6"/>
+              <circle cx="150" cy="83" r="6" stroke="#0F766E" stroke-width="1.8"/>
+              <path d="M147.5 83 L149.5 85 L153.5 80.5" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <span class="poster-watermark">06</span>
+
+          <div class="poster-top">
+            <span class="ep-badge">פרק 06</span>
+            <span class="ep-scenes-pill">15 סצנות · 45 שלבים</span>
+          </div>
+
+          <div class="poster-bottom">
+            <a class="std-chip" href="chapter6.html?scene=1" style="--chip-color:#2546D4;"><b>706</b> הדגשה</a>
+            <a class="std-chip" href="chapter6.html?scene=3" style="--chip-color:#5B3FD1;"><b>701</b> מרכזיים</a>
+            <a class="std-chip" href="chapter6.html?scene=5" style="--chip-color:#0369A1;"><b>710</b> השוואתי</a>
+            <a class="std-chip" href="chapter6.html?scene=7" style="--chip-color:#B45309;"><b>720</b> מידע אחר</a>
+            <a class="std-chip" href="chapter6.html?scene=9" style="--chip-color:#0F766E;"><b>260</b> ממשל</a>
+            <a class="std-chip" href="chapter6.html?scene=11" style="--chip-color:#B91C1C;"><b>265</b> בקרה</a>
+            <a class="std-chip" href="chapter6.html?scene=12" style="--chip-color:#1E3A8A;"><b>230</b> תיעוד</a>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <h3 class="chapter-title">מעבר לחוות הדעת</h3>
+          <p class="chapter-desc">
+            פסקאות הדגשת עניין ועניין אחר, עניינים מרכזיים בביקורת, מספרים מקבילים ומידע אחר בדוח השנתי, תקשורת עם הממשל התאגידי, ליקויי בקרה ותיעוד תיק הביקורת.
+          </p>
+
+          <div class="chapter-meta">
+            <span class="meta-tag speed">⚡ קצב 1.25×</span>
+            <span class="meta-tag">★ 15 נקודות מבחן</span>
+          </div>
+
+          <details class="scene-details">
+            <summary>
+              <span>הצג את 15 הסצנות בפרק 6</span>
+              <span class="summary-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <ol class="scene-list">
+              <li><a class="scene-link" href="chapter6.html?scene=0"><span class="scene-idx">01</span><span>פתיח: מעבר לחוות הדעת, הדוח המלא והתיעוד</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=1"><span class="scene-idx">02</span><span>תקן 706: פסקת הדגשת עניין</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=2"><span class="scene-idx">03</span><span>תקן 706: פסקת עניין אחר</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=3"><span class="scene-idx">04</span><span>תקן 701: איך קובעים עניין מרכזי בביקורת</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=4"><span class="scene-idx">05</span><span>תקן 701: ניסוח הסעיף ומתי לא מדווחים</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=5"><span class="scene-idx">06</span><span>תקן 710: מספרים מקבילים מול דוחות השוואתיים</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=6"><span class="scene-idx">07</span><span>תקן 710: מבקר קודם ותקופה שלא בוקרה</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=7"><span class="scene-idx">08</span><span>תקן 720: מה המבקר עושה עם המידע האחר</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=8"><span class="scene-idx">09</span><span>תקן 720: הצגה מוטעית וסעיף המידע האחר בדוח</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=9"><span class="scene-idx">10</span><span>תקן 260: התקשרות עם האחראים על הממשל התאגידי</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=10"><span class="scene-idx">11</span><span>תקן 260: כשהתקשורת לא עובדת ובחירת הנמענים</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=11"><span class="scene-idx">12</span><span>תקן 265: ליקויים וליקויים משמעותיים בבקרה הפנימית</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=12"><span class="scene-idx">13</span><span>תקן 230: מה התיעוד בתיק הביקורת צריך לאפשר</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=13"><span class="scene-idx">14</span><span>תקן 230: הרכבת התיק ושינויים אחרי תאריך הדוח</span></a></li>
+              <li><a class="scene-link" href="chapter6.html?scene=14"><span class="scene-idx">15</span><span>סיום: מעבר לחוות הדעת, הממשל ותיק הביקורת</span></a></li>
+            </ol>
+          </details>
+
+          <a class="chapter-cta" href="chapter6.html">
+            <span>כניסה לפרק 6</span>
+            <span class="cta-arrow" aria-hidden="true">←</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- CHAPTER 7 -->
+      <article class="chapter-card" style="--card-accent:#0369A1; --card-soft:#F0F9FF; --card-border:rgba(3,105,161,0.28); --poster-bg:linear-gradient(135deg, #F0F9FF 0%, #ECFDF5 52%, #F3F0FF 100%);">
+        <div class="chapter-poster">
+          <svg class="poster-svg" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="58" cy="38" r="62" fill="rgba(3,105,161,0.09)"/>
+            <circle cx="306" cy="128" r="56" fill="rgba(91,63,209,0.08)"/>
+            <g stroke="rgba(3,105,161,0.22)" stroke-width="1.5" fill="none">
+              <path d="M52 46 L76 55 L76 76 C76 92 64 102 52 106 C40 102 28 92 28 76 L28 55 Z" fill="rgba(255,255,255,0.58)"/>
+              <path d="M43 76 L49 82 L62 69" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M88 77 L118 77" stroke-dasharray="3 3"/>
+              <rect x="124" y="54" width="52" height="44" rx="10" fill="rgba(255,255,255,0.58)" stroke="rgba(91,63,209,0.26)"/>
+              <line x1="134" y1="68" x2="166" y2="68" stroke="#2546D4" stroke-width="1.8"/>
+              <line x1="134" y1="78" x2="158" y2="78" stroke="#B91C1C" stroke-width="1.8"/>
+              <line x1="134" y1="88" x2="152" y2="88" stroke="#B45309" stroke-width="1.8"/>
+            </g>
+          </svg>
+          <span class="poster-watermark">07</span>
+
+          <div class="poster-top">
+            <span class="ep-badge">פרק 07</span>
+            <span class="ep-scenes-pill">19 סצנות · 57 שלבים</span>
+          </div>
+
+          <div class="poster-bottom">
+            <a class="std-chip" href="chapter7.html?scene=1" style="--chip-color:#2546D4;"><b>2410</b> סקירה</a>
+            <a class="std-chip" href="chapter7.html?scene=6" style="--chip-color:#0F766E;"><b>910/911</b> בקרה</a>
+            <a class="std-chip" href="chapter7.html?scene=10" style="--chip-color:#B91C1C;"><b>אתיקה</b> אי תלות</a>
+            <a class="std-chip" href="chapter7.html?scene=13" style="--chip-color:#5B3FD1;"><b>200</b> מטרות</a>
+            <a class="std-chip" href="chapter7.html?scene=16" style="--chip-color:#B45309;"><b>220</b> איכות</a>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <h3 class="chapter-title">סקירה, בקרה פנימית, אתיקה ובקרת איכות</h3>
+          <p class="chapter-desc">
+            סקירת דוחות ביניים וביטחון מוגבל, בקרה פנימית על דיווח כספי ומסגרת COSO, כללי התנהגות מקצועית ואי תלות, מטרות המבקר וסיכון הביקורת, וניהול איכות ברמת ההתקשרות.
+          </p>
+
+          <div class="chapter-meta">
+            <span class="meta-tag speed">⚡ קצב 1.25×</span>
+            <span class="meta-tag">★ 19 נקודות מבחן</span>
+          </div>
+
+          <details class="scene-details">
+            <summary>
+              <span>הצג את 19 הסצנות בפרק 7</span>
+              <span class="summary-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <ol class="scene-list">
+              <li><a class="scene-link" href="chapter7.html?scene=0"><span class="scene-idx">01</span><span>פתיחה: סקירה, בקרה פנימית, אתיקה ובקרת איכות</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=1"><span class="scene-idx">02</span><span>תקן 2410: מהי סקירת ביניים</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=2"><span class="scene-idx">03</span><span>תקן 2410: מטרת הסקירה ורמת הביטחון</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=3"><span class="scene-idx">04</span><span>תקן 2410: נהלי הסקירה</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=4"><span class="scene-idx">05</span><span>תקן 2410: אירועים לאחר המאזן, עסק חי ומצגים</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=5"><span class="scene-idx">06</span><span>תקן 2410: דוח הסקירה ושינויים במסקנה</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=6"><span class="scene-idx">07</span><span>תקנים 910 ו-911: בקרה פנימית על דיווח כספי, הרקע</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=7"><span class="scene-idx">08</span><span>תקנים 910 ו-911: גישת הרכיבים</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=8"><span class="scene-idx">09</span><span>תקנים 910 ו-911: מהלך הביקורת על הבקרה הפנימית</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=9"><span class="scene-idx">10</span><span>תקנים 910 ו-911: ליקויים וחולשה מהותית</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=10"><span class="scene-idx">11</span><span>אתיקה: כללי התנהגות מקצועית, חמשת העקרונות</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=11"><span class="scene-idx">12</span><span>אתיקה: סודיות ואיסורים מרכזיים</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=12"><span class="scene-idx">13</span><span>אתיקה: אי תלות, איומים ואמצעי הגנה</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=13"><span class="scene-idx">14</span><span>תקן 200: המטרות הכוללות של המבקר</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=14"><span class="scene-idx">15</span><span>תקן 200: ביטחון סביר ומגבלות מובנות</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=15"><span class="scene-idx">16</span><span>תקן 200: סיכון ביקורת, ספקנות ושיקול דעת</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=16"><span class="scene-idx">17</span><span>תקן 220: בקרת איכות ברמת הביקורת</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=17"><span class="scene-idx">18</span><span>תקן 220: התייעצות, חילוקי דעות וסקירת איכות</span></a></li>
+              <li><a class="scene-link" href="chapter7.html?scene=18"><span class="scene-idx">19</span><span>סיום: סולם רמות הביטחון וסיכום פרק 7</span></a></li>
+            </ol>
+          </details>
+
+          <a class="chapter-cta" href="chapter7.html">
+            <span>כניסה לפרק 7</span>
+            <span class="cta-arrow" aria-hidden="true">←</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- CHAPTER 8 -->
+      <article class="chapter-card" style="--card-accent:#9D174D; --card-soft:#FDF2F8; --card-border:rgba(157,23,77,0.28); --poster-bg:linear-gradient(135deg, #FDF2F8 0%, #EEF2FF 52%, #ECFDF5 100%);">
+        <div class="chapter-poster">
+          <svg class="poster-svg" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="58" cy="38" r="62" fill="rgba(157,23,77,0.09)"/>
+            <circle cx="306" cy="128" r="56" fill="rgba(15,118,110,0.09)"/>
+            <g stroke="rgba(157,23,77,0.22)" stroke-width="1.5" fill="none">
+              <line x1="52" y1="48" x2="52" y2="100"/>
+              <line x1="34" y1="62" x2="70" y2="62"/>
+              <path d="M34 62 L27 80 Q34 86 41 80 Z" fill="rgba(255,255,255,0.58)"/>
+              <path d="M70 62 L63 80 Q70 86 77 80 Z" fill="rgba(255,255,255,0.58)"/>
+              <line x1="40" y1="100" x2="64" y2="100" stroke-width="2"/>
+              <path d="M88 77 L118 77" stroke-dasharray="3 3"/>
+              <rect x="124" y="54" width="52" height="44" rx="10" fill="rgba(255,255,255,0.58)" stroke="rgba(15,118,110,0.28)"/>
+              <line x1="134" y1="68" x2="166" y2="68" stroke="#2546D4" stroke-width="1.8"/>
+              <line x1="134" y1="78" x2="160" y2="78" stroke="#0F766E" stroke-width="1.8"/>
+              <circle cx="150" cy="88" r="3" fill="#9D174D" stroke="none"/>
+            </g>
+          </svg>
+          <span class="poster-watermark">08</span>
+
+          <div class="poster-top">
+            <span class="ep-badge">פרק 08 · פרק הסיום</span>
+            <span class="ep-scenes-pill">19 סצנות · 57 שלבים</span>
+          </div>
+
+          <div class="poster-bottom">
+            <a class="std-chip" href="chapter8.html?scene=1" style="--chip-color:#2546D4;"><b>250</b> חוק ורגולציה</a>
+            <a class="std-chip" href="chapter8.html?scene=11" style="--chip-color:#0F766E;"><b>402</b> לשכת שירות</a>
+            <a class="std-chip" href="chapter8.html?scene=17" style="--chip-color:#5B3FD1;"><b>1-8</b> סיכום הסדרה</a>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <h3 class="chapter-title">חוק ורגולציה, לשכות שירות וסיכום הסדרה</h3>
+          <p class="chapter-desc">
+            חלוקת אחריות ושתי הקטגוריות בתקן 250, הדגשים הישראליים, סממנים לחשד ודיווח, לשכות שירות ודוחות סוג א' וסוג ב' בתקן 402, וחיבור כל שמונת הפרקים לסיפור אחד.
+          </p>
+
+          <div class="chapter-meta">
+            <span class="meta-tag speed">⚡ קצב 1.25×</span>
+            <span class="meta-tag">★ 19 נקודות מבחן</span>
+          </div>
+
+          <details class="scene-details">
+            <summary>
+              <span>הצג את 19 הסצנות בפרק 8</span>
+              <span class="summary-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <ol class="scene-list">
+              <li><a class="scene-link" href="chapter8.html?scene=0"><span class="scene-idx">01</span><span>פתיחה: חוק ורגולציה, לשכות שירות וסיכום הסדרה</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=1"><span class="scene-idx">02</span><span>תקן 250: המסגרת החוקית ומי אחראי לקיים אותה</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=2"><span class="scene-idx">03</span><span>תקן 250: למה קשה במיוחד לזהות אי קיום</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=3"><span class="scene-idx">04</span><span>תקן 250: שתי הקטגוריות, הלב של התקן</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=4"><span class="scene-idx">05</span><span>תקן 250: נהלים לגבי קטגוריה א'</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=5"><span class="scene-idx">06</span><span>תקן 250: נהלים לגבי קטגוריה ב' והצהרות בכתב</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=6"><span class="scene-idx">07</span><span>תקן 250: סממנים לאי קיום והערכת ההשפעה</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=7"><span class="scene-idx">08</span><span>תקן 250: דיון עם ההנהלה וייעוץ משפטי</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=8"><span class="scene-idx">09</span><span>תקן 250: השלכות על שאר הביקורת ופרישה מההתקשרות</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=9"><span class="scene-idx">10</span><span>תקן 250: תקשורת עם הדירקטוריון וגבול הדיווח החיצוני</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=10"><span class="scene-idx">11</span><span>תקן 250: ההשפעה על דוח המבקר והתיעוד</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=11"><span class="scene-idx">12</span><span>תקן 402: מהי לשכת שירות</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=12"><span class="scene-idx">13</span><span>תקן 402: קביעת החשיבות של לשכת השירות</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=13"><span class="scene-idx">14</span><span>תקן 402: הבנה מספקת ושלוש הדרכים לראיות על בקרות</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=14"><span class="scene-idx">15</span><span>תקן 402: דוח מסוג א' ודוח מסוג ב'</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=15"><span class="scene-idx">16</span><span>תקן 402: בדיקות מבססות בלשכה ודוח המבקר</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=16"><span class="scene-idx">17</span><span>סיכום פרק 8: תקן 250 ותקן 402</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=17"><span class="scene-idx">18</span><span>סיכום הסדרה: מההתקשרות ועד הדוח</span></a></li>
+              <li><a class="scene-link" href="chapter8.html?scene=18"><span class="scene-idx">19</span><span>מילה אחרונה: ביטחון סביר ושלוש השאלות לבחינה</span></a></li>
+            </ol>
+          </details>
+
+          <a class="chapter-cta" href="chapter8.html">
+            <span>כניסה לפרק 8</span>
+            <span class="cta-arrow" aria-hidden="true">←</span>
+          </a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Quick Standards Directory -->
+    <section class="standards-panel" aria-label="קפיצה ישירה לפי תקן">
+      <div class="section-head" style="margin-bottom:0;">
+        <div>
+          <span class="section-kicker">אינדקס תקנים מהיר</span>
+          <h2 class="section-title" style="font-size:20px;">קפיצה ישירה לכל תקן בסדרה</h2>
+        </div>
+        <span class="section-note">לחיצה פותחת ישירות את סצנת הפתיחה של התקן</span>
+      </div>
+
+      <div class="standards-grid">
+        <a class="std-index-pill" href="chapter1.html?scene=0" style="--pill-color:#2546D4; --pill-soft:#EEF2FF; --pill-border:rgba(37,70,212,0.28);">
+          <span class="std-num">210</span><span>הסכמה על תנאי התקשרות</span><span class="std-ch-tag">פרק 1</span>
+        </a>
+        <a class="std-index-pill" href="chapter1.html?scene=3" style="--pill-color:#0F766E; --pill-soft:#ECFDF5; --pill-border:rgba(15,118,110,0.28);">
+          <span class="std-num">300</span><span>תכנון הביקורת</span><span class="std-ch-tag">פרק 1</span>
+        </a>
+        <a class="std-index-pill" href="chapter1.html?scene=5" style="--pill-color:#5B3FD1; --pill-soft:#F3F0FF; --pill-border:rgba(91,63,209,0.28);">
+          <span class="std-num">315</span><span>זיהוי והערכת סיכונים</span><span class="std-ch-tag">פרק 1</span>
+        </a>
+        <a class="std-index-pill" href="chapter2.html?scene=0" style="--pill-color:#B91C1C; --pill-soft:#FEF2F2; --pill-border:rgba(185,28,28,0.26);">
+          <span class="std-num">240</span><span>אחריות המבקר לגבי תרמית</span><span class="std-ch-tag">פרק 2</span>
+        </a>
+        <a class="std-index-pill" href="chapter2.html?scene=3" style="--pill-color:#0369A1; --pill-soft:#F0F9FF; --pill-border:rgba(3,105,161,0.26);">
+          <span class="std-num">320</span><span>מהותיות בתכנון ובביצוע</span><span class="std-ch-tag">פרק 2</span>
+        </a>
+        <a class="std-index-pill" href="chapter2.html?scene=5" style="--pill-color:#0F766E; --pill-soft:#ECFDF5; --pill-border:rgba(15,118,110,0.28);">
+          <span class="std-num">330</span><span>מענה לסיכונים המוערכים</span><span class="std-ch-tag">פרק 2</span>
+        </a>
+        <a class="std-index-pill" href="chapter2.html?scene=8" style="--pill-color:#4F46E5; --pill-soft:#EEF2FF; --pill-border:rgba(79,70,229,0.26);">
+          <span class="std-num">500</span><span>ראיות ביקורת ו-IPE</span><span class="std-ch-tag">פרק 2</span>
+        </a>
+        <a class="std-index-pill" href="chapter3.html?scene=1" style="--pill-color:#2546D4; --pill-soft:#EEF2FF; --pill-border:rgba(37,70,212,0.28);">
+          <span class="std-num">501</span><span>מלאי, תביעות ומגזרים</span><span class="std-ch-tag">פרק 3</span>
+        </a>
+        <a class="std-index-pill" href="chapter3.html?scene=5" style="--pill-color:#0F766E; --pill-soft:#ECFDF5; --pill-border:rgba(15,118,110,0.28);">
+          <span class="std-num">505</span><span>אישורים חיצוניים</span><span class="std-ch-tag">פרק 3</span>
+        </a>
+        <a class="std-index-pill" href="chapter3.html?scene=8" style="--pill-color:#5B3FD1; --pill-soft:#F3F0FF; --pill-border:rgba(91,63,209,0.28);">
+          <span class="std-num">520</span><span>נהלים אנליטיים</span><span class="std-ch-tag">פרק 3</span>
+        </a>
+        <a class="std-index-pill" href="chapter3.html?scene=11" style="--pill-color:#B91C1C; --pill-soft:#FEF2F2; --pill-border:rgba(185,28,28,0.26);">
+          <span class="std-num">450</span><span>הערכת הצגות מוטעות</span><span class="std-ch-tag">פרק 3</span>
+        </a>
+        <a class="std-index-pill" href="chapter4.html?scene=1" style="--pill-color:#2546D4; --pill-soft:#EEF2FF; --pill-border:rgba(37,70,212,0.28);">
+          <span class="std-num">530</span><span>דגימה בביקורת</span><span class="std-ch-tag">פרק 4</span>
+        </a>
+        <a class="std-index-pill" href="chapter4.html?scene=5" style="--pill-color:#5B3FD1; --pill-soft:#F3F0FF; --pill-border:rgba(91,63,209,0.28);">
+          <span class="std-num">540</span><span>אומדנים חשבונאיים</span><span class="std-ch-tag">פרק 4</span>
+        </a>
+        <a class="std-index-pill" href="chapter4.html?scene=8" style="--pill-color:#B45309; --pill-soft:#FFFBEB; --pill-border:rgba(180,83,9,0.28);">
+          <span class="std-num">550</span><span>צדדים קשורים</span><span class="std-ch-tag">פרק 4</span>
+        </a>
+        <a class="std-index-pill" href="chapter4.html?scene=11" style="--pill-color:#0369A1; --pill-soft:#F0F9FF; --pill-border:rgba(3,105,161,0.26);">
+          <span class="std-num">560</span><span>אירועים לאחר המאזן</span><span class="std-ch-tag">פרק 4</span>
+        </a>
+        <a class="std-index-pill" href="chapter4.html?scene=13" style="--pill-color:#B91C1C; --pill-soft:#FEF2F2; --pill-border:rgba(185,28,28,0.26);">
+          <span class="std-num">570</span><span>עסק חי</span><span class="std-ch-tag">פרק 4</span>
+        </a>
+        <a class="std-index-pill" href="chapter5.html?scene=1" style="--pill-color:#2546D4; --pill-soft:#EEF2FF; --pill-border:rgba(37,70,212,0.28);">
+          <span class="std-num">580</span><span>הצהרות בכתב</span><span class="std-ch-tag">פרק 5</span>
+        </a>
+        <a class="std-index-pill" href="chapter5.html?scene=3" style="--pill-color:#0369A1; --pill-soft:#F0F9FF; --pill-border:rgba(3,105,161,0.26);">
+          <span class="std-num">600</span><span>ביקורת קבוצה</span><span class="std-ch-tag">פרק 5</span>
+        </a>
+        <a class="std-index-pill" href="chapter5.html?scene=5" style="--pill-color:#0F766E; --pill-soft:#ECFDF5; --pill-border:rgba(15,118,110,0.28);">
+          <span class="std-num">610</span><span>ביקורת פנימית</span><span class="std-ch-tag">פרק 5</span>
+        </a>
+        <a class="std-index-pill" href="chapter5.html?scene=7" style="--pill-color:#B45309; --pill-soft:#FFFBEB; --pill-border:rgba(180,83,9,0.28);">
+          <span class="std-num">620</span><span>מומחה המבקר</span><span class="std-ch-tag">פרק 5</span>
+        </a>
+        <a class="std-index-pill" href="chapter5.html?scene=8" style="--pill-color:#1E3A8A; --pill-soft:#EFF6FF; --pill-border:rgba(30,58,138,0.28);">
+          <span class="std-num">700</span><span>גיבוש חוות הדעת</span><span class="std-ch-tag">פרק 5</span>
+        </a>
+        <a class="std-index-pill" href="chapter5.html?scene=9" style="--pill-color:#B91C1C; --pill-soft:#FEF2F2; --pill-border:rgba(185,28,28,0.26);">
+          <span class="std-num">705</span><span>התאמות לחוות הדעת</span><span class="std-ch-tag">פרק 5</span>
+        </a>
+        <a class="std-index-pill" href="chapter6.html?scene=1" style="--pill-color:#2546D4; --pill-soft:#EEF2FF; --pill-border:rgba(37,70,212,0.28);">
+          <span class="std-num">706</span><span>הדגשת עניין ועניין אחר</span><span class="std-ch-tag">פרק 6</span>
+        </a>
+        <a class="std-index-pill" href="chapter6.html?scene=3" style="--pill-color:#5B3FD1; --pill-soft:#F3F0FF; --pill-border:rgba(91,63,209,0.28);">
+          <span class="std-num">701</span><span>עניינים מרכזיים בביקורת</span><span class="std-ch-tag">פרק 6</span>
+        </a>
+        <a class="std-index-pill" href="chapter6.html?scene=5" style="--pill-color:#0369A1; --pill-soft:#F0F9FF; --pill-border:rgba(3,105,161,0.26);">
+          <span class="std-num">710</span><span>מידע השוואתי</span><span class="std-ch-tag">פרק 6</span>
+        </a>
+        <a class="std-index-pill" href="chapter6.html?scene=7" style="--pill-color:#B45309; --pill-soft:#FFFBEB; --pill-border:rgba(180,83,9,0.28);">
+          <span class="std-num">720</span><span>מידע אחר בדוח השנתי</span><span class="std-ch-tag">פרק 6</span>
+        </a>
+        <a class="std-index-pill" href="chapter6.html?scene=9" style="--pill-color:#0F766E; --pill-soft:#ECFDF5; --pill-border:rgba(15,118,110,0.28);">
+          <span class="std-num">260</span><span>ממשל תאגידי</span><span class="std-ch-tag">פרק 6</span>
+        </a>
+        <a class="std-index-pill" href="chapter6.html?scene=11" style="--pill-color:#B91C1C; --pill-soft:#FEF2F2; --pill-border:rgba(185,28,28,0.26);">
+          <span class="std-num">265</span><span>ליקויים בבקרה הפנימית</span><span class="std-ch-tag">פרק 6</span>
+        </a>
+        <a class="std-index-pill" href="chapter6.html?scene=12" style="--pill-color:#1E3A8A; --pill-soft:#EFF6FF; --pill-border:rgba(30,58,138,0.28);">
+          <span class="std-num">230</span><span>תיעוד הביקורת</span><span class="std-ch-tag">פרק 6</span>
+        </a>
+        <a class="std-index-pill" href="chapter7.html?scene=1" style="--pill-color:#2546D4; --pill-soft:#EEF2FF; --pill-border:rgba(37,70,212,0.28);">
+          <span class="std-num">2410</span><span>סקירת מידע כספי ביניים</span><span class="std-ch-tag">פרק 7</span>
+        </a>
+        <a class="std-index-pill" href="chapter7.html?scene=6" style="--pill-color:#0F766E; --pill-soft:#ECFDF5; --pill-border:rgba(15,118,110,0.28);">
+          <span class="std-num">910-911</span><span>בקרה פנימית על דיווח כספי</span><span class="std-ch-tag">פרק 7</span>
+        </a>
+        <a class="std-index-pill" href="chapter7.html?scene=10" style="--pill-color:#B91C1C; --pill-soft:#FEF2F2; --pill-border:rgba(185,28,28,0.26);">
+          <span class="std-num">אתיקה</span><span>כללי התנהגות ואי תלות</span><span class="std-ch-tag">פרק 7</span>
+        </a>
+        <a class="std-index-pill" href="chapter7.html?scene=13" style="--pill-color:#5B3FD1; --pill-soft:#F3F0FF; --pill-border:rgba(91,63,209,0.28);">
+          <span class="std-num">200</span><span>מטרות כוללות של המבקר</span><span class="std-ch-tag">פרק 7</span>
+        </a>
+        <a class="std-index-pill" href="chapter7.html?scene=16" style="--pill-color:#B45309; --pill-soft:#FFFBEB; --pill-border:rgba(180,83,9,0.28);">
+          <span class="std-num">220</span><span>בקרת איכות ברמת הביקורת</span><span class="std-ch-tag">פרק 7</span>
+        </a>
+        <a class="std-index-pill" href="chapter8.html?scene=1" style="--pill-color:#2546D4; --pill-soft:#EEF2FF; --pill-border:rgba(37,70,212,0.28);">
+          <span class="std-num">250</span><span>חוק ורגולציה</span><span class="std-ch-tag">פרק 8</span>
+        </a>
+        <a class="std-index-pill" href="chapter8.html?scene=11" style="--pill-color:#0F766E; --pill-soft:#ECFDF5; --pill-border:rgba(15,118,110,0.28);">
+          <span class="std-num">402</span><span>לשכות שירות</span><span class="std-ch-tag">פרק 8</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span>סרט הביקורת · דף בית מאוחד לפרקים 1, 2, 3, 4, 5, 6, 7 ו-8</span>
+      <div class="footer-shortcuts">
+        <span class="kbd-pill">⚡ קצב ברירת מחדל 1.25× בכל הפרקים</span>
+        <span class="kbd-pill">Space · קריינות</span>
+        <span class="kbd-pill">← / → · ניווט סצנות</span>
+      </div>
+    </footer>
+
+  </main>
+
+</body>
+</html>

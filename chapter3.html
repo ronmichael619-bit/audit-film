@@ -1,0 +1,3344 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F6">
+<title>סרט הביקורת · פרק 3: מהראיה אל המסקנה (501 · 505 · 520 · 450)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F5F1;
+    --surface: #FFFFFF;
+    --surface-soft: rgba(255, 255, 255, 0.84);
+    --ink: #141B2D;
+    --ink-soft: #455066;
+    --ink-muted: #768096;
+    --hairline: rgba(20, 27, 45, 0.08);
+    --hairline-strong: rgba(20, 27, 45, 0.14);
+
+    /* Chapter 3 standard accents */
+    --cintro: #1E3A8A;
+    --cintro-soft: #EFF6FF;
+    --cintro-border: rgba(30, 58, 138, 0.24);
+
+    --c501: #2546D4;
+    --c501-soft: #EEF2FF;
+    --c501-border: rgba(37, 70, 212, 0.24);
+
+    --c505: #0F766E;
+    --c505-soft: #ECFDF5;
+    --c505-border: rgba(15, 118, 110, 0.24);
+
+    --c520: #5B3FD1;
+    --c520-soft: #F3F0FF;
+    --c520-border: rgba(91, 63, 209, 0.24);
+
+    --c450: #B91C1C;
+    --c450-soft: #FEF2F2;
+    --c450-border: rgba(185, 28, 28, 0.24);
+
+    --exam-bg: #FFFBF2;
+    --exam-border: rgba(196, 122, 34, 0.30);
+    --exam-ink: #8C4A08;
+    --exam-accent: #C86D17;
+
+    --danger: #C93B3B;
+    --danger-soft: #FEF2F2;
+    --success: #0F7B58;
+    --success-soft: #ECFDF5;
+
+    --active-accent: var(--cintro);
+    --active-soft: var(--cintro-soft);
+    --active-border: var(--cintro-border);
+
+    --radius-xl: 26px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-shell: 0 24px 64px -20px rgba(20, 27, 45, 0.14), 0 4px 16px -4px rgba(20, 27, 45, 0.06);
+    --shadow-card: 0 10px 28px -12px rgba(20, 27, 45, 0.10), 0 1px 3px rgba(20, 27, 45, 0.05);
+    --shadow-float: 0 8px 20px -8px rgba(20, 27, 45, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background:
+      radial-gradient(900px 600px at 85% -10%, rgba(37, 70, 212, 0.08), transparent 60%),
+      radial-gradient(700px 500px at 10% 105%, rgba(200, 109, 23, 0.07), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    min-height: 100dvh;
+  }
+
+  /* Mobile-first Film Shell */
+  .film-shell {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100dvh;
+    background: linear-gradient(180deg, #FCFBF8 0%, #F7F6F2 100%);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 540px) {
+    body {
+      padding: 18px 16px;
+      align-items: center;
+    }
+    .film-shell {
+      min-height: min(890px, calc(100dvh - 36px));
+      max-height: 940px;
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-shell);
+    }
+  }
+
+  .ambient-glow {
+    position: absolute;
+    inset: -60px -40px auto -40px;
+    height: 230px;
+    background: radial-gradient(circle at 50% 25%, var(--active-soft), transparent 72%);
+    opacity: 0.92;
+    pointer-events: none;
+    transition: background 0.55s ease;
+    z-index: 0;
+  }
+
+  /* Top Chrome */
+  .top-chrome {
+    position: relative;
+    z-index: 5;
+    padding: max(12px, env(safe-area-inset-top)) 16px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .chapter-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .home-link {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid var(--hairline-strong);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .home-link:hover {
+    background: #FFFFFF;
+    color: var(--active-accent);
+    border-color: var(--active-border);
+  }
+
+  .film-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--active-accent);
+    box-shadow: 0 0 0 4px var(--active-soft);
+    flex-shrink: 0;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .film-dot.playing {
+    animation: recPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes recPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.24); opacity: 0.72; }
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .brand-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .icon-pill {
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .icon-pill:hover {
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+
+  .icon-pill.active {
+    background: var(--active-soft);
+    border-color: var(--active-border);
+    color: var(--active-accent);
+  }
+
+  .scene-counter {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--hairline);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  /* Segmented Timeline (15 scenes) */
+  .timeline-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .timeline-bars {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 3px;
+    align-items: center;
+  }
+
+  .t-seg {
+    position: relative;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(20, 27, 45, 0.10);
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    border: none;
+    transition: height 0.2s ease;
+  }
+
+  .t-seg::after {
+    content: "";
+    position: absolute;
+    inset: -9px 0;
+  }
+
+  .t-seg:hover {
+    height: 7px;
+  }
+
+  .t-seg-fill {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--active-accent);
+    transition: background 0.35s ease, width 0.22s linear;
+  }
+
+  .t-seg.done .t-seg-fill {
+    width: 100%;
+    opacity: 0.7;
+  }
+
+  .timeline-acts {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .act-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 10.8px;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+
+  .act-chip.active {
+    background: var(--active-soft);
+    color: var(--active-accent);
+    border-color: var(--active-border);
+    font-weight: 800;
+  }
+
+  .act-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* Main Scrollable Body */
+  .film-body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 2px 16px 14px;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+  }
+
+  /* Animated Visual Stage */
+  .stage-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3.18;
+    min-height: 274px;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(165deg, #FFFFFF 0%, #F4F6FB 60%, #EFECE5 100%);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .stage-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .stage-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .stage-badge-row {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    left: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    z-index: 6;
+  }
+
+  .std-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--active-border);
+    box-shadow: 0 4px 14px -6px rgba(20, 27, 45, 0.16);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--active-accent);
+    transition: all 0.35s ease;
+  }
+
+  .std-pill-sub {
+    font-weight: 500;
+    color: var(--ink-soft);
+    font-size: 10.5px;
+  }
+
+  .time-pill {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(20, 27, 45, 0.07);
+    backdrop-filter: blur(8px);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Upper Prop Zone */
+  .prop-stage {
+    position: absolute;
+    top: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 89%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    z-index: 5;
+  }
+
+  .prop-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(20, 27, 45, 0.09);
+    border-radius: 14px;
+    padding: 7px 10px;
+    box-shadow: 0 10px 26px -14px rgba(20, 27, 45, 0.16);
+    animation: propRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes propRise {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .prop-title {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    gap: 6px;
+  }
+
+  .prop-chip {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--active-soft);
+    color: var(--active-accent);
+    white-space: nowrap;
+  }
+
+  .prop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+  }
+
+  .prop-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    padding: 3.5px 7px;
+    border-radius: 8px;
+    background: rgba(20, 27, 45, 0.038);
+    animation: itemSlide 0.36s ease forwards;
+  }
+
+  .prop-item.ok { background: var(--success-soft); color: var(--success); }
+  .prop-item.no { background: var(--danger-soft); color: var(--danger); text-decoration: line-through; }
+  .prop-item.warn { background: #FEF3C7; color: #92400E; }
+  .prop-item.accent { background: var(--active-soft); color: var(--active-accent); }
+
+  @keyframes itemSlide {
+    from { opacity: 0.4; transform: translateX(6px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .prop-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5px;
+  }
+
+  .prop-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .prop-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .pillar-mini {
+    background: var(--active-soft);
+    border: 1px solid var(--active-border);
+    border-radius: 8px;
+    padding: 5px 3px;
+    text-align: center;
+    font-size: 9.2px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.22;
+  }
+
+  .pillar-mini.hi {
+    background: var(--active-accent);
+    color: #FFFFFF;
+    border-color: var(--active-accent);
+    box-shadow: 0 4px 12px -4px var(--active-border);
+  }
+
+  .sig-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 3px;
+  }
+
+  .sig-box {
+    border: 1px dashed rgba(20, 27, 45, 0.22);
+    border-radius: 8px;
+    padding: 4.5px 7px;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+    background: #FFFFFF;
+  }
+
+  .sig-box.signed {
+    border-style: solid;
+    border-color: rgba(15, 123, 88, 0.38);
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .sig-box.missing {
+    border-color: rgba(201, 59, 59, 0.42);
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  /* Speech bubbles on stage */
+  .speech-bubble {
+    position: absolute;
+    max-width: 63%;
+    padding: 7px 11px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(20, 27, 45, 0.09);
+    box-shadow: var(--shadow-float);
+    font-size: 11.5px;
+    line-height: 1.38;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 7;
+  }
+
+  .speech-bubble.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .speech-bubble .speaker {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .speech-bubble.cpa {
+    right: 76px;
+    bottom: 27px;
+    border-bottom-right-radius: 4px;
+    border-color: var(--active-border);
+  }
+
+  .speech-bubble.cpa .speaker { color: var(--active-accent); }
+
+  .speech-bubble.client {
+    left: 76px;
+    bottom: 27px;
+    border-bottom-left-radius: 4px;
+    border-color: rgba(15, 118, 110, 0.24);
+  }
+
+  .speech-bubble.client .speaker { color: #0F766E; }
+
+  .char-tag {
+    position: absolute;
+    bottom: 7px;
+    padding: 2.5px 8px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.93);
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(20, 27, 45, 0.08);
+    z-index: 6;
+  }
+
+  .char-tag.cpa-tag { right: 10px; color: var(--active-accent); }
+  .char-tag.client-tag { left: 10px; color: #0F766E; }
+
+  /* SVG animations */
+  .char-float-cpa { animation: breathe 4.2s ease-in-out infinite; transform-origin: center bottom; }
+  .char-float-client { animation: breathe 4.6s ease-in-out 0.6s infinite; transform-origin: center bottom; }
+  @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.4px); } }
+
+  .eye-blink { animation: blink 5.2s infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96%, 98% { transform: scaleY(0.12); } }
+
+  .mouth-talk { animation: talkPulse 0.42s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes talkPulse { 0%, 100% { transform: scaleY(0.65); } 50% { transform: scaleY(1.35); } }
+
+  .sun-beam { animation: beamShift 9s ease-in-out infinite alternate; }
+  @keyframes beamShift { from { opacity: 0.35; transform: translateX(0); } to { opacity: 0.6; transform: translateX(8px); } }
+
+  .radar-ring { animation: radarPulse 2.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes radarPulse { 0% { transform: scale(0.7); opacity: 0.55; } 100% { transform: scale(1.45); opacity: 0; } }
+
+  /* Scene Headline & Interactive Beat Selector */
+  .scene-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 2px 2px 0;
+  }
+
+  .scene-kicker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .scene-act-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--active-accent);
+  }
+
+  .beat-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .beat-tab {
+    border: 1px solid var(--hairline);
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .beat-tab.active {
+    background: var(--active-accent);
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+
+  .scene-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.26;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  /* Mobile-First Audio Control Bar + Full Narration Box */
+  .narration-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-lg);
+    padding: 13px 14px 14px;
+    box-shadow: 0 6px 20px -12px rgba(20, 27, 45, 0.10);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .audio-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .read-aloud-btn {
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 13px;
+    border: 1.5px solid var(--active-accent);
+    background: var(--active-soft);
+    color: var(--active-accent);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    flex: 1 1 auto;
+    min-width: 150px;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  .read-aloud-btn:active {
+    transform: scale(0.98);
+  }
+
+  .read-aloud-btn.speaking {
+    background: var(--active-accent);
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px -10px var(--active-accent);
+  }
+
+  .audio-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .speed-pill {
+    min-height: 40px;
+    padding: 0 10px;
+    border-radius: 11px;
+    border: 1px solid var(--hairline-strong);
+    background: #F8F9FC;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    touch-action: manipulation;
+  }
+
+  .speed-pill:hover {
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+
+  .narration-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .status-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+
+  .eq-bars span {
+    width: 2.5px;
+    border-radius: 2px;
+    background: var(--active-accent);
+    height: 4px;
+  }
+
+  .eq-bars.live span:nth-child(1) { animation: eq 0.95s ease-in-out infinite; }
+  .eq-bars.live span:nth-child(2) { animation: eq 0.72s ease-in-out 0.16s infinite; }
+  .eq-bars.live span:nth-child(3) { animation: eq 1.1s ease-in-out 0.3s infinite; }
+
+  @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+
+  .narration-text {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .narration-text .sent {
+    display: inline;
+    border-radius: 6px;
+    padding: 1px 2px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    cursor: pointer;
+  }
+
+  .narration-text .sent:hover {
+    background: rgba(20, 27, 45, 0.04);
+  }
+
+  .narration-text .sent.active-sent {
+    background: var(--active-soft);
+    color: var(--ink);
+    box-shadow: 0 0 0 2px var(--active-soft);
+  }
+
+  .narration-text strong {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .tts-notice {
+    display: none;
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #FEF3C7;
+    color: #92400E;
+    font-weight: 600;
+  }
+
+  .tts-notice.show {
+    display: block;
+  }
+
+  /* Key Takeaway Box inside Narration */
+  .concept-box {
+    background: rgba(20, 27, 45, 0.028);
+    border-right: 3px solid var(--active-accent);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 12.8px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .concept-box b {
+    color: var(--active-accent);
+    font-weight: 800;
+  }
+
+  /* Exam Point Card */
+  .exam-card {
+    background: linear-gradient(155deg, #FFFDF7 0%, var(--exam-bg) 100%);
+    border: 1px solid var(--exam-border);
+    border-radius: var(--radius-lg);
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .exam-card.reading-exam {
+    border-color: var(--exam-accent);
+    box-shadow: 0 0 0 3px rgba(200, 109, 23, 0.16);
+  }
+
+  .exam-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .exam-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--exam-ink);
+  }
+
+  .exam-icon {
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    background: rgba(200, 109, 23, 0.15);
+    color: var(--exam-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .exam-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .exam-ref {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--exam-accent);
+    background: rgba(200, 109, 23, 0.10);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .exam-speak-btn {
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(200, 109, 23, 0.35);
+    background: #FFFFFF;
+    color: var(--exam-ink);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    touch-action: manipulation;
+  }
+
+  .exam-speak-btn:active { transform: scale(0.96); }
+
+  .exam-body {
+    margin: 0;
+    font-size: 13.8px;
+    line-height: 1.62;
+    color: #4A3214;
+    font-weight: 500;
+  }
+
+  .exam-body strong {
+    color: #2D1C07;
+    font-weight: 800;
+  }
+
+  /* Recap Strip on Scene 15 */
+  .recap-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .recap-pill {
+    background: #FFFFFF;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 13px;
+    padding: 9px 8px;
+    text-align: center;
+  }
+
+  .recap-pill b { display: block; font-size: 13.5px; color: var(--ink); }
+  .recap-pill span { font-size: 10.5px; color: var(--ink-muted); font-weight: 600; }
+
+  /* End-of-Chapter Next Button */
+  .chapter-end-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .chapter-end-cta[hidden] {
+    display: none;
+  }
+
+  .next-chapter-btn {
+    min-height: 50px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: var(--active-accent);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 12px 24px -10px var(--active-accent);
+    transition: transform 0.16s ease, filter 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  .next-chapter-btn:hover { filter: brightness(1.06); }
+  .next-chapter-btn:active { transform: scale(0.98); }
+
+  .next-chapter-sub {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-top: 1px;
+  }
+
+  .next-chapter-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Bottom Navigation Dock */
+  .bottom-dock {
+    position: relative;
+    z-index: 8;
+    padding: 10px 16px max(14px, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(247, 246, 242, 0) 0%, rgba(247, 246, 242, 0.96) 24%, #F7F6F2 100%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    height: 48px;
+    border-radius: 16px;
+    border: 1px solid var(--hairline-strong);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: transform 0.16s ease, background 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 4px 12px -6px rgba(20, 27, 45, 0.12);
+    touch-action: manipulation;
+  }
+
+  .nav-btn:active { transform: scale(0.97); }
+  .nav-btn:disabled { opacity: 0.38; cursor: default; transform: none; }
+
+  .btn-prev { padding: 0 14px; min-width: 78px; }
+
+  .btn-play {
+    width: 48px;
+    flex-shrink: 0;
+    color: var(--active-accent);
+    border-color: var(--active-border);
+    background: var(--active-soft);
+  }
+
+  .btn-next {
+    flex: 1;
+    background: var(--active-accent);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px -10px var(--active-accent);
+    font-size: 15px;
+    padding: 0 18px;
+  }
+
+  /* Chapter Map Drawer Modal */
+  .map-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 27, 45, 0.42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 30;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .map-backdrop.open { display: flex; }
+
+  .map-sheet {
+    width: 100%;
+    max-height: 78%;
+    background: #FFFFFF;
+    border-radius: 24px 24px 0 0;
+    padding: 16px 16px max(18px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 -16px 40px rgba(20, 27, 45, 0.18);
+  }
+
+  .map-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .map-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
+
+  .map-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    background: #F6F7FB;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .map-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .map-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    border: 1px solid var(--hairline);
+    background: #FAFAFC;
+    text-align: right;
+    font-family: inherit;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .map-item.current {
+    background: var(--active-soft);
+    border-color: var(--active-border);
+  }
+
+  .map-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .map-item.cintro .map-num { background: var(--cintro); }
+  .map-item.c501 .map-num { background: var(--c501); }
+  .map-item.c505 .map-num { background: var(--c505); }
+  .map-item.c520 .map-num { background: var(--c520); }
+  .map-item.c450 .map-num { background: var(--c450); }
+
+  .map-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .map-std { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); }
+  .map-ttl { font-size: 13px; font-weight: 700; color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main class="film-shell" id="filmShell" aria-label="סרט ביקורת פרק 3: מהראיה אל המסקנה, תקנים 501, 505, 520, 450">
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Top Chrome + Film Timeline -->
+  <header class="top-chrome">
+    <div class="header-row">
+      <div class="chapter-brand">
+        <a href="index.html" class="home-link" title="חזרה לדף הבית" aria-label="חזרה לדף הבית">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        </a>
+        <span class="film-dot" id="filmDot" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-kicker">סרט ביקורת · פרק 03 · מהראיה אל המסקנה</span>
+          <span class="brand-title">501 פריטים · 505 אישורים · 520 אנליטי · 450 מוטעות</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-pill" id="topVoiceBtn" type="button" title="הפעל או עצור קריינות קולית" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="topVoiceLabel">קריינות</span>
+        </button>
+        <button type="button" class="scene-counter" id="sceneCounter" title="פתח תוכן עניינים של הסצנות">1 / 15 ▾</button>
+      </div>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="timeline-bars" id="timelineBars" role="tablist" aria-label="ציר זמן הסצנות"></div>
+      <div class="timeline-acts" id="timelineActs">
+        <button type="button" class="act-chip" data-jump="1"><span class="act-dot"></span>501 פריטים</button>
+        <button type="button" class="act-chip" data-jump="5"><span class="act-dot"></span>505 אישורים</button>
+        <button type="button" class="act-chip" data-jump="8"><span class="act-dot"></span>520 אנליטי</button>
+        <button type="button" class="act-chip" data-jump="11"><span class="act-dot"></span>450 מוטעות</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Film Stage & Deep Teaching Layer -->
+  <section class="film-body" id="filmBody">
+
+    <!-- Animated Stage -->
+    <div class="stage-card" id="stageCard">
+      <div class="stage-badge-row">
+        <div class="std-pill" id="stdPill">
+          <span id="stdMain">פרק 3</span>
+          <span class="std-pill-sub" id="stdSub">פתיחה</span>
+        </div>
+        <div class="time-pill" id="timePill">שלב 1/3</div>
+      </div>
+
+      <!-- Handcrafted Editorial SVG Studio Stage + Characters -->
+      <svg class="stage-svg" viewBox="0 0 420 334" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FDFCFA"/>
+            <stop offset="100%" stop-color="#F1F3F8"/>
+          </linearGradient>
+          <linearGradient id="windowGlow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E7EEFF" stop-opacity="0.78"/>
+            <stop offset="100%" stop-color="#FFF7E8" stop-opacity="0.35"/>
+          </linearGradient>
+          <linearGradient id="deskGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EFE7DC"/>
+            <stop offset="100%" stop-color="#E2D6C5"/>
+          </linearGradient>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="blazerGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22356F"/>
+            <stop offset="100%" stop-color="#17244E"/>
+          </linearGradient>
+          <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2F7E76"/>
+            <stop offset="100%" stop-color="#1F5D57"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="0" y="0" width="420" height="334" fill="url(#wallGrad)"/>
+        <rect x="20" y="16" width="380" height="226" rx="16" fill="url(#windowGlow)" stroke="rgba(20,27,45,0.06)" stroke-width="1"/>
+        <line x1="146" y1="16" x2="146" y2="242" stroke="rgba(20,27,45,0.05)" stroke-width="1"/>
+        <line x1="274" y1="16" x2="274" y2="242" stroke="rgba(20,27,45,0.05)" stroke-width="1"/>
+        <polygon class="sun-beam" points="70,16 170,16 236,242 130,242" fill="url(#beamGrad)"/>
+
+        <g opacity="0.09" fill="#2546D4">
+          <rect x="38" y="180" width="22" height="62" rx="2"/>
+          <rect x="66" y="156" width="28" height="86" rx="2"/>
+          <rect x="102" y="190" width="18" height="52" rx="2"/>
+          <rect x="296" y="168" width="24" height="74" rx="2"/>
+          <rect x="326" y="148" width="32" height="94" rx="2"/>
+          <rect x="364" y="186" width="18" height="56" rx="2"/>
+        </g>
+
+        <g opacity="0.52">
+          <ellipse cx="144" cy="236" rx="8" ry="15" fill="#5A9A84" transform="rotate(-16 144 236)"/>
+          <ellipse cx="152" cy="238" rx="7" ry="13" fill="#77B59F" transform="rotate(14 152 238)"/>
+          <rect x="141" y="246" width="15" height="12" rx="3" fill="#D5C8B8"/>
+        </g>
+
+        <g id="svgSceneAccent"></g>
+
+        <!-- Conference Table Surface -->
+        <path d="M0 270 Q210 256 420 270 L420 334 L0 334 Z" fill="url(#deskGrad)"/>
+        <path d="M0 270 Q210 256 420 270" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.5"/>
+
+        <!-- Table Props -->
+        <g opacity="0.88">
+          <polygon points="274,280 316,276 322,288 278,292" fill="#1F2937"/>
+          <polygon points="278,281 312,278 317,286 281,289" fill="#DBEAFE"/>
+          <rect x="108" y="278" width="14" height="12" rx="3" fill="#FFFFFF" stroke="#D1C7BA" stroke-width="1"/>
+          <path d="M122 281 C126 281 126 287 122 287" fill="none" stroke="#D1C7BA" stroke-width="1.4"/>
+        </g>
+
+        <!-- CHARACTER 1 (RIGHT): רו"ח נועה לוי -->
+        <g id="charCPA" transform="translate(364, 218) scale(0.92)">
+          <g class="char-float-cpa">
+            <ellipse cx="0" cy="86" rx="38" ry="8" fill="rgba(20,27,45,0.09)"/>
+            <path d="M-34 86 C-34 50 -24 38 0 38 C24 38 34 50 34 86 Z" fill="url(#blazerGrad)"/>
+            <polygon points="-10,39 10,39 0,68" fill="#FFFFFF"/>
+            <path d="M-10 39 L-16 54 L0 68 L16 54 L10 39" fill="none" stroke="#3B59B6" stroke-width="1.4" opacity="0.65"/>
+            <rect x="-6.5" y="25" width="13" height="16" rx="6" fill="#F1C7A8"/>
+            <path d="M-24 12 C-26 -14 26 -14 24 12 L26 32 C26 38 18 40 16 34 L-16 34 C-18 40 -26 38 -26 32 Z" fill="#2A2233"/>
+            <ellipse cx="0" cy="8" rx="19" ry="21" fill="#F5CFB3"/>
+            <path d="M-20 4 C-18 -14 14 -16 20 3 C12 -5 -8 -5 -20 4 Z" fill="#2A2233"/>
+            <g stroke="#1E293B" stroke-width="1.5" fill="rgba(255,255,255,0.22)">
+              <circle cx="-7.5" cy="7" r="6.2"/>
+              <circle cx="7.5" cy="7" r="6.2"/>
+              <line x1="-1.3" y1="7" x2="1.3" y2="7"/>
+            </g>
+            <g class="eye-blink">
+              <circle cx="-7.5" cy="7" r="1.7" fill="#141B2D"/>
+              <circle cx="7.5" cy="7" r="1.7" fill="#141B2D"/>
+            </g>
+            <path id="cpaBrowL" d="M-12 -1 Q-7.5 -3 -3 -1" fill="none" stroke="#2A2233" stroke-width="1.5" stroke-linecap="round"/>
+            <path id="cpaBrowR" d="M3 -1 Q7.5 -3 12 -1" fill="none" stroke="#2A2233" stroke-width="1.5" stroke-linecap="round"/>
+            <path id="cpaMouth" d="M-4.5 18 Q0 21.5 4.5 18" fill="none" stroke="#9B4D42" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="14" cy="54" r="2.6" fill="#60A5FA"/>
+            <g transform="translate(-26, 62)">
+              <circle cx="0" cy="0" r="6.5" fill="#F5CFB3"/>
+              <line x1="-4" y1="-2" x2="-15" y2="-11" stroke="#2546D4" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- CHARACTER 2 (LEFT): עומר שחר -->
+        <g id="charClient" transform="translate(56, 218) scale(0.92)">
+          <g class="char-float-client">
+            <ellipse cx="0" cy="86" rx="38" ry="8" fill="rgba(20,27,45,0.09)"/>
+            <path d="M-35 86 C-35 49 -24 38 0 38 C24 38 35 49 35 86 Z" fill="url(#shirtGrad)"/>
+            <polygon points="-9,38 9,38 0,54" fill="#F0C4A2"/>
+            <path d="M-11 38 L-15 51 L0 54 L15 51 L11 38" fill="#FFFFFF" opacity="0.22"/>
+            <rect x="-7" y="25" width="14" height="16" rx="6" fill="#E8B896"/>
+            <ellipse cx="0" cy="8" rx="19.5" ry="21.5" fill="#F0C4A2"/>
+            <path d="M-20 4 C-21 -14 19 -17 20 3 C14 -6 -6 -8 -16 -2 Z" fill="#3B2F2F"/>
+            <path d="M-15 15 C-12 29 12 29 15 15 C11 24 -11 24 -15 15 Z" fill="#3B2F2F" opacity="0.12"/>
+            <g class="eye-blink">
+              <circle cx="-7" cy="7" r="1.8" fill="#141B2D"/>
+              <circle cx="7" cy="7" r="1.8" fill="#141B2D"/>
+            </g>
+            <path id="clientBrowL" d="M-12 0 Q-7 -2.5 -2.5 0" fill="none" stroke="#3B2F2F" stroke-width="1.6" stroke-linecap="round"/>
+            <path id="clientBrowR" d="M2.5 0 Q7 -2.5 12 0" fill="none" stroke="#3B2F2F" stroke-width="1.6" stroke-linecap="round"/>
+            <path id="clientMouth" d="M-5 18 Q0 21.5 5 18" fill="none" stroke="#8A4B3C" stroke-width="1.7" stroke-linecap="round"/>
+            <g transform="translate(26, 62)">
+              <circle cx="0" cy="0" r="6.5" fill="#F0C4A2"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Crisp HTML RTL Overlay Layer -->
+      <div class="stage-overlay">
+        <div class="prop-stage" id="propStage"></div>
+
+        <div class="speech-bubble client" id="bubbleClient">
+          <span class="speaker">עומר · הנהלת החברה</span>
+          <span id="bubbleClientText"></span>
+        </div>
+
+        <div class="speech-bubble cpa" id="bubbleCPA">
+          <span class="speaker">רו"ח נועה · צוות הביקורת</span>
+          <span id="bubbleCPAText"></span>
+        </div>
+
+        <span class="char-tag cpa-tag">צוות הביקורת</span>
+        <span class="char-tag client-tag">הנהלת החברה</span>
+      </div>
+    </div>
+
+    <!-- Scene Title & Clickable Beat Selector -->
+    <div class="scene-meta">
+      <div class="scene-kicker-row">
+        <span class="scene-act-label" id="sceneActLabel"></span>
+        <div class="beat-tabs" id="beatTabs" role="tablist" aria-label="שלבי ההסבר בסצנה">
+          <button type="button" class="beat-tab active" data-beat="0">שלב 1</button>
+          <button type="button" class="beat-tab" data-beat="1">שלב 2</button>
+          <button type="button" class="beat-tab" data-beat="2">שלב 3</button>
+        </div>
+      </div>
+      <h1 class="scene-title" id="sceneTitle"></h1>
+    </div>
+
+    <!-- Full Narration Card with Mobile-Ready Read-Aloud Button -->
+    <article class="narration-card" aria-live="polite">
+      <div class="audio-bar">
+        <button type="button" class="read-aloud-btn" id="readAloudBtn" aria-pressed="false">
+          <svg id="readAloudIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="readAloudText">הקרא סצנה בקול</span>
+        </button>
+        <div class="audio-tools">
+          <button type="button" class="speed-pill" id="speedBtn" title="שנה קצב הקראה">
+            <span>קצב:</span>
+            <span id="speedLabel">1.25× זריז</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="narration-status-row">
+        <span class="status-left">
+          <span class="eq-bars" id="eqBars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="audioStatus">קריינות מלאה · לחץ להקראה או על כל משפט</span>
+        </span>
+        <span id="beatHint">שלב 1 מתוך 3</span>
+      </div>
+
+      <p class="narration-text" id="narrationText"></p>
+
+      <div class="concept-box" id="conceptBox"></div>
+
+      <div class="tts-notice" id="ttsNotice"></div>
+    </article>
+
+    <!-- Exam Point Card -->
+    <aside class="exam-card" id="examCard" aria-label="נקודת מבחן">
+      <div class="exam-header">
+        <span class="exam-badge">
+          <span class="exam-icon" aria-hidden="true">★</span>
+          <span id="examBadgeTitle">נקודת מבחן</span>
+        </span>
+        <div class="exam-right">
+          <span class="exam-ref" id="examRef"></span>
+          <button type="button" class="exam-speak-btn" id="examSpeakBtn" title="הקרא נקודת מבחן">
+            🔊 הקרא
+          </button>
+        </div>
+      </div>
+      <p class="exam-body" id="examBody"></p>
+    </aside>
+
+    <!-- Final Summary Strip (Scene 15) -->
+    <div class="recap-strip" id="recapStrip" hidden>
+      <div class="recap-pill"><b>תקן 501</b><span>פריטים ספציפיים</span></div>
+      <div class="recap-pill"><b>תקן 505</b><span>ראיות מצד שלישי</span></div>
+      <div class="recap-pill"><b>תקן 520</b><span>ציפייה מול מציאות</span></div>
+      <div class="recap-pill"><b>תקן 450</b><span>הערכת מה שנמצא</span></div>
+    </div>
+
+    <!-- Next Chapter CTA (End of Chapter) -->
+    <div class="chapter-end-cta" id="chapterEndCta" hidden>
+      <a href="chapter4.html" class="next-chapter-btn" id="nextChapterBtn">
+        <span>
+          המשך לפרק הבא · פרק 4
+          <span class="next-chapter-sub">הראיות האחרונות (530 · 540 · 550 · 560 · 570)</span>
+        </span>
+        <span class="next-chapter-arrow" aria-hidden="true">←</span>
+      </a>
+    </div>
+
+  </section>
+
+  <!-- Thumb-Friendly Bottom Controls -->
+  <footer class="bottom-dock">
+    <button type="button" class="nav-btn btn-prev" id="prevBtn" aria-label="סצנה קודמת">
+      <span aria-hidden="true">→</span>
+      <span>הקודם</span>
+    </button>
+
+    <button type="button" class="nav-btn btn-play" id="playBtn" aria-label="הפעל או השהה מעבר אוטומטי">
+      <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+    </button>
+
+    <button type="button" class="nav-btn btn-next" id="nextBtn">
+      <span id="nextBtnLabel">הסצנה הבאה</span>
+      <span id="nextBtnArrow" aria-hidden="true">←</span>
+    </button>
+  </footer>
+
+  <!-- Chapter Scene Index Drawer -->
+  <div class="map-backdrop" id="mapBackdrop" role="dialog" aria-modal="true" aria-label="תוכן עניינים פרק 3">
+    <div class="map-sheet">
+      <div class="map-head">
+        <h2>מפת פרק 3 · כל 15 הסצנות</h2>
+        <button type="button" class="map-close" id="mapClose" aria-label="סגור">✕</button>
+      </div>
+      <div class="map-list" id="mapList"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  /* =========================================================================
+     DATA: 15 SCENES COVERING AUDIT STANDARDS 501, 505, 520, 450
+     Faithful to the Chapter 3 narration script ("מהראיה אל המסקנה").
+     ========================================================================= */
+  const SCENES = [
+    // ======================== INTRO (SCENE 1) ========================
+    {
+      id: 1,
+      act: -1,
+      actLabel: "פתיחת פרק 3 · מהראיה אל המסקנה",
+      stdCode: "פתיחה",
+      theme: "cintro",
+      stdMain: "פרק 3 · פתיחה",
+      stdSub: "תקנים 501, 505, 520, 450",
+      title: "פתיחה: מאיסוף הראיות בשטח אל המסקנה",
+      clientLine: "תוכנית הביקורת כבר מוכנה. מאיפה מתחילים עכשיו את העבודה בשטח?",
+      cpaLine: "מארבעה צעדים משלימים: פריטים ספציפיים, אישורים חיצוניים, נהלים אנליטיים והערכת הצגות מוטעות.",
+      beats: [
+        {
+          sentences: [
+            "ערב במשרד רואי החשבון.",
+            "תוכנית הביקורת כבר מאחורינו, ועכשיו מתחילה העבודה בשטח."
+          ],
+          concept: "<b>המעבר לשלב הביצוע:</b> לאחר התכנון והערכת הסיכונים, צוות הביקורת יוצא לאסוף ראיות מספיקות ומתאימות."
+        },
+        {
+          sentences: [
+            "בפרק הזה נלווה את צוות הביקורת בארבעה צעדים: איסוף ראיות על פריטים ספציפיים, פנייה לצדדים שלישיים לקבלת אישורים, שימוש בנהלים אנליטיים, ולבסוף הערכת ההצגות המוטעות שנמצאו בדרך."
+          ],
+          concept: "<b>מפת ארבעת התקנים בפרק:</b> תקן 501 (פריטים ספציפיים) · תקן 505 (אישורים חיצוניים) · תקן 520 (נהלים אנליטיים) · תקן 450 (הערכת הצגות מוטעות)."
+        },
+        {
+          sentences: [
+            "ארבעה תקנים שונים מובילים לשאלה אחת: האם הדוחות הכספיים מוצגים באופן נאות, בכל ההיבטים המהותיים?"
+          ],
+          concept: "<b>מטרת העל:</b> גיבוש מסקנה מבוססת ראיות על נאותות הדוחות הכספיים בכל ההיבטים המהותיים."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "ראיות ביקורת · כמות ואיכות",
+      examSentences: [
+        "ראיות ביקורת צריכות להיות מספיקות ומתאימות.",
+        "\"מספיקות\" מתייחס לכמות, ו\"מתאימות\" מתייחס לאיכות, כלומר לרלוונטיות ולמהימנות."
+      ],
+      examHtml: "ראיות ביקורת צריכות להיות <strong>מספיקות ומתאימות</strong>. <strong>\"מספיקות\"</strong> מתייחס לכמות, ו<strong>\"מתאימות\"</strong> מתייחס לאיכות, כלומר לרלוונטיות ולמהימנות.",
+      expressions: { cpa: "calm", client: "curious" },
+      svgAccent: `
+        <circle cx="210" cy="106" r="52" fill="none" stroke="rgba(30,58,138,0.12)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle class="radar-ring" cx="210" cy="106" r="36" fill="none" stroke="rgba(30,58,138,0.22)" stroke-width="1.5"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>ארבעת הצעדים מהראיה אל המסקנה</span>
+            <span class="prop-chip">פרק 3</span>
+          </div>
+          <div class="prop-grid-2">
+            <div class="prop-item ${beat >= 1 ? 'accent' : ''}"><span>1. תקן 501: פריטים ספציפיים</span><span>📦</span></div>
+            <div class="prop-item ${beat >= 1 ? 'accent' : ''}"><span>2. תקן 505: אישורים חיצוניים</span><span>✉</span></div>
+            <div class="prop-item ${beat >= 1 ? 'accent' : ''}"><span>3. תקן 520: נהלים אנליטיים</span><span>📈</span></div>
+            <div class="prop-item ${beat >= 2 ? 'ok' : ''}"><span>4. תקן 450: הצגות מוטעות</span><span>✓</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    // ======================== PART A: STANDARD 501 (SCENES 2-5) ========================
+    {
+      id: 2,
+      act: 0,
+      actLabel: "חלק א' · תקן ביקורת 501: ראיות ביקורת לגבי פריטים ספציפיים",
+      stdCode: "501",
+      theme: "c501",
+      stdMain: "תקן ביקורת 501",
+      stdSub: "ספירת המלאי",
+      title: "ספירת המלאי הפיזית והרשומות הסופיות",
+      clientLine: "הספירה במחסן מתחילה בשש בבוקר. נוכל פשוט לשלוח לכם את גיליונות הספירה בסוף היום?",
+      cpaLine: "כשהמלאי מהותי אנחנו מגיעים בעצמנו, צופים, סופרים מדגמית ובודקים גם את הרשומות הסופיות.",
+      beats: [
+        {
+          sentences: [
+            "שש בבוקר, מחסן החברה.",
+            "המלאי מהותי לדוחות הכספיים, ולכן רואה החשבון המבקר מגיע לספירה הפיזית בעצמו."
+          ],
+          concept: "<b>נוכחות פיזית בספירה:</b> כאשר המלאי מהותי לדוחות הכספיים, נוכחות המבקר בספירה הפיזית היא דרישת חובה."
+        },
+        {
+          sentences: [
+            "קודם הוא בוחן את הוראות ההנהלה ואת הנהלים לרישום ולבקרה של תוצאות הספירה.",
+            "אחר כך הוא צופה בצוותי הספירה בזמן העבודה, בודק את המלאי ויזואלית ומבצע ספירות מדגמיות משלו."
+          ],
+          concept: "<b>ארבע פעולות בשטח בזמן הספירה:</b> (1) בחינת הוראות ונהלי ההנהלה · (2) תצפית על צוותי הספירה · (3) בדיקה ויזואלית של מצב המלאי · (4) ספירות מדגמיות עצמאיות."
+        },
+        {
+          sentences: [
+            "בסיום הספירה עבודתו לא מסתיימת: הוא בודק שרשומות המלאי הסופיות משקפות במדויק את תוצאות הספירה בפועל."
+          ],
+          concept: "<b>סגירת המעגל:</b> השוואת תוצאות הספירה בפועל לרשומות המלאי הסופיות שבדוחות הכספיים."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 501 · ספירת מלאי",
+      examSentences: [
+        "כשהמלאי מהותי, המבקר נדרש לנכוח בספירה הפיזית, אלא אם הדבר אינו מעשי.",
+        "בנוסף עליו לבצע נהלי ביקורת על רשומות המלאי הסופיות."
+      ],
+      examHtml: "כשהמלאי מהותי, המבקר נדרש <strong>לנכוח בספירה הפיזית</strong>, אלא אם הדבר אינו מעשי. בנוסף עליו לבצע <strong>נהלי ביקורת על רשומות המלאי הסופיות</strong>.",
+      expressions: { cpa: "focused", client: "friendly" },
+      svgAccent: `
+        <rect x="128" y="46" width="164" height="112" rx="14" fill="rgba(37,70,212,0.05)" stroke="rgba(37,70,212,0.12)" stroke-width="1"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>סדר הפעולות בספירת מלאי מהותי (תקן 501)</span>
+            <span class="prop-chip">06:00 במחסן</span>
+          </div>
+          <div class="prop-list">
+            <div class="prop-item ${beat >= 1 ? 'ok' : ''}"><span>1. בחינת הוראות ההנהלה ונהלי הבקרה</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 1 ? 'accent' : ''}"><span>2. תצפית, בדיקה ויזואלית וספירות מדגמיות</span><span>${beat >= 1 ? '🔍' : '···'}</span></div>
+            <div class="prop-item ${beat >= 2 ? 'ok' : ''}"><span>3. בדיקת רשומות המלאי הסופיות מול הספירה</span><span>${beat >= 2 ? '✓' : '···'}</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 3,
+      act: 0,
+      actLabel: "חלק א' · תקן ביקורת 501: ראיות ביקורת לגבי פריטים ספציפיים",
+      stdCode: "501",
+      theme: "c501",
+      stdMain: "תקן ביקורת 501",
+      stdSub: "מועד ספירה וצד שלישי",
+      title: "ספירה במועד אחר, מלאי אצל צד שלישי ואי מעשיות",
+      clientLine: "ספרנו שבועיים לפני סוף השנה, וחלק מהסחורה בכלל נמצא במחסן ציבורי מרוחק.",
+      cpaLine: "נבצע נהלי גישור לתאריך המאזן, נפנה באישור לצד השלישי, ורק באי מעשיות אמיתית נעבור לנהלים חלופיים.",
+      beats: [
+        {
+          sentences: [
+            "מתברר שהספירה נערכה שבועיים לפני תאריך המאזן.",
+            "המבקר מבצע נהלים נוספים, כדי לקבל ראיה שהשינויים במלאי בין מועד הספירה לתאריך הדוחות נרשמו כראוי."
+          ],
+          concept: "<b>ספירה במועד שונה מתאריך המאזן:</b> נדרשים נהלים נוספים לוודא שכל התנועות והשינויים בין מועד הספירה לתאריך הדוחות נרשמו כראוי."
+        },
+        {
+          sentences: [
+            "חלק מהסחורה מאוחסן במחסן ציבורי של צד שלישי, ושם הוא שולח בקשת אישור לגבי הכמויות והמצב, או בודק את המלאי פיזית."
+          ],
+          concept: "<b>מלאי בשמירת צד שלישי:</b> השגת ראיה באמצעות בקשת אישור מצד שלישי לגבי כמויות ומצב, או בדיקה פיזית (או נהלים מתאימים אחרים)."
+        },
+        {
+          sentences: [
+            "ואם הנוכחות בספירה אינה מעשית כלל?",
+            "הוא מבצע נהלים חלופיים.",
+            "אם גם אלה אינם מספקים ראיות מספיקות ומתאימות, הוא מסתייג בחוות הדעת בשל הגבלה בהיקף הביקורת."
+          ],
+          concept: "<b>נוכחות בלתי מעשית:</b> מבצעים נהלים חלופיים. אם גם הם אינם מספקים ראיות מספיקות ומתאימות, חלה השלכה על חוות הדעת לפי תקן 705."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 501 · זיקה לתקן 705",
+      examSentences: [
+        "קושי, זמן או עלות אינם סיבה מספקת לוותר על נוכחות בספירה.",
+        "אם אי אפשר להשיג ראיות בדרך אחרת, המבקר משנה את חוות הדעת בהתאם לתקן 705."
+      ],
+      examHtml: "<strong>קושי, זמן או עלות</strong> אינם סיבה מספקת לוותר על נוכחות בספירה. אם אי אפשר להשיג ראיות בדרך אחרת, המבקר <strong>משנה את חוות הדעת בהתאם לתקן 705</strong>.",
+      expressions: { cpa: "alert", client: "curious" },
+      svgAccent: `
+        <path d="M132 106 Q210 76 288 106" fill="none" stroke="rgba(37,70,212,0.20)" stroke-width="1.6" stroke-dasharray="4 3"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>מצבים מיוחדים במלאי (תקן 501)</span>
+            <span class="prop-chip">מועד · צד ג' · 705</span>
+          </div>
+          <div class="prop-list">
+            <div class="prop-item ${beat === 0 ? 'accent' : 'ok'}"><span>ספירה לפני המאזן: נהלים נוספים על שינויי ביניים</span><span>📅</span></div>
+            <div class="prop-item ${beat === 1 ? 'accent' : ''}"><span>מחסן צד שלישי: אישור כמויות ומצב או בדיקה פיזית</span><span>🏢</span></div>
+            <div class="prop-item ${beat >= 2 ? 'warn' : ''}"><span>אי מעשיות: נהלים חלופיים או שינוי חוות דעת (705)</span><span>⚖</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 4,
+      act: 0,
+      actLabel: "חלק א' · תקן ביקורת 501: ראיות ביקורת לגבי פריטים ספציפיים",
+      stdCode: "501",
+      theme: "c501",
+      stdMain: "תקן ביקורת 501",
+      stdSub: "תביעות משפטיות",
+      title: "תביעות והליכים משפטיים ותקשורת עם עורך הדין",
+      clientLine: "נמסור לכם בעל פה שאין תביעות מהותיות, וחבל להטריד את עורך הדין החיצוני במכתבים.",
+      cpaLine: "כאשר מזוהה סיכון לתביעה מהותית, ההנהלה מכינה את המכתב אבל המבקר הוא ששולח אותו ישירות לעורך הדין.",
+      beats: [
+        {
+          sentences: [
+            "חדר הישיבות של ההנהלה.",
+            "המבקר מבקש לזהות תביעות והליכים משפטיים שעשויים ליצור סיכון להצגה מוטעית מהותית."
+          ],
+          concept: "<b>מטרת הנהלים בתביעות:</b> איתור תביעות והליכים משפטיים העלולים ליצור סיכון להצגה מוטעית מהותית בהפרשות ובגילויים."
+        },
+        {
+          sentences: [
+            "הוא שואל את ההנהלה ואת היועץ המשפטי הפנימי, קורא פרוטוקולים של ישיבות הדירקטוריון ובוחן את חשבונות ההוצאות המשפטיות."
+          ],
+          concept: "<b>שלושה נהלי זיהוי עיקריים:</b> (1) בירור עם ההנהלה והיועץ המשפטי הפנימי · (2) עיון בפרוטוקולי הדירקטוריון · (3) בחינת חשבונות ההוצאות המשפטיות."
+        },
+        {
+          sentences: [
+            "כשמזוהה סיכון כזה, הוא מבקש תקשורת ישירה עם עורך הדין החיצוני של החברה.",
+            "את המכתב מכינה ההנהלה, אבל המבקר הוא ששולח אותו."
+          ],
+          concept: "<b>כלל השליטה במכתב לעורך הדין:</b> ההנהלה מנסחת ומאשרת את המכתב, אך <b>המבקר שולח אותו בעצמו</b> כדי להבטיח תקשורת ישירה ואמינה."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 501 · תביעות ומצג בכתב",
+      examSentences: [
+        "אם ההנהלה מסרבת להתיר פנייה לעורך הדין החיצוני, או שעורך הדין אינו משיב, ואין דרך להשיג ראיות חלופיות, המבקר משנה את חוות הדעת.",
+        "נוסף על כך הוא מקבל מההנהלה מצג בכתב שכל התביעות הידועות, בפועל ובכוח, נמסרו לו וטופלו כנדרש."
+      ],
+      examHtml: "אם ההנהלה מסרבת להתיר פנייה לעורך הדין החיצוני, או שעורך הדין אינו משיב, ואין דרך להשיג ראיות חלופיות, המבקר <strong>משנה את חוות הדעת</strong>. נוסף על כך הוא מקבל מההנהלה <strong>מצג בכתב</strong> שכל התביעות הידועות, בפועל ובכוח, נמסרו לו וטופלו כנדרש.",
+      expressions: { cpa: "explaining", client: "surprised" },
+      svgAccent: `
+        <rect x="132" y="48" width="156" height="106" rx="14" fill="rgba(37,70,212,0.05)" stroke="rgba(37,70,212,0.14)" stroke-width="1"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>תהליך ביקורת תביעות משפטיות (תקן 501)</span>
+            <span class="prop-chip">זיהוי ופנייה</span>
+          </div>
+          <div class="prop-list">
+            <div class="prop-item ${beat >= 1 ? 'ok' : ''}"><span>בירור הנהלה ויועמ"ש + פרוטוקולים + הוצאות משפטיות</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 2 ? 'accent' : ''}"><span>מכתב לעו"ד חיצוני: ההנהלה מכינה, המבקר שולח</span><span>✉</span></div>
+            <div class="prop-item ${beat >= 2 ? 'warn' : ''}"><span>חובה: מצג בכתב על כל התביעות בפועל ובכוח</span><span>✍</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 5,
+      act: 0,
+      actLabel: "חלק א' · תקן ביקורת 501: ראיות ביקורת לגבי פריטים ספציפיים",
+      stdCode: "501",
+      theme: "c501",
+      stdMain: "תקן ביקורת 501",
+      stdSub: "מידע מגזרי",
+      title: "מידע מגזרי: הבנת השיטות ובדיקת הגילוי",
+      clientLine: "אנחנו פועלים בשלושה מגזרי פעילות וריכזנו את המספרים בביאור. מה בדיוק צריך לבדוק שם?",
+      cpaLine: "נבין איך ההנהלה קובעת את המידע המגזרי, נבדוק התאמה למסגרת הדיווח ונבצע נהלים אנליטיים או נוספים.",
+      beats: [
+        {
+          sentences: [
+            "החברה פועלת בשלושה מגזרים."
+          ],
+          concept: "<b>היקף הביקורת במידע מגזרי:</b> כאשר הדוחות כוללים מידע מגזרי, המבקר בודק את ההצגה והגילוי שלו ביחס לדוחות בכללותם."
+        },
+        {
+          sentences: [
+            "המבקר מברר כיצד ההנהלה קובעת את המידע המגזרי, ובוחן אם השיטות שבהן נעשה שימוש צפויות להביא לגילוי בהתאם למסגרת הדיווח הכספי החלה."
+          ],
+          concept: "<b>הערכת שיטות ההנהלה:</b> הבנת אופן הזיהוי, המדידה וההקצאה בין המגזרים והתאמתם למסגרת הדיווח הכספי החלה."
+        },
+        {
+          sentences: [
+            "במקרה הצורך הוא בודק את יישום השיטות בפועל ומבצע נהלים אנליטיים או נהלים מתאימים אחרים."
+          ],
+          concept: "<b>אימות היישום:</b> בדיקת יישום השיטות בפועל בשילוב נהלים אנליטיים או נהלי ביקורת מתאימים אחרים."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 501 · מידע מגזרי",
+      examSentences: [
+        "במידע מגזרי, המבקר צריך להשיג ראיות להצגה ולגילוי בהתאם למסגרת הדיווח.",
+        "בנוסף עליו להבין את השיטות שבהן ההנהלה משתמשת כדי לקבוע את המידע."
+      ],
+      examHtml: "במידע מגזרי, המבקר צריך להשיג <strong>ראיות להצגה ולגילוי בהתאם למסגרת הדיווח</strong>. בנוסף עליו <strong>להבין את השיטות</strong> שבהן ההנהלה משתמשת כדי לקבוע את המידע.",
+      expressions: { cpa: "explaining", client: "curious" },
+      svgAccent: `
+        <path d="M126 106 L294 106" stroke="rgba(37,70,212,0.16)" stroke-width="1.4" stroke-dasharray="4 3"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>ביקורת מידע מגזרי (תקן 501)</span>
+            <span class="prop-chip">3 מגזרים</span>
+          </div>
+          <div class="prop-grid-3">
+            <div class="pillar-mini ${beat === 0 ? 'hi' : ''}">מגזר א'<br>פעילות</div>
+            <div class="pillar-mini ${beat === 1 ? 'hi' : ''}">מגזר ב'<br>שיטות</div>
+            <div class="pillar-mini ${beat === 2 ? 'hi' : ''}">מגזר ג'<br>גילוי</div>
+          </div>
+          <div class="prop-item ${beat >= 1 ? 'ok' : ''}" style="margin-top:5px"><span>הבנת שיטות ההנהלה + בדיקת יישום ונהלים אנליטיים</span><span>✓</span></div>
+        </div>
+      `
+    },
+
+    // ======================== PART B: STANDARD 505 (SCENES 6-8) ========================
+    {
+      id: 6,
+      act: 1,
+      actLabel: "חלק ב' · תקן ביקורת 505: אישורים חיצוניים",
+      stdCode: "505",
+      theme: "c505",
+      stdMain: "תקן ביקורת 505",
+      stdSub: "שליטה בתהליך האישור",
+      title: "שליטה מלאה של המבקר בתהליך האישור החיצוני",
+      clientLine: "מנהלת החשבונות שלנו תשמח לשלוח את בקשות האישור ללקוחות ולרכז עבורכם את כל התשובות.",
+      cpaLine: "הכלל בתקן 505 חד וברור: הבקשות אינן עוברות דרך ההנהלה בשום שלב, והתשובה חוזרת ישירות למבקר.",
+      beats: [
+        {
+          sentences: [
+            "המבקר יושב מול רשימת יתרות הלקוחות.",
+            "כאן הכלל ברור: התהליך כולו בשליטתו."
+          ],
+          concept: "<b>עקרון השליטה הבלעדית:</b> כדי לשמור על מהימנות הראיה החיצונית, המבקר שולט בכל שלבי תהליך האישור."
+        },
+        {
+          sentences: [
+            "הוא קובע איזה מידע לאשר, בוחר את הצד המאשר המתאים, מעצב את בקשת האישור ומוודא שהכתובת נכונה ושהתשובה תחזור ישירות אליו."
+          ],
+          concept: "<b>הכנת הבקשה:</b> קביעת המידע לאישור, בחירת צד מאשר מתאים, עיצוב הבקשה, אימות הכתובת והפניית התשובה ישירות למבקר."
+        },
+        {
+          sentences: [
+            "הוא שולח את הבקשות בעצמו, וכשצריך גם בקשות המשך.",
+            "הבקשות אינן עוברות דרך ידי ההנהלה בשום שלב."
+          ],
+          concept: "<b>משלוח ומעקב עצמאי:</b> המבקר שולח בעצמו את הבקשות המקוריות ואת בקשות ההמשך, ללא מעורבות של ידי ההנהלה."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 505 · ארבעת שלבי השליטה",
+      examSentences: [
+        "ארבעת שלבי השליטה הם קביעת המידע, בחירת הצד המאשר, עיצוב הבקשה ומשלוחה כולל מעקב.",
+        "ראיה שמתקבלת ישירות מצד שלישי בלתי תלוי מהימנה יותר מראיה שמתקבלת דרך הישות."
+      ],
+      examHtml: "<strong>ארבעת שלבי השליטה</strong> הם: קביעת המידע, בחירת הצד המאשר, עיצוב הבקשה ומשלוחה כולל מעקב. ראיה שמתקבלת <strong>ישירות מצד שלישי בלתי תלוי</strong> מהימנה יותר מראיה שמתקבלת דרך הישות.",
+      expressions: { cpa: "alert", client: "friendly" },
+      svgAccent: `
+        <path d="M128 102 Q210 68 292 102" fill="none" stroke="rgba(15,118,110,0.22)" stroke-width="1.6" stroke-dasharray="4 3"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>4 שלבי השליטה של המבקר (תקן 505)</span>
+            <span class="prop-chip">ללא ידי ההנהלה</span>
+          </div>
+          <div class="prop-grid-2">
+            <div class="prop-item ${beat >= 1 ? 'ok' : ''}"><span>1. קביעת המידע</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 1 ? 'ok' : ''}"><span>2. בחירת צד מאשר</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 1 ? 'accent' : ''}"><span>3. עיצוב וכתובת</span><span>✉</span></div>
+            <div class="prop-item ${beat >= 2 ? 'accent' : ''}"><span>4. משלוח ומעקב</span><span>🔒</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 7,
+      act: 1,
+      actLabel: "חלק ב' · תקן ביקורת 505: אישורים חיצוניים",
+      stdCode: "505",
+      theme: "c505",
+      stdMain: "תקן ביקורת 505",
+      stdSub: "חיובי מול שלילי",
+      title: "אישור חיובי מול אישור שלילי וארבעת התנאים",
+      clientLine: "כדי לחסוך טרחה ללקוחות, אפשר לשלוח לכולם אישור שלילי כך שיענו רק אם יש טעות?",
+      cpaLine: "אישור שלילי חלש יותר, ומשמש נוהל מבסס יחיד רק אם כל ארבעת התנאים המצטברים מתקיימים יחד.",
+      beats: [
+        {
+          sentences: [
+            "באישור חיובי הצד המאשר משיב בכל מקרה, בין שהוא מסכים למידע ובין שלא."
+          ],
+          concept: "<b>אישור חיובי:</b> הנמען מתבקש להשיב ישירות למבקר בכל מצב, גם כשהיתרה נכונה וגם כשיש חריג."
+        },
+        {
+          sentences: [
+            "באישור שלילי הוא משיב רק אם הוא אינו מסכים."
+          ],
+          concept: "<b>אישור שלילי:</b> הנמען משיב רק במקרה של אי הסכמה, ולכן היעדר תגובה אינו מוכיח בוודאות שהבקשה התקבלה ונבדקה."
+        },
+        {
+          sentences: [
+            "האישור השלילי נותן ראיה חלשה יותר, ולכן המבקר משתמש בו כנוהל מבסס יחיד רק כשארבעה תנאים מתקיימים יחד: סיכון ההצגה המוטעית המהותית הוערך כנמוך והושגו ראיות לגבי אפקטיביות הבקרות, האוכלוסייה מורכבת מיתרות רבות, קטנות והומוגניות, שיעור החריגים הצפוי נמוך מאוד, ואין סיבה להניח שהנמענים יתעלמו מהבקשה."
+          ],
+          concept: "<b>4 תנאים מצטברים לאישור שלילי כנוהל מבסס יחיד:</b> (1) סיכון נמוך + ראיות לאפקטיביות בקרות · (2) יתרות רבות, קטנות והומוגניות · (3) שיעור חריגים צפוי נמוך מאוד · (4) אין סיבה להניח התעלמות מהבקשה."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 505 · תנאי אישור שלילי",
+      examSentences: [
+        "אישור שלילי משמש נוהל מבסס יחיד רק אם כל ארבעת התנאים מתקיימים במצטבר.",
+        "אם חסר אפילו אחד, הוא אינו מספיק לבדו."
+      ],
+      examHtml: "אישור שלילי משמש <strong>נוהל מבסס יחיד</strong> רק אם <strong>כל ארבעת התנאים מתקיימים במצטבר</strong>. אם חסר אפילו אחד, הוא אינו מספיק לבדו.",
+      expressions: { cpa: "explaining", client: "curious" },
+      svgAccent: `
+        <g stroke="rgba(15,118,110,0.16)" stroke-width="1.4" fill="none">
+          <line x1="210" y1="54" x2="210" y2="152"/>
+        </g>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>השוואה: אישור חיובי מול שלילי (תקן 505)</span>
+            <span class="prop-chip">4 תנאים מצטברים</span>
+          </div>
+          <div class="sig-row">
+            <div class="sig-box ${beat === 0 ? 'signed' : ''}">
+              <span>אישור חיובי</span>
+              <span>תשובה בכל מקרה ✓</span>
+            </div>
+            <div class="sig-box ${beat === 1 ? 'missing' : ''}">
+              <span>אישור שלילי</span>
+              <span>תשובה רק באי הסכמה</span>
+            </div>
+          </div>
+          ${beat >= 2 ? `<div class="prop-item warn" style="margin-top:4px"><span>שלילי לבדו: סיכון נמוך+בקרות · קטן והומוגני · מעט חריגים · ללא התעלמות</span></div>` : ''}
+        </div>
+      `
+    },
+
+    {
+      id: 8,
+      act: 1,
+      actLabel: "חלק ב' · תקן ביקורת 505: אישורים חיצוניים",
+      stdCode: "505",
+      theme: "c505",
+      stdMain: "תקן ביקורת 505",
+      stdSub: "סירוב, אי תגובה וחריגים",
+      title: "סירוב ההנהלה, אי תגובה וחקירת חריגים",
+      clientLine: "עדיף שלא תפנו הפעם ללקוח הגדול ביותר שלנו, אנחנו בדיוק בעיצומו של משא ומתן רגיש איתו.",
+      cpaLine: "נבחן את סבירות הסירוב ואת השפעתו על סיכון התרמית, נבצע נהלים חלופיים ונחקור כל חריג שמתגלה.",
+      beats: [
+        {
+          sentences: [
+            "המנכ\"ל מבקש שלא לפנות לאחד הלקוחות הגדולים.",
+            "המבקר שואל לסיבה ומחפש ראיות שתומכות בתוקפה ובסבירותה.",
+            "הוא שוקל את השלכות הסירוב על הערכת הסיכונים, כולל סיכון התרמית, ומבצע נהלים חלופיים."
+          ],
+          concept: "<b>טיפול בסירוב ההנהלה:</b> (1) בירור הסיבה והשגת ראיות לתוקפה וסבירותה · (2) הערכת השלכות על הסיכונים כולל תרמית · (3) ביצוע נהלים חלופיים."
+        },
+        {
+          sentences: [
+            "אם הסירוב אינו סביר, או שאי אפשר להשיג ראיות בדרך אחרת, הוא מתקשר עם הממונים על הממשל התאגידי ושוקל השלכות על חוות הדעת."
+          ],
+          concept: "<b>הסלמה בסירוב לא סביר:</b> תקשורת עם הממונים על הממשל התאגידי ובחינת ההשלכות על הביקורת ועל חוות הדעת."
+        },
+        {
+          sentences: [
+            "במקביל חלק מהלקוחות לא השיבו.",
+            "לגביהם המבקר מבצע נהלים חלופיים, כמו בדיקת תקבולים לאחר תאריך המאזן ובדיקת מסמכי משלוח.",
+            "כשמתקבלת תשובה שאינה תואמת את הרשומות, הוא חוקר את החריג כדי לבדוק אם הוא מעיד על הצגה מוטעית."
+          ],
+          concept: "<b>אי תגובה וחריגים:</b> באי תגובה מבצעים נהלים חלופיים (תקבולים לאחר תאריך המאזן ומסמכי משלוח); בכל חריג חוקרים אם מדובר בהצגה מוטעית."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 505 · תגובה הכרחית ומהימנות",
+      examSentences: [
+        "כשהמבקר קבע שתגובה לאישור חיובי היא הכרחית, נוהל חלופי אינו יכול להחליף אותה.",
+        "אם התגובה לא התקבלה, המבקר קובע את ההשלכות על הביקורת ועל חוות הדעת.",
+        "גם ספק במהימנות התגובה מחייב השגת ראיות נוספות."
+      ],
+      examHtml: "כשהמבקר קבע שתגובה לאישור חיובי היא <strong>הכרחית</strong>, נוהל חלופי <strong>אינו יכול להחליף אותה</strong>. אם התגובה לא התקבלה, המבקר קובע את ההשלכות על הביקורת ועל חוות הדעת. גם <strong>ספק במהימנות התגובה</strong> מחייב השגת ראיות נוספות.",
+      expressions: { cpa: "alert", client: "surprised" },
+      svgAccent: `
+        <circle class="radar-ring" cx="210" cy="106" r="38" fill="none" stroke="rgba(15,118,110,0.22)" stroke-width="1.5"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>שלושה תרחישים באישורים חיצוניים (תקן 505)</span>
+            <span class="prop-chip">סירוב · שתיקה · חריג</span>
+          </div>
+          <div class="prop-list">
+            <div class="prop-item ${beat <= 1 ? 'warn' : ''}"><span>סירוב הנהלה: בדיקת סבירות, תרמית, ממשל תאגידי וחוות דעת</span><span>⛔</span></div>
+            <div class="prop-item ${beat === 2 ? 'accent' : ''}"><span>אי תגובה: תקבולים לאחר מאזן ומסמכי משלוח</span><span>📄</span></div>
+            <div class="prop-item ${beat === 2 ? 'ok' : ''}"><span>חריג בתשובה: חקירה אם מעיד על הצגה מוטעית</span><span>🔎</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    // ======================== PART C: STANDARD 520 (SCENES 9-11) ========================
+    {
+      id: 9,
+      act: 2,
+      actLabel: "חלק ג' · תקן ביקורת 520: נהלים אנליטיים",
+      stdCode: "520",
+      theme: "c520",
+      stdMain: "תקן ביקורת 520",
+      stdSub: "נוהל אנליטי מבסס",
+      title: "נוהל אנליטי מבסס: בניית ציפייה וסף פער",
+      clientLine: "יש לנו עשרות חוזי שכירות בקניון. תעברו עכשיו על כל חוזה וחוזה בנפרד?",
+      cpaLine: "כשהנתונים צפויים ואמינים, נבנה ציפייה אנליטית מדויקת ונגדיר מראש את הפער המקובל ללא חקירה.",
+      beats: [
+        {
+          sentences: [
+            "הכנסות מדמי שכירות בקניון.",
+            "המבקר אינו בודק כל חוזה בנפרד, אלא בונה ציפייה: שטח מושכר, כפול שיעור תפוסה, כפול דמי שכירות ממוצעים."
+          ],
+          concept: "<b>דוגמה קלאסית לנוהל אנליטי מבסס:</b> שטח מושכר × שיעור תפוסה × דמי שכירות ממוצעים = ציפייה להכנסות משכירות."
+        },
+        {
+          sentences: [
+            "לפני כן הוא קובע אם נוהל אנליטי מתאים לטענה הספציפית, ומעריך את מהימנות הנתונים לפי המקור, ההשוואתיות, טיבם והרלוונטיות שלהם, וגם לפי הבקרות על הכנתם."
+          ],
+          concept: "<b>הערכת מהימנות הנתונים:</b> בוחנים מקור, השוואתיות, טיב ורלוונטיות, וכן את הבקרות על הכנת הנתונים."
+        },
+        {
+          sentences: [
+            "רק אז הוא מפתח ציפייה מדויקת מספיק כדי לזהות הצגה מוטעית מהותית, וקובע מראש מה הפער המקסימלי שהוא מוכן לקבל בלי חקירה נוספת."
+          ],
+          concept: "<b>דיוק הציפייה וסף הפער:</b> הציפייה חייבת להיות מדויקת מספיק לזיהוי הצגה מוטעית מהותית, וסף הפער המקובל נקבע מראש."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 520 · ארבעת השלבים",
+      examSentences: [
+        "ארבעת שלבי הנוהל האנליטי המבסס הם התאמה לטענה, מהימנות הנתונים, פיתוח ציפייה מדויקת וקביעת סף הפער המקובל.",
+        "ככל שהנתונים צפויים ויציבים יותר, הנוהל האנליטי אפקטיבי יותר."
+      ],
+      examHtml: "<strong>ארבעת שלבי הנוהל האנליטי המבסס</strong> הם: התאמה לטענה, מהימנות הנתונים, פיתוח ציפייה מדויקת וקביעת סף הפער המקובל. ככל שהנתונים <strong>צפויים ויציבים יותר</strong>, הנוהל האנליטי אפקטיבי יותר.",
+      expressions: { cpa: "focused", client: "curious" },
+      svgAccent: `
+        <rect x="116" y="50" width="188" height="104" rx="14" fill="rgba(91,63,209,0.05)" stroke="rgba(91,63,209,0.14)" stroke-width="1"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>4 שלבי הנוהל האנליטי המבסס (תקן 520)</span>
+            <span class="prop-chip">דמי שכירות</span>
+          </div>
+          <div class="prop-grid-2">
+            <div class="prop-item ${beat >= 1 ? 'ok' : ''}"><span>1. התאמה לטענה</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 1 ? 'ok' : ''}"><span>2. מהימנות נתונים</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 2 ? 'accent' : ''}"><span>3. ציפייה מדויקת</span><span>📐</span></div>
+            <div class="prop-item ${beat >= 2 ? 'accent' : ''}"><span>4. סף פער מקובל</span><span>±</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 10,
+      act: 2,
+      actLabel: "חלק ג' · תקן ביקורת 520: נהלים אנליטיים",
+      stdCode: "520",
+      theme: "c520",
+      stdMain: "תקן ביקורת 520",
+      stdSub: "חקירת תנודות",
+      title: "חקירת תנודות חריגות וראיות מאששות",
+      clientLine: "ההכנסות קפצו מעל הציפייה שלכם פשוט כי חתמנו השנה על חוזה חדש עם שוכר עוגן גדול.",
+      cpaLine: "הסבר בעל פה הוא רק נקודת התחלה. אנחנו מאתרים את החוזה החתום ומאמתים שהוא תואם לסכום.",
+      beats: [
+        {
+          sentences: [
+            "ההכנסות בפועל גבוהות משמעותית מהציפייה.",
+            "המבקר אינו מסתפק בהסבר בעל פה."
+          ],
+          concept: "<b>חריגה מסף הפער:</b> כאשר הנתון בפועל סוטה משמעותית מהציפייה, חובה לחקור את התנודה ולא להסתפק בהסבר מילולי."
+        },
+        {
+          sentences: [
+            "הוא שואל את ההנהלה, משיג ראיות מאששות לתשובותיה ומבצע נהלים נוספים לפי הצורך."
+          ],
+          concept: "<b>שילוב בירור וראיה מאששת:</b> תשובת ההנהלה חייבת לקבל תימוכין באמצעות ראיות ביקורת מאששות ובדיקות משלימות לפי הצורך."
+        },
+        {
+          sentences: [
+            "התברר שנחתם חוזה חדש עם שוכר עוגן, והמבקר מאתר את החוזה ובודק שהוא תואם את הסכום."
+          ],
+          concept: "<b>דוגמה לאימות בשטח:</b> איתור החוזה עם שוכר העוגן והצלבת תנאי החוזה מול סכום ההכנסות שנרשם."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 520 · חקירת תנודות",
+      examSentences: [
+        "כשתנודה חורגת מהציפייה, נדרשת תשובת הנהלה וגם ראיה מאששת.",
+        "תשובה לא מגובה אינה ראיה מספיקה."
+      ],
+      examHtml: "כשתנודה חורגת מהציפייה, נדרשת <strong>תשובת הנהלה וגם ראיה מאששת</strong>. <strong>תשובה לא מגובה אינה ראיה מספיקה</strong>.",
+      expressions: { cpa: "explaining", client: "confident" },
+      svgAccent: `
+        <path d="M126 130 L176 112 L226 118 L286 72" fill="none" stroke="rgba(91,63,209,0.28)" stroke-width="2" stroke-linecap="round"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>חקירת סטייה מהציפייה (תקן 520)</span>
+            <span class="prop-chip">בפועל > ציפייה</span>
+          </div>
+          <div class="prop-list">
+            <div class="prop-item warn"><span>סטייה חריגה: הסבר בעל פה בלבד אינו מספיק</span><span>⚠</span></div>
+            <div class="prop-item ${beat >= 1 ? 'accent' : ''}"><span>בירור עם ההנהלה + ראיה מאששת + נהלים נוספים</span><span>🔎</span></div>
+            <div class="prop-item ${beat >= 2 ? 'ok' : ''}"><span>אימות חוזה שוכר העוגן מול הסכום בדוחות</span><span>✓</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 11,
+      act: 2,
+      actLabel: "חלק ג' · תקן ביקורת 520: נהלים אנליטיים",
+      stdCode: "520",
+      theme: "c520",
+      stdMain: "תקן ביקורת 520",
+      stdSub: "שלב סיום הביקורת",
+      title: "נהלים אנליטיים לקראת סיום הביקורת",
+      clientLine: "סיימנו את רוב הבדיקות הפרטניות בסעיפים. למה צריך שוב לבדוק נהלים אנליטיים בסוף?",
+      cpaLine: "כדי להתרחק מהפרטים ולוודא שהדוחות כולם עקביים עם ההבנה שלנו את הישות. בשלב הסיום זו חובה.",
+      beats: [
+        {
+          sentences: [
+            "לקראת סוף העבודה המבקר מתרחק מהפרטים ומסתכל על התמונה כולה."
+          ],
+          concept: "<b>מבט על לקראת סיום:</b> מעבר מהבדיקות הפרטניות אל סקירה כוללת של הדוחות הכספיים."
+        },
+        {
+          sentences: [
+            "הוא מבצע נהלים אנליטיים כדי לגבש מסקנה כוללת: האם הדוחות הכספיים עקביים עם ההבנה שלו לגבי הישות?"
+          ],
+          concept: "<b>בחינת עקביות כוללת:</b> אימות שהתוצאות והיחסים בדוחות מתיישבים עם ההבנה שנצברה על החברה במהלך הביקורת."
+        },
+        {
+          sentences: [
+            "אם מתגלה דפוס בלתי צפוי, הוא חוזר להערכת הסיכונים ומעדכן את הנהלים בהתאם."
+          ],
+          concept: "<b>חזרה להערכת הסיכונים:</b> זיהוי קשר או מגמה שלא הוכרו קודם מחייב עדכון הערכת הסיכונים והרחבת נהלי הביקורת."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 520 · חובה מול בחירה",
+      examSentences: [
+        "נהלים אנליטיים בשלב הסיום הם חובה.",
+        "נהלים אנליטיים מבססים במהלך הביקורת הם בחירה של המבקר."
+      ],
+      examHtml: "נהלים אנליטיים <strong>בשלב הסיום הם חובה</strong>. נהלים אנליטיים מבססים <strong>במהלך הביקורת הם בחירה של המבקר</strong>.",
+      expressions: { cpa: "focused", client: "friendly" },
+      svgAccent: `
+        <circle cx="210" cy="104" r="54" fill="none" stroke="rgba(91,63,209,0.12)" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <circle class="radar-ring" cx="210" cy="104" r="34" fill="none" stroke="rgba(91,63,209,0.22)" stroke-width="1.5"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>מתי נהלים אנליטיים הם חובה? (תקן 520)</span>
+            <span class="prop-chip">מבט על</span>
+          </div>
+          <div class="sig-row">
+            <div class="sig-box signed">
+              <span>בשלב הסיום (וגם בסיכונים)</span>
+              <span>חובה ✓</span>
+            </div>
+            <div class="sig-box">
+              <span>כנוהל מבסס בביצוע</span>
+              <span>בחירת המבקר</span>
+            </div>
+          </div>
+          ${beat >= 2 ? `<div class="prop-item warn" style="margin-top:4px"><span>דפוס בלתי צפוי: חזרה להערכת הסיכונים ועדכון נהלים</span></div>` : ''}
+        </div>
+      `
+    },
+
+    // ======================== PART D: STANDARD 450 (SCENES 12-14) ========================
+    {
+      id: 12,
+      act: 3,
+      actLabel: "חלק ד' · תקן ביקורת 450: הערכת הצגות מוטעות",
+      stdCode: "450",
+      theme: "c450",
+      stdMain: "תקן ביקורת 450",
+      stdSub: "צבירה וסיווג",
+      title: "צבירת ההצגות המוטעות ושלושת הסוגים",
+      clientLine: "מדובר בסכומים קטנים יחסית למחזור שלנו. חייבים בכלל לרשום אותם ברשימת ההצגות המוטעות?",
+      cpaLine: "צוברים כל הצגה מוטעית שאינה זניחה בעליל, וממיינים לעובדתית, שיפוטית ומוקרנת.",
+      beats: [
+        {
+          sentences: [
+            "על הלוח מופיעה רשימה."
+          ],
+          concept: "<b>ריכוז הממצאים:</b> כל הצגה מוטעית שמתגלה במהלך הביקורת נרשמת בצורה מרוכזת כדי לאפשר הערכה כוללת."
+        },
+        {
+          sentences: [
+            "המבקר צובר את כל ההצגות המוטעות שזוהו במהלך הביקורת, חוץ מאלה שהן זניחות בעליל."
+          ],
+          concept: "<b>סף \"זניח בעליל\":</b> רק פריטים קטנים בסדר גודל אחר לגמרי מושמטים מהצבירה; כל השאר נצברים."
+        },
+        {
+          sentences: [
+            "הוא ממיין אותן לשלושה סוגים: הצגות מוטעות עובדתיות, שאין לגביהן ספק; הצגות מוטעות שיפוטיות, שנובעות מהבדלים בשיקול הדעת לגבי אומדנים או מדיניות חשבונאית; והצגות מוטעות מוקרנות, שהן האומדן הטוב ביותר של המבקר להצגה המוטעית באוכלוסייה כולה, על בסיס מדגם."
+          ],
+          concept: "<b>שלושת הסוגים:</b> (1) <u>עובדתית</u> (ללא ספק) · (2) <u>שיפוטית</u> (אומדנים או מדיניות) · (3) <u>מוקרנת</u> (השלכה ממדגם לאוכלוסייה)."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 450 · זניח בעליל ושלושת הסוגים",
+      examSentences: [
+        "\"זניח בעליל\" אינו שם נרדף ל\"לא מהותי\".",
+        "מדובר בסכומים קטנים בסדר גודל אחר לגמרי, וכאשר יש ספק, הפריט אינו זניח.",
+        "סוגי ההצגות המוטעות הם עובדתית, שיפוטית ומוקרנת."
+      ],
+      examHtml: "<strong>\"זניח בעליל\" אינו שם נרדף ל\"לא מהותי\"</strong>. מדובר בסכומים קטנים בסדר גודל אחר לגמרי, וכאשר יש ספק, הפריט אינו זניח. סוגי ההצגות המוטעות הם <strong>עובדתית, שיפוטית ומוקרנת</strong>.",
+      expressions: { cpa: "explaining", client: "curious" },
+      svgAccent: `
+        <rect x="122" y="48" width="176" height="108" rx="14" fill="rgba(185,28,28,0.05)" stroke="rgba(185,28,28,0.14)" stroke-width="1"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>לוח צבירת ההצגות המוטעות (תקן 450)</span>
+            <span class="prop-chip">למעט זניח בעליל</span>
+          </div>
+          <div class="prop-grid-3">
+            <div class="pillar-mini ${beat === 2 ? 'hi' : ''}">עובדתית<br>ללא ספק</div>
+            <div class="pillar-mini ${beat === 2 ? 'hi' : ''}">שיפוטית<br>אומדן/מדיניות</div>
+            <div class="pillar-mini ${beat === 2 ? 'hi' : ''}">מוקרנת<br>מתוך מדגם</div>
+          </div>
+          <div class="prop-item ${beat >= 1 ? 'warn' : ''}" style="margin-top:5px"><span>זניח בעליל ≠ לא מהותי · כשיש ספק, צוברים</span><span>!</span></div>
+        </div>
+      `
+    },
+
+    {
+      id: 13,
+      act: 3,
+      actLabel: "חלק ד' · תקן ביקורת 450: הערכת הצגות מוטעות",
+      stdCode: "450",
+      theme: "c450",
+      stdMain: "תקן ביקורת 450",
+      stdSub: "תקשורת ובחינה מחודשת",
+      title: "התקשורת עם ההנהלה ובחינה מחודשת של האסטרטגיה",
+      clientLine: "נבחן את הרשימה שלכם, אבל חלק מהסעיפים האלה מעדיפים להשאיר כמו שהם בלי לתקן.",
+      cpaLine: "נברר את הסיבות לסירוב, ונבדוק אם צבירת הפריטים מחייבת לעדכן את אסטרטגיית הביקורת ואת התוכנית.",
+      beats: [
+        {
+          sentences: [
+            "המבקר מציג את הרשימה לדרג המתאים בהנהלה, בזמן, ומבקש לתקן.",
+            "אם ההנהלה מסרבת, הוא מברר את הסיבות ומתחשב בהן בהערכה."
+          ],
+          concept: "<b>תקשורת בזמן עם ההנהלה:</b> העברת כל ההצגות שנצברו לדרג המתאים ובקשה לתיקון; בסירוב, מבררים את הסיבות ומתחשבים בהן."
+        },
+        {
+          sentences: [
+            "ובמקביל הוא שואל את עצמו: האם סך ההצגות המוטעות מתקרב לסף המהותיות?",
+            "האם אופיין מעיד שקיימות הצגות מוטעות נוספות?"
+          ],
+          concept: "<b>שני סימני אזהרה במהלך הצבירה:</b> (1) התקרבות סך ההצגות המוטעות למהותיות · (2) אופי ההצגות המרמז על הצגות מוטעות נוספות."
+        },
+        {
+          sentences: [
+            "אם התשובה חיובית, הוא בוחן מחדש את אסטרטגיית הביקורת ואת תוכנית הביקורת."
+          ],
+          concept: "<b>בחינה מחודשת של התוכנית:</b> עדכון האסטרטגיה ותוכנית הביקורת כדי להקטין את הסיכון שנותרו הצגות מוטעות לא מזוהות."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 450 · עדכון אסטרטגיה ותוכנית",
+      examSentences: [
+        "כשההצגות המוטעות המצטברות מתקרבות למהותיות, או כשאופיין מרמז על הצגות מוטעות נוספות, המבקר נדרש לשקול מחדש את האסטרטגיה ואת התוכנית."
+      ],
+      examHtml: "כשההצגות המוטעות המצטברות <strong>מתקרבות למהותיות</strong>, או כשאופיין <strong>מרמז על הצגות מוטעות נוספות</strong>, המבקר נדרש <strong>לשקול מחדש את האסטרטגיה ואת התוכנית</strong>.",
+      expressions: { cpa: "alert", client: "surprised" },
+      svgAccent: `
+        <path d="M132 108 Q210 74 288 108" fill="none" stroke="rgba(185,28,28,0.22)" stroke-width="1.6" stroke-dasharray="4 3"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>תקשורת ועדכון האסטרטגיה (תקן 450)</span>
+            <span class="prop-chip">בזמן אמת</span>
+          </div>
+          <div class="prop-list">
+            <div class="prop-item ok"><span>הצגה בזמן לדרג המתאים + בקשת תיקון</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 1 ? 'warn' : ''}"><span>סך מצטבר קרוב למהותיות או רמז להצגות נוספות</span><span>⚡</span></div>
+            <div class="prop-item ${beat >= 2 ? 'accent' : ''}"><span>בחינה מחודשת של אסטרטגיית הביקורת והתוכנית</span><span>🔄</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 14,
+      act: 3,
+      actLabel: "חלק ד' · תקן ביקורת 450: הערכת הצגות מוטעות",
+      stdCode: "450",
+      theme: "c450",
+      stdMain: "תקן ביקורת 450",
+      stdSub: "הערכה סופית ותיעוד",
+      title: "ההערכה הסופית, הממשל התאגידי והמצג בכתב",
+      clientLine: "תיקנו את רוב הסעיפים. מה נשאר לעשות לגבי הסעיפים שלא תוקנו לפני שחותמים?",
+      cpaLine: "בוחנים מחדש את המהותיות, מעריכים גודל ואופי כולל תקופות קודמות, מתקשרים לממשל התאגידי ומקבלים מצג בכתב.",
+      beats: [
+        {
+          sentences: [
+            "לפני ההערכה המבקר בוחן מחדש את רמת המהותיות לאור התוצאות בפועל.",
+            "לאחר מכן הוא בודק את ההצגות המוטעות שלא תוקנו, כל אחת בנפרד וכולן במצטבר, לפי הגודל, האופי והנסיבות."
+          ],
+          concept: "<b>בחינה כמותית ואיכותית:</b> עדכון המהותיות לתוצאות בפועל, והערכת כל הצגה שלא תוקנה בנפרד ובמצטבר לפי גודל, אופי ונסיבות."
+        },
+        {
+          sentences: [
+            "הוא מביא בחשבון גם את השפעתן של הצגות מוטעות שלא תוקנו מתקופות קודמות.",
+            "הוא מתקשר עם הממונים על הממשל התאגידי, מציין כל הצגה מוטעית מהותית בנפרד ומבקש לתקן."
+          ],
+          concept: "<b>תקופות קודמות וממשל תאגידי:</b> שוקלים גם הצגות שלא תוקנו משנים קודמות, ומתקשרים לממונים על הממשל התאגידי בציון כל הצגה מהותית בנפרד."
+        },
+        {
+          sentences: [
+            "לבסוף הוא מקבל מההנהלה מצג בכתב שלפיו לדעתה ההשפעה של ההצגות המוטעות שלא תוקנו אינה מהותית, וסיכום של ההצגות מצורף למצג."
+          ],
+          concept: "<b>מצג בכתב מההנהלה:</b> אישור בכתב שהשפעת ההצגות שלא תוקנו אינה מהותית, בצירוף סיכום ההצגות המוטעות."
+        }
+      ],
+      examBadge: "נקודת מבחן",
+      examRef: "תקן 450 · חובות התיעוד",
+      examSentences: [
+        "תיעוד הביקורת כולל את הסכום שמתחתיו הצגה מוטעית נחשבת זניחה בעליל, את כל ההצגות המוטעות שנצברו וציון אם תוקנו, ואת מסקנת המבקר בשאלה אם ההצגות שלא תוקנו מהותיות, בנפרד או במצטבר."
+      ],
+      examHtml: "<strong>תיעוד הביקורת</strong> כולל: (1) הסכום שמתחתיו הצגה מוטעית נחשבת <strong>זניחה בעליל</strong>, (2) <strong>כל ההצגות המוטעות שנצברו</strong> וציון אם תוקנו, (3) <strong>מסקנת המבקר</strong> בשאלה אם ההצגות שלא תוקנו מהותיות, בנפרד או במצטבר.",
+      expressions: { cpa: "focused", client: "friendly" },
+      svgAccent: `
+        <path d="M126 112 L294 112" stroke="rgba(185,28,28,0.18)" stroke-width="1.3" stroke-dasharray="4 3"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>סגירת ההערכה והתיעוד (תקן 450)</span>
+            <span class="prop-chip">לפני חוות דעת</span>
+          </div>
+          <div class="prop-list">
+            <div class="prop-item ${beat >= 0 ? 'accent' : ''}"><span>1. בחינת מהותיות מחדש + גודל, אופי, נסיבות ותקופות קודמות</span><span>⚖</span></div>
+            <div class="prop-item ${beat >= 1 ? 'warn' : ''}"><span>2. תקשורת לממשל התאגידי + בקשת תיקון לכל פריט מהותי</span><span>🏛</span></div>
+            <div class="prop-item ${beat >= 2 ? 'ok' : ''}"><span>3. מצג בכתב עם סיכום ההצגות + תיעוד 3 פריטי חובה</span><span>✍</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    // ======================== OUTRO (SCENE 15) ========================
+    {
+      id: 15,
+      act: -1,
+      actLabel: "סיום פרק 3 · מהראיה אל המסקנה",
+      stdCode: "סיום",
+      theme: "cintro",
+      stdMain: "פרק 3 · סיום",
+      stdSub: "501 · 505 · 520 · 450",
+      title: "סיום: כשהתמונה שלמה עוברים אל הדוח",
+      clientLine: "כל הראיות והבדיקות כבר על השולחן. עכשיו אפשר לחתום על חוות הדעת?",
+      cpaLine: "רק אחרי שכל הראיות חוברו וכל ההצגות המוטעות נבחנו, אפשר לעבור בפרק הבא מהמסקנה אל הדוח עצמו.",
+      beats: [
+        {
+          sentences: [
+            "הספירה במחסן, המכתב לעורך הדין, אישור היתרה מהלקוח, הציפייה האנליטית והרשימה על הלוח מתחברים לתמונה אחת."
+          ],
+          concept: "<b>חיבור הפאזל:</b> ראיות מפריטים ספציפיים, מאישורים חיצוניים ומנהלים אנליטיים מתנקזות להערכה אחת שלמה."
+        },
+        {
+          sentences: [
+            "כל ראיה תורמת עוד חלק, וכל הצגה מוטעית נבחנת."
+          ],
+          concept: "<b>שיטתיות מלאה:</b> שום ממצא אינו נשאר פתוח, וכל הצגה מוטעית נמדדת מול המהותיות בנפרד ובמצטבר."
+        },
+        {
+          sentences: [
+            "רק כשהתמונה שלמה, המבקר יכול לחתום על חוות דעתו בביטחון.",
+            "בפרק הבא נעבור מהמסקנה אל הדוח עצמו."
+          ],
+          concept: "<b>הגשר לפרק 4:</b> לאחר שגובשה המסקנה המבוססת ראיות, נעבור לניסוח דוח רואה החשבון המבקר וחוות הדעת."
+        }
+      ],
+      examBadge: "נקודת מבחן מסכמת",
+      examRef: "סיכום · 501, 505, 520, 450",
+      examSentences: [
+        "תקן 501 עוסק בפריטים ספציפיים, תקן 505 בראיות מצד שלישי, תקן 520 בציפייה מול מציאות, ותקן 450 בהערכה של מה שנמצא.",
+        "יחד הם מובילים מאיסוף הראיות אל המסקנה."
+      ],
+      examHtml: "<strong>תקן 501</strong> עוסק בפריטים ספציפיים, <strong>תקן 505</strong> בראיות מצד שלישי, <strong>תקן 520</strong> בציפייה מול מציאות, ו<strong>תקן 450</strong> בהערכה של מה שנמצא. יחד הם מובילים <strong>מאיסוף הראיות אל המסקנה</strong>.",
+      expressions: { cpa: "smiling", client: "confident" },
+      svgAccent: `
+        <circle class="radar-ring" cx="210" cy="102" r="46" fill="none" stroke="rgba(200,109,23,0.28)" stroke-width="1.8"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>תמונת הסיום של פרק 3</span>
+            <span class="prop-chip" style="background:#FEF3C7;color:#92400E;">מוכנים לדוח</span>
+          </div>
+          <div class="prop-grid-4">
+            <div class="pillar-mini ${beat >= 0 ? 'hi' : ''}">501<br>מלאי ועו"ד</div>
+            <div class="pillar-mini ${beat >= 0 ? 'hi' : ''}">505<br>אישורים</div>
+            <div class="pillar-mini ${beat >= 1 ? 'hi' : ''}">520<br>ציפייה</div>
+            <div class="pillar-mini ${beat >= 1 ? 'hi' : ''}">450<br>הערכה</div>
+          </div>
+          <div class="prop-item ${beat >= 2 ? 'ok' : ''}" style="margin-top:5px"><span>פרק 3 הושלם · ממשיכים אל הדוח וחוות הדעת</span><span>✓</span></div>
+        </div>
+      `
+    }
+  ];
+
+  const THEMES = {
+    cintro: { accent: 'var(--cintro)', soft: 'var(--cintro-soft)', border: 'var(--cintro-border)' },
+    c501:   { accent: 'var(--c501)',   soft: 'var(--c501-soft)',   border: 'var(--c501-border)' },
+    c505:   { accent: 'var(--c505)',   soft: 'var(--c505-soft)',   border: 'var(--c505-border)' },
+    c520:   { accent: 'var(--c520)',   soft: 'var(--c520-soft)',   border: 'var(--c520-border)' },
+    c450:   { accent: 'var(--c450)',   soft: 'var(--c450-soft)',   border: 'var(--c450-border)' }
+  };
+
+  // Speech rates: 0.8, 0.86, 1.0, 1.25 (default), 1.5, 2.0
+  const SPEEDS = [
+    { rate: 0.8,  label: "0.8× איטי מאוד" },
+    { rate: 0.86, label: "0.86× איטי וברור" },
+    { rate: 1.0,  label: "1.0× רגיל" },
+    { rate: 1.25, label: "1.25× זריז" },
+    { rate: 1.5,  label: "1.5× מהיר" },
+    { rate: 2.0,  label: "2.0× מהיר מאוד" }
+  ];
+
+  // DOM References
+  const root = document.documentElement;
+  const timelineBars = document.getElementById('timelineBars');
+  const actChips = Array.from(document.querySelectorAll('.act-chip'));
+  const sceneCounter = document.getElementById('sceneCounter');
+  const filmDot = document.getElementById('filmDot');
+  const stdMain = document.getElementById('stdMain');
+  const stdSub = document.getElementById('stdSub');
+  const timePill = document.getElementById('timePill');
+  const svgSceneAccent = document.getElementById('svgSceneAccent');
+  const propStage = document.getElementById('propStage');
+  const bubbleClient = document.getElementById('bubbleClient');
+  const bubbleClientText = document.getElementById('bubbleClientText');
+  const bubbleCPA = document.getElementById('bubbleCPA');
+  const bubbleCPAText = document.getElementById('bubbleCPAText');
+  const sceneActLabel = document.getElementById('sceneActLabel');
+  const sceneTitle = document.getElementById('sceneTitle');
+  const beatTabs = Array.from(document.querySelectorAll('.beat-tab'));
+  const beatHint = document.getElementById('beatHint');
+  const eqBars = document.getElementById('eqBars');
+  const audioStatus = document.getElementById('audioStatus');
+  const narrationText = document.getElementById('narrationText');
+  const conceptBox = document.getElementById('conceptBox');
+  const ttsNotice = document.getElementById('ttsNotice');
+  const examCard = document.getElementById('examCard');
+  const examBadgeTitle = document.getElementById('examBadgeTitle');
+  const examRef = document.getElementById('examRef');
+  const examBody = document.getElementById('examBody');
+  const examSpeakBtn = document.getElementById('examSpeakBtn');
+  const recapStrip = document.getElementById('recapStrip');
+  const chapterEndCta = document.getElementById('chapterEndCta');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const nextBtnLabel = document.getElementById('nextBtnLabel');
+  const nextBtnArrow = document.getElementById('nextBtnArrow');
+  const playBtn = document.getElementById('playBtn');
+  const playIcon = document.getElementById('playIcon');
+  const topVoiceBtn = document.getElementById('topVoiceBtn');
+  const topVoiceLabel = document.getElementById('topVoiceLabel');
+  const readAloudBtn = document.getElementById('readAloudBtn');
+  const readAloudText = document.getElementById('readAloudText');
+  const speedBtn = document.getElementById('speedBtn');
+  const speedLabel = document.getElementById('speedLabel');
+  const stageCard = document.getElementById('stageCard');
+  const mapBackdrop = document.getElementById('mapBackdrop');
+  const mapList = document.getElementById('mapList');
+  const mapClose = document.getElementById('mapClose');
+
+  // Character facial elements
+  const cpaBrowL = document.getElementById('cpaBrowL');
+  const cpaBrowR = document.getElementById('cpaBrowR');
+  const cpaMouth = document.getElementById('cpaMouth');
+  const clientBrowL = document.getElementById('clientBrowL');
+  const clientBrowR = document.getElementById('clientBrowR');
+  const clientMouth = document.getElementById('clientMouth');
+
+  // Playback & Mobile TTS State
+  const hasTTS = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  let currentScene = 0;
+  let currentBeat = 0;
+  let isAutoPlaying = false;
+  let voiceMode = false;
+  let isSpeakingNow = false;
+  let readingExamMode = false;
+  let speedIndex = 3; // Default: 1.25x
+  let speechSessionId = 0;
+  let activeUtterance = null;
+  let sentencePauseTimer = null;
+  let silentBeatTimer = null;
+  let silentProgressRaf = null;
+  let silentBeatStartTs = 0;
+  let silentBeatDurationMs = 12000;
+  let watchdogInterval = null;
+  let cachedHebrewVoice = null;
+  let currentSentenceIndex = -1;
+
+  // Build Timeline Segments & Chapter Map
+  const segFills = [];
+  SCENES.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 't-seg';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-label', `סצנה ${i + 1}: ${s.title}`);
+    const fill = document.createElement('span');
+    fill.className = 't-seg-fill';
+    btn.appendChild(fill);
+    btn.addEventListener('click', () => {
+      goToScene(i, { autoSpeakIfVoice: true });
+    });
+    timelineBars.appendChild(btn);
+    segFills.push({ btn, fill });
+
+    const mBtn = document.createElement('button');
+    mBtn.type = 'button';
+    mBtn.className = `map-item ${s.theme}`;
+    mBtn.innerHTML = `
+      <span class="map-num">${i + 1}</span>
+      <span class="map-meta">
+        <span class="map-std">${s.stdMain} · ${s.stdSub}</span>
+        <span class="map-ttl">${s.title}</span>
+      </span>
+    `;
+    mBtn.addEventListener('click', () => {
+      mapBackdrop.classList.remove('open');
+      goToScene(i, { autoSpeakIfVoice: true });
+    });
+    mapList.appendChild(mBtn);
+  });
+
+  /* =========================================================================
+     MOBILE-ROCK-SOLID HEBREW WEB SPEECH ENGINE (ZERO CUT-OFF)
+     ========================================================================= */
+  function resolveHebrewVoice() {
+    if (!hasTTS) return null;
+    try {
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return cachedHebrewVoice;
+      const heVoices = voices.filter(v => /^(he|iw)([-_]|$)/i.test(v.lang || '') || /hebrew|עברית|carmit|asaf|hila/i.test(v.name || ''));
+      if (!heVoices.length) return null;
+      const preferred =
+        heVoices.find(v => /carmit|hila|google/i.test(v.name) && v.localService) ||
+        heVoices.find(v => /carmit|hila|google/i.test(v.name)) ||
+        heVoices.find(v => v.localService) ||
+        heVoices[0];
+      cachedHebrewVoice = preferred;
+      return preferred;
+    } catch (_) {
+      return cachedHebrewVoice;
+    }
+  }
+
+  if (hasTTS) {
+    resolveHebrewVoice();
+    if ('onvoiceschanged' in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = () => resolveHebrewVoice();
+    }
+  }
+
+  function normalizeHebrewForTTS(text) {
+    return String(text || '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/רו"ח/g, 'רואה חשבון')
+      .replace(/מנכ"ל/g, 'מנכ״ל')
+      .replace(/עו"ד/g, 'עורך דין')
+      .replace(/יועמ"ש/g, 'יועץ משפטי')
+      .replace(/·/g, ', ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function splitIntoSafeTTSChunks(text, maxChars = 155) {
+    const trimmed = String(text || '').trim();
+    if (!trimmed) return [];
+    if (trimmed.length <= maxChars) return [trimmed];
+
+    const primaryParts = trimmed.split(/(?<=[.!?؛;:])\s+/).filter(Boolean);
+    const chunks = [];
+
+    for (const part of primaryParts) {
+      if (part.length <= maxChars) {
+        chunks.push(part);
+        continue;
+      }
+      const commaParts = part.split(/(?<=,)\s+/).filter(Boolean);
+      let buf = '';
+      for (const cp of commaParts) {
+        if (!buf) {
+          buf = cp;
+        } else if ((buf.length + 1 + cp.length) <= maxChars) {
+          buf += ' ' + cp;
+        } else {
+          chunks.push(buf);
+          buf = cp;
+        }
+      }
+      if (buf) chunks.push(buf);
+    }
+
+    const merged = [];
+    for (const c of chunks) {
+      if (merged.length && c.length < 28 && (merged[merged.length - 1].length + 1 + c.length) <= maxChars + 25) {
+        merged[merged.length - 1] += ' ' + c;
+      } else {
+        merged.push(c);
+      }
+    }
+    return merged.length ? merged : [trimmed];
+  }
+
+  function clearSpeechTimers() {
+    if (sentencePauseTimer) { clearTimeout(sentencePauseTimer); sentencePauseTimer = null; }
+    if (watchdogInterval) { clearInterval(watchdogInterval); watchdogInterval = null; }
+  }
+
+  function stopSpeech(keepVoiceModeOff = true) {
+    speechSessionId += 1;
+    clearSpeechTimers();
+    activeUtterance = null;
+    window.__auditActiveUtterance = null;
+    isSpeakingNow = false;
+    readingExamMode = false;
+    currentSentenceIndex = -1;
+    examCard.classList.remove('reading-exam');
+    highlightActiveSentence(-1);
+    if (keepVoiceModeOff) voiceMode = false;
+    if (hasTTS) {
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (_) {}
+    }
+    updateAudioUI();
+    updateCharacterTalking();
+  }
+
+  function clearSilentTimers() {
+    if (silentBeatTimer) { clearTimeout(silentBeatTimer); silentBeatTimer = null; }
+    if (silentProgressRaf) { cancelAnimationFrame(silentProgressRaf); silentProgressRaf = null; }
+  }
+
+  function showTtsNotice(msg) {
+    if (!msg) {
+      ttsNotice.textContent = '';
+      ttsNotice.classList.remove('show');
+      return;
+    }
+    ttsNotice.textContent = msg;
+    ttsNotice.classList.add('show');
+  }
+
+  function speakSentenceQueue(sentences, opts = {}) {
+    const {
+      startIndex = 0,
+      isExam = false,
+      onSentenceStart = null,
+      onQueueComplete = null
+    } = opts;
+
+    if (!hasTTS) {
+      showTtsNotice("הדפדפן הזה אינו תומך בהקראה קולית (Web Speech). מומלץ לפתוח את הקובץ בדפדפן Safari באייפון או Chrome באנדרואיד.");
+      stopSpeech(true);
+      return;
+    }
+
+    showTtsNotice('');
+    clearSilentTimers();
+    clearSpeechTimers();
+    speechSessionId += 1;
+    const mySession = speechSessionId;
+
+    const synth = window.speechSynthesis;
+    const wasBusy = synth.speaking || synth.pending;
+    if (wasBusy) {
+      try { synth.cancel(); } catch (_) {}
+    }
+
+    isSpeakingNow = true;
+    readingExamMode = isExam;
+    examCard.classList.toggle('reading-exam', isExam);
+    updateAudioUI();
+    updateCharacterTalking();
+
+    let idx = startIndex;
+
+    function speakNext() {
+      if (mySession !== speechSessionId) return;
+
+      if (idx >= sentences.length) {
+        clearSpeechTimers();
+        activeUtterance = null;
+        window.__auditActiveUtterance = null;
+        isSpeakingNow = false;
+        readingExamMode = false;
+        examCard.classList.remove('reading-exam');
+        highlightActiveSentence(-1);
+        updateAudioUI();
+        updateCharacterTalking();
+        if (onQueueComplete) onQueueComplete(mySession);
+        return;
+      }
+
+      const rawSentence = sentences[idx];
+      const cleanFull = normalizeHebrewForTTS(rawSentence);
+      const chunks = splitIntoSafeTTSChunks(cleanFull, 155);
+      let chunkIdx = 0;
+
+      if (onSentenceStart) onSentenceStart(idx, sentences.length);
+      updateSceneProgressForSpeech(isExam, idx, sentences.length);
+
+      function speakChunk() {
+        if (mySession !== speechSessionId) return;
+        if (chunkIdx >= chunks.length) {
+          idx += 1;
+          sentencePauseTimer = setTimeout(() => {
+            if (mySession !== speechSessionId) return;
+            speakNext();
+          }, idx < sentences.length ? 380 : 260);
+          return;
+        }
+
+        const chunkText = chunks[chunkIdx];
+        const u = new SpeechSynthesisUtterance(chunkText);
+        const voice = resolveHebrewVoice();
+        if (voice) {
+          u.voice = voice;
+          u.lang = voice.lang || 'he-IL';
+        } else {
+          u.lang = 'he-IL';
+        }
+        u.rate = SPEEDS[speedIndex].rate;
+        u.pitch = 1.0;
+        u.volume = 1.0;
+
+        activeUtterance = u;
+        window.__auditActiveUtterance = u;
+
+        let finishedChunk = false;
+        let hasStarted = false;
+        let idleAfterStartMs = 0;
+        let waitBeforeStartMs = 0;
+
+        function finishChunk() {
+          if (finishedChunk || mySession !== speechSessionId) return;
+          finishedChunk = true;
+          if (watchdogInterval) { clearInterval(watchdogInterval); watchdogInterval = null; }
+          chunkIdx += 1;
+          if (chunkIdx < chunks.length) {
+            sentencePauseTimer = setTimeout(() => {
+              if (mySession !== speechSessionId) return;
+              speakChunk();
+            }, 140);
+          } else {
+            speakChunk();
+          }
+        }
+
+        u.onstart = () => {
+          if (mySession !== speechSessionId) return;
+          hasStarted = true;
+          isSpeakingNow = true;
+          updateAudioUI();
+          updateCharacterTalking();
+        };
+
+        u.onend = () => {
+          finishChunk();
+        };
+
+        u.onerror = (ev) => {
+          if (mySession !== speechSessionId) return;
+          const err = ev && ev.error ? String(ev.error) : '';
+          if (err === 'interrupted' || err === 'canceled') return;
+          if (err === 'not-allowed') {
+            showTtsNotice("הדפדפן חסם הפעלה אוטומטית של קול. לחצו שוב על כפתור 'הקרא סצנה בקול' כדי להפעיל.");
+            stopSpeech(true);
+            return;
+          }
+          finishChunk();
+        };
+
+        if (watchdogInterval) clearInterval(watchdogInterval);
+        watchdogInterval = setInterval(() => {
+          if (mySession !== speechSessionId || finishedChunk) {
+            clearInterval(watchdogInterval);
+            watchdogInterval = null;
+            return;
+          }
+          if (hasStarted) {
+            if (!synth.speaking && !synth.pending) {
+              idleAfterStartMs += 400;
+              if (idleAfterStartMs >= 1200) finishChunk();
+            } else {
+              idleAfterStartMs = 0;
+            }
+          } else {
+            if (synth.speaking) {
+              hasStarted = true;
+            } else if (!synth.pending) {
+              waitBeforeStartMs += 400;
+              if (waitBeforeStartMs === 800 && wasBusy && idx === startIndex && chunkIdx === 0) {
+                try {
+                  if (synth.paused) synth.resume();
+                  synth.speak(u);
+                } catch (_) {}
+              } else if (waitBeforeStartMs >= 4200) {
+                finishChunk();
+              }
+            }
+          }
+        }, 400);
+
+        try {
+          if (synth.paused) synth.resume();
+          synth.speak(u);
+        } catch (_) {
+          showTtsNotice("לא ניתן היה להפעיל הקראה בדפדפן זה. נסו לפתוח ב-Safari או Chrome.");
+          stopSpeech(true);
+        }
+      }
+
+      speakChunk();
+    }
+
+    speakNext();
+  }
+
+  function speakFromCurrentBeat(startSentenceIdx = 0) {
+    voiceMode = true;
+    const scene = SCENES[currentScene];
+    const beatObj = scene.beats[currentBeat];
+
+    speakSentenceQueue(beatObj.sentences, {
+      startIndex: startSentenceIdx,
+      isExam: false,
+      onSentenceStart: (sIdx, total) => {
+        currentSentenceIndex = sIdx;
+        highlightActiveSentence(sIdx);
+        audioStatus.textContent = `מקריא משפט ${sIdx + 1} מתוך ${total} · אודיו מלא`;
+      },
+      onQueueComplete: (session) => {
+        if (session !== speechSessionId || !voiceMode) return;
+        sentencePauseTimer = setTimeout(() => {
+          if (session !== speechSessionId || !voiceMode) return;
+          if (currentBeat < scene.beats.length - 1) {
+            setBeat(currentBeat + 1, { triggeredByVoiceFlow: true });
+            speakFromCurrentBeat(0);
+          } else {
+            speakExamPoint({ continueToNextScene: true });
+          }
+        }, 900);
+      }
+    });
+  }
+
+  function speakExamPoint({ continueToNextScene = false } = {}) {
+    const scene = SCENES[currentScene];
+    if (continueToNextScene) voiceMode = true;
+    audioStatus.textContent = `מקריא ${scene.examBadge || 'נקודת מבחן'}...`;
+
+    speakSentenceQueue(scene.examSentences, {
+      startIndex: 0,
+      isExam: true,
+      onSentenceStart: (sIdx, total) => {
+        audioStatus.textContent = `מקריא ${scene.examBadge || 'נקודת מבחן'} (${sIdx + 1}/${total})`;
+      },
+      onQueueComplete: (session) => {
+        if (session !== speechSessionId) return;
+        if (continueToNextScene && voiceMode) {
+          if (currentScene < SCENES.length - 1) {
+            audioStatus.textContent = "עוברים לסצנה הבאה...";
+            sentencePauseTimer = setTimeout(() => {
+              if (session !== speechSessionId || !voiceMode) return;
+              goToScene(currentScene + 1, { autoSpeakIfVoice: true });
+            }, 1300);
+          } else {
+            voiceMode = false;
+            segFills[currentScene].fill.style.width = '100%';
+            audioStatus.textContent = "פרק 3 הושלם במלואו! אפשר להאזין שוב בכל עת.";
+            updateAudioUI();
+          }
+        } else {
+          updateAudioUI();
+        }
+      }
+    });
+  }
+
+  /* =========================================================================
+     CALM SILENT AUTO-PLAY (WHEN VOICE IS OFF)
+     ========================================================================= */
+  function estimateCalmReadingMs(sentences) {
+    const words = sentences.join(' ').trim().split(/\s+/).filter(Boolean).length;
+    return Math.max(4500, Math.round(words * 470 + 2200));
+  }
+
+  function startSilentBeatTimer() {
+    clearSilentTimers();
+    if (!isAutoPlaying || voiceMode) return;
+
+    const scene = SCENES[currentScene];
+    const beatObj = scene.beats[currentBeat];
+    const totalBeats = scene.beats.length;
+    silentBeatDurationMs = estimateCalmReadingMs(beatObj.sentences);
+    silentBeatStartTs = performance.now();
+
+    function stepProgress(now) {
+      if (!isAutoPlaying || voiceMode) return;
+      const elapsed = now - silentBeatStartTs;
+      const frac = Math.min(1, elapsed / silentBeatDurationMs);
+      const basePct = (currentBeat / totalBeats) * 100;
+      const beatSpan = 100 / totalBeats;
+      segFills[currentScene].fill.style.width = `${Math.min(100, basePct + frac * beatSpan)}%`;
+      if (frac < 1) {
+        silentProgressRaf = requestAnimationFrame(stepProgress);
+      }
+    }
+    silentProgressRaf = requestAnimationFrame(stepProgress);
+
+    silentBeatTimer = setTimeout(() => {
+      if (!isAutoPlaying || voiceMode) return;
+      if (currentBeat < scene.beats.length - 1) {
+        setBeat(currentBeat + 1);
+        startSilentBeatTimer();
+      } else if (currentScene < SCENES.length - 1) {
+        goToScene(currentScene + 1, { keepSilentAuto: true });
+      } else {
+        isAutoPlaying = false;
+        segFills[currentScene].fill.style.width = '100%';
+        updatePlayUI();
+      }
+    }, silentBeatDurationMs);
+  }
+
+  function updateSceneProgressForSpeech(isExam, sIdx, totalSentences) {
+    const totalBeats = SCENES[currentScene].beats.length;
+    let pct = 0;
+    if (!isExam) {
+      const beatBase = (currentBeat / totalBeats) * 84;
+      const beatSpan = 84 / totalBeats;
+      pct = beatBase + ((sIdx + 0.5) / Math.max(1, totalSentences)) * beatSpan;
+    } else {
+      pct = 84 + ((sIdx + 0.5) / Math.max(1, totalSentences)) * 14;
+    }
+    segFills[currentScene].fill.style.width = `${Math.min(98, pct)}%`;
+  }
+
+  /* =========================================================================
+     VISUAL & DOM RENDERING
+     ========================================================================= */
+  function setCharacterExpressions(cpaExp, clientExp) {
+    const cpaMap = {
+      calm:       { bl: 'M-12 -1 Q-7.5 -3 -3 -1', br: 'M3 -1 Q7.5 -3 12 -1', m: 'M-4.5 18 Q0 21.5 4.5 18' },
+      explaining: { bl: 'M-12 -2 Q-7.5 -4.5 -3 -1.5', br: 'M3 -1.5 Q7.5 -4.5 12 -2', m: 'M-4 18.5 Q0 22 4 18.5' },
+      focused:    { bl: 'M-12 -1 Q-7.5 -2 -3 0', br: 'M3 0 Q7.5 -2 12 -1', m: 'M-4 18.5 Q0 20 4 18.5' },
+      alert:      { bl: 'M-12 -2.5 Q-7.5 -5 -3 -1', br: 'M3 -1 Q7.5 -5 12 -2.5', m: 'M-3.5 19 Q0 17.5 3.5 19' },
+      smiling:    { bl: 'M-12 -2 Q-7.5 -4.5 -3 -2', br: 'M3 -2 Q7.5 -4.5 12 -2', m: 'M-5.5 17.5 Q0 23 5.5 17.5' }
+    };
+    const cliMap = {
+      friendly:  { bl: 'M-12 0 Q-7 -2.5 -2.5 0', br: 'M2.5 0 Q7 -2.5 12 0', m: 'M-5 18 Q0 22 5 18' },
+      curious:   { bl: 'M-12 -1.5 Q-7 -4 -2.5 -1', br: 'M2.5 0 Q7 -1.5 12 0.5', m: 'M-3.5 18.5 Q0 19.5 3.5 18.5' },
+      surprised: { bl: 'M-12 -3 Q-7 -6 -2.5 -3', br: 'M2.5 -3 Q7 -6 12 -3', m: 'M-2.5 18.5 A2.5 2.5 0 1 0 2.5 18.5 A2.5 2.5 0 1 0 -2.5 18.5' },
+      confident: { bl: 'M-12 -1 Q-7 -3 -2.5 -1', br: 'M2.5 -1 Q7 -3 12 -1', m: 'M-5.5 17.5 Q0 22.5 5.5 17.5' }
+    };
+
+    const c = cpaMap[cpaExp] || cpaMap.calm;
+    const l = cliMap[clientExp] || cliMap.friendly;
+    cpaBrowL.setAttribute('d', c.bl);
+    cpaBrowR.setAttribute('d', c.br);
+    cpaMouth.setAttribute('d', c.m);
+    clientBrowL.setAttribute('d', l.bl);
+    clientBrowR.setAttribute('d', l.br);
+    clientMouth.setAttribute('d', l.m);
+    updateCharacterTalking();
+  }
+
+  function updateCharacterTalking() {
+    const active = isSpeakingNow || isAutoPlaying;
+    clientMouth.classList.toggle('mouth-talk', active && !readingExamMode && currentBeat === 0);
+    cpaMouth.classList.toggle('mouth-talk', active && (readingExamMode || currentBeat >= 1));
+  }
+
+  function highlightActiveSentence(sIdx) {
+    const spans = narrationText.querySelectorAll('.sent');
+    spans.forEach((sp, i) => sp.classList.toggle('active-sent', i === sIdx));
+  }
+
+  function renderNarrationSentences(beatObj) {
+    narrationText.innerHTML = '';
+    beatObj.sentences.forEach((sent, idx) => {
+      const span = document.createElement('span');
+      span.className = 'sent';
+      span.dataset.s = String(idx);
+      span.textContent = sent + (idx < beatObj.sentences.length - 1 ? ' ' : '');
+      span.addEventListener('click', () => {
+        isAutoPlaying = false;
+        updatePlayUI();
+        speakFromCurrentBeat(idx);
+      });
+      narrationText.appendChild(span);
+    });
+    conceptBox.innerHTML = beatObj.concept;
+  }
+
+  function setBeat(beatIdx, { triggeredByVoiceFlow = false } = {}) {
+    const scene = SCENES[currentScene];
+    currentBeat = Math.max(0, Math.min(scene.beats.length - 1, beatIdx));
+    currentSentenceIndex = -1;
+
+    beatTabs.forEach((t, i) => t.classList.toggle('active', i === currentBeat));
+    beatHint.textContent = `שלב ${currentBeat + 1} מתוך ${scene.beats.length}`;
+    timePill.textContent = `שלב ${currentBeat + 1}/${scene.beats.length}`;
+
+    bubbleClient.classList.toggle('visible', currentBeat === 0);
+    bubbleCPA.classList.toggle('visible', currentBeat === 1);
+
+    propStage.innerHTML = scene.propHtml(currentBeat);
+    renderNarrationSentences(scene.beats[currentBeat]);
+    setCharacterExpressions(scene.expressions.cpa, scene.expressions.client);
+
+    if (!triggeredByVoiceFlow && !voiceMode) {
+      const pct = ((currentBeat + 0.35) / scene.beats.length) * 100;
+      segFills[currentScene].fill.style.width = `${pct}%`;
+    }
+  }
+
+  function updateAudioUI() {
+    const active = voiceMode || isSpeakingNow;
+    readAloudBtn.classList.toggle('speaking', active);
+    readAloudBtn.setAttribute('aria-pressed', String(active));
+    readAloudText.textContent = active ? 'עצור הקראה' : 'הקרא סצנה בקול';
+
+    topVoiceBtn.classList.toggle('active', active);
+    topVoiceBtn.setAttribute('aria-pressed', String(active));
+    topVoiceLabel.textContent = active ? 'מקריא' : 'קריינות';
+
+    eqBars.classList.toggle('live', isSpeakingNow);
+    filmDot.classList.toggle('playing', isSpeakingNow || isAutoPlaying);
+
+    if (!active) {
+      audioStatus.textContent = "קריינות מלאה · לחץ להקראה או על כל משפט";
+    }
+    speedLabel.textContent = SPEEDS[speedIndex].label;
+  }
+
+  function updatePlayUI() {
+    filmDot.classList.toggle('playing', isSpeakingNow || isAutoPlaying);
+    if (isAutoPlaying || voiceMode) {
+      playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/>';
+      playBtn.setAttribute('aria-label', 'השהה');
+    } else {
+      playIcon.innerHTML = '<polygon points="7 4 20 12 7 20 7 4"/>';
+      playBtn.setAttribute('aria-label', 'הפעל מעבר אוטומטי רגוע');
+    }
+    updateCharacterTalking();
+  }
+
+  function renderScene(index) {
+    const scene = SCENES[index];
+    const t = THEMES[scene.theme];
+
+    root.style.setProperty('--active-accent', t.accent);
+    root.style.setProperty('--active-soft', t.soft);
+    root.style.setProperty('--active-border', t.border);
+
+    sceneCounter.textContent = `${index + 1} / ${SCENES.length} ▾`;
+    actChips.forEach((chip, i) => chip.classList.toggle('active', i === scene.act));
+
+    segFills.forEach((item, i) => {
+      item.btn.classList.toggle('done', i < index);
+      item.btn.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      item.fill.style.width = i < index ? '100%' : '0%';
+    });
+
+    Array.from(mapList.children).forEach((el, i) => el.classList.toggle('current', i === index));
+
+    stdMain.textContent = scene.stdMain;
+    stdSub.textContent = scene.stdSub;
+    svgSceneAccent.innerHTML = scene.svgAccent;
+    bubbleClientText.textContent = scene.clientLine;
+    bubbleCPAText.textContent = scene.cpaLine;
+
+    sceneActLabel.textContent = scene.actLabel;
+    sceneTitle.textContent = scene.title;
+    examBadgeTitle.textContent = scene.examBadge || 'נקודת מבחן';
+    examRef.textContent = scene.examRef;
+    examBody.innerHTML = scene.examHtml;
+
+    const isLast = index === SCENES.length - 1;
+    recapStrip.hidden = !isLast;
+    if (chapterEndCta) chapterEndCta.hidden = !isLast;
+    prevBtn.disabled = index === 0;
+    nextBtnLabel.textContent = isLast ? 'המשך לפרק 4' : 'הסצנה הבאה';
+    nextBtnArrow.textContent = '←';
+
+    setBeat(0, { triggeredByVoiceFlow: voiceMode });
+    document.getElementById('filmBody').scrollTop = 0;
+  }
+
+  function goToScene(index, { autoSpeakIfVoice = false, keepSilentAuto = false } = {}) {
+    if (index < 0) index = 0;
+    if (index >= SCENES.length) index = 0;
+
+    const wasVoice = voiceMode;
+    clearSilentTimers();
+    if (!autoSpeakIfVoice || !wasVoice) {
+      stopSpeech(true);
+    } else {
+      stopSpeech(false);
+    }
+
+    currentScene = index;
+    renderScene(currentScene);
+
+    if (autoSpeakIfVoice && wasVoice) {
+      speakFromCurrentBeat(0);
+    } else if (keepSilentAuto && isAutoPlaying) {
+      startSilentBeatTimer();
+    } else {
+      isAutoPlaying = false;
+    }
+    updateAudioUI();
+    updatePlayUI();
+  }
+
+  /* =========================================================================
+     CONTROLS & MOBILE-FRIENDLY EVENT HANDLERS
+     ========================================================================= */
+  function toggleVoiceNarration() {
+    if (voiceMode || isSpeakingNow) {
+      stopSpeech(true);
+      updatePlayUI();
+    } else {
+      isAutoPlaying = false;
+      clearSilentTimers();
+      speakFromCurrentBeat(0);
+      updatePlayUI();
+    }
+  }
+
+  readAloudBtn.addEventListener('click', toggleVoiceNarration);
+  topVoiceBtn.addEventListener('click', toggleVoiceNarration);
+
+  examSpeakBtn.addEventListener('click', () => {
+    isAutoPlaying = false;
+    clearSilentTimers();
+    if (readingExamMode && isSpeakingNow) {
+      stopSpeech(true);
+    } else {
+      voiceMode = false;
+      speakExamPoint({ continueToNextScene: false });
+    }
+    updatePlayUI();
+  });
+
+  speedBtn.addEventListener('click', () => {
+    speedIndex = (speedIndex + 1) % SPEEDS.length;
+    speedLabel.textContent = SPEEDS[speedIndex].label;
+    if (isSpeakingNow) {
+      if (readingExamMode) {
+        speakExamPoint({ continueToNextScene: voiceMode });
+      } else {
+        const resumeIdx = Math.max(0, currentSentenceIndex);
+        speakFromCurrentBeat(resumeIdx);
+      }
+    }
+  });
+
+  beatTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetBeat = Number(tab.dataset.beat || 0);
+      const wasVoice = voiceMode;
+      clearSilentTimers();
+      if (wasVoice) {
+        stopSpeech(false);
+        setBeat(targetBeat, { triggeredByVoiceFlow: true });
+        speakFromCurrentBeat(0);
+      } else {
+        stopSpeech(true);
+        setBeat(targetBeat);
+        if (isAutoPlaying) startSilentBeatTimer();
+      }
+    });
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (currentScene === SCENES.length - 1) {
+      stopSpeech(true);
+      window.location.href = 'chapter4.html';
+    } else {
+      goToScene(currentScene + 1, { autoSpeakIfVoice: true });
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (currentScene > 0) {
+      goToScene(currentScene - 1, { autoSpeakIfVoice: true });
+    }
+  });
+
+  playBtn.addEventListener('click', () => {
+    if (voiceMode || isSpeakingNow) {
+      stopSpeech(true);
+      isAutoPlaying = false;
+      updatePlayUI();
+      return;
+    }
+    isAutoPlaying = !isAutoPlaying;
+    if (isAutoPlaying) {
+      startSilentBeatTimer();
+    } else {
+      clearSilentTimers();
+    }
+    updatePlayUI();
+  });
+
+  stageCard.addEventListener('click', () => {
+    const scene = SCENES[currentScene];
+    const nextB = (currentBeat + 1) % scene.beats.length;
+    const wasVoice = voiceMode;
+    clearSilentTimers();
+    if (wasVoice) {
+      stopSpeech(false);
+      setBeat(nextB, { triggeredByVoiceFlow: true });
+      speakFromCurrentBeat(0);
+    } else {
+      stopSpeech(true);
+      setBeat(nextB);
+      if (isAutoPlaying) startSilentBeatTimer();
+    }
+  });
+
+  actChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const target = Number(chip.dataset.jump || 0);
+      goToScene(target, { autoSpeakIfVoice: true });
+    });
+  });
+
+  sceneCounter.addEventListener('click', () => mapBackdrop.classList.add('open'));
+  mapClose.addEventListener('click', () => mapBackdrop.classList.remove('open'));
+  mapBackdrop.addEventListener('click', (e) => {
+    if (e.target === mapBackdrop) mapBackdrop.classList.remove('open');
+  });
+
+  // Touch swipe navigation on mobile (RTL-friendly)
+  let touchStartX = 0;
+  let touchStartY = 0;
+  document.getElementById('filmShell').addEventListener('touchstart', (e) => {
+    if (!e.touches.length) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.getElementById('filmShell').addEventListener('touchend', (e) => {
+    if (!e.changedTouches.length || mapBackdrop.classList.contains('open')) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      if (dx > 0 && currentScene < SCENES.length - 1) {
+        goToScene(currentScene + 1, { autoSpeakIfVoice: true });
+      } else if (dx < 0 && currentScene > 0) {
+        goToScene(currentScene - 1, { autoSpeakIfVoice: true });
+      }
+    }
+  }, { passive: true });
+
+  // Keyboard shortcuts (RTL-aware)
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mapBackdrop.classList.contains('open')) {
+      mapBackdrop.classList.remove('open');
+      return;
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (currentScene < SCENES.length - 1) goToScene(currentScene + 1, { autoSpeakIfVoice: true });
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (currentScene > 0) goToScene(currentScene - 1, { autoSpeakIfVoice: true });
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      toggleVoiceNarration();
+    }
+  });
+
+  window.addEventListener('pagehide', () => stopSpeech(true));
+  window.addEventListener('beforeunload', () => stopSpeech(true));
+
+  // Initial render
+  const initScene = Math.max(0, Math.min(SCENES.length - 1, Number(new URLSearchParams(location.search).get('scene') || 0) || 0));
+  renderScene(initScene);
+  updateAudioUI();
+  updatePlayUI();
+})();
+</script>
+</body>
+</html>

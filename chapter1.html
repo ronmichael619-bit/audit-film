@@ -1,0 +1,3133 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F6">
+<title>סרט הביקורת · פרק 1 (גרסה 3): התקשרות, תכנון והערכת סיכונים (210 · 300 · 315)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F5F1;
+    --surface: #FFFFFF;
+    --surface-soft: rgba(255, 255, 255, 0.84);
+    --ink: #141B2D;
+    --ink-soft: #455066;
+    --ink-muted: #768096;
+    --hairline: rgba(20, 27, 45, 0.08);
+    --hairline-strong: rgba(20, 27, 45, 0.14);
+
+    /* Standard accents */
+    --c210: #2546D4;
+    --c210-soft: #EEF2FF;
+    --c210-border: rgba(37, 70, 212, 0.24);
+
+    --c300: #0F766E;
+    --c300-soft: #ECFDF5;
+    --c300-border: rgba(15, 118, 110, 0.24);
+
+    --c315: #5B3FD1;
+    --c315-soft: #F3F0FF;
+    --c315-border: rgba(91, 63, 209, 0.24);
+
+    --exam-bg: #FFFBF2;
+    --exam-border: rgba(196, 122, 34, 0.30);
+    --exam-ink: #8C4A08;
+    --exam-accent: #C86D17;
+
+    --danger: #C93B3B;
+    --danger-soft: #FEF2F2;
+    --success: #0F7B58;
+    --success-soft: #ECFDF5;
+
+    --active-accent: var(--c210);
+    --active-soft: var(--c210-soft);
+    --active-border: var(--c210-border);
+
+    --radius-xl: 26px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-shell: 0 24px 64px -20px rgba(20, 27, 45, 0.14), 0 4px 16px -4px rgba(20, 27, 45, 0.06);
+    --shadow-card: 0 10px 28px -12px rgba(20, 27, 45, 0.10), 0 1px 3px rgba(20, 27, 45, 0.05);
+    --shadow-float: 0 8px 20px -8px rgba(20, 27, 45, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background:
+      radial-gradient(900px 600px at 85% -10%, rgba(37, 70, 212, 0.08), transparent 60%),
+      radial-gradient(700px 500px at 10% 105%, rgba(200, 109, 23, 0.07), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    min-height: 100dvh;
+  }
+
+  /* Mobile-first Film Shell */
+  .film-shell {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100dvh;
+    background: linear-gradient(180deg, #FCFBF8 0%, #F7F6F2 100%);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 540px) {
+    body {
+      padding: 18px 16px;
+      align-items: center;
+    }
+    .film-shell {
+      min-height: min(890px, calc(100dvh - 36px));
+      max-height: 940px;
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-shell);
+    }
+  }
+
+  .ambient-glow {
+    position: absolute;
+    inset: -60px -40px auto -40px;
+    height: 230px;
+    background: radial-gradient(circle at 50% 25%, var(--active-soft), transparent 72%);
+    opacity: 0.92;
+    pointer-events: none;
+    transition: background 0.55s ease;
+    z-index: 0;
+  }
+
+  /* Top Chrome */
+  .top-chrome {
+    position: relative;
+    z-index: 5;
+    padding: max(12px, env(safe-area-inset-top)) 16px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .chapter-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .home-link {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid var(--hairline-strong);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .home-link:hover {
+    background: #FFFFFF;
+    color: var(--active-accent);
+    border-color: var(--active-border);
+  }
+
+  .film-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--active-accent);
+    box-shadow: 0 0 0 4px var(--active-soft);
+    flex-shrink: 0;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .film-dot.playing {
+    animation: recPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes recPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.24); opacity: 0.72; }
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .brand-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .icon-pill {
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .icon-pill:hover {
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+
+  .icon-pill.active {
+    background: var(--active-soft);
+    border-color: var(--active-border);
+    color: var(--active-accent);
+  }
+
+  .scene-counter {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--hairline);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  /* Segmented Timeline (10 scenes) */
+  .timeline-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .timeline-bars {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    align-items: center;
+  }
+
+  .t-seg {
+    position: relative;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(20, 27, 45, 0.10);
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    border: none;
+    transition: height 0.2s ease;
+  }
+
+  .t-seg::after {
+    content: "";
+    position: absolute;
+    inset: -9px 0;
+  }
+
+  .t-seg:hover {
+    height: 7px;
+  }
+
+  .t-seg-fill {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--active-accent);
+    transition: background 0.35s ease, width 0.22s linear;
+  }
+
+  .t-seg.done .t-seg-fill {
+    width: 100%;
+    opacity: 0.7;
+  }
+
+  .timeline-acts {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .act-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 11px;
+    transition: all 0.25s ease;
+  }
+
+  .act-chip.active {
+    background: var(--active-soft);
+    color: var(--active-accent);
+    border-color: var(--active-border);
+    font-weight: 800;
+  }
+
+  .act-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* Main Scrollable Body */
+  .film-body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 2px 16px 14px;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+  }
+
+  /* Animated Visual Stage */
+  .stage-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3.18;
+    min-height: 274px;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(165deg, #FFFFFF 0%, #F4F6FB 60%, #EFECE5 100%);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .stage-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .stage-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .stage-badge-row {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    left: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    z-index: 6;
+  }
+
+  .std-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--active-border);
+    box-shadow: 0 4px 14px -6px rgba(20, 27, 45, 0.16);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--active-accent);
+    transition: all 0.35s ease;
+  }
+
+  .std-pill-sub {
+    font-weight: 500;
+    color: var(--ink-soft);
+    font-size: 10.5px;
+  }
+
+  .time-pill {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(20, 27, 45, 0.07);
+    backdrop-filter: blur(8px);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Upper Prop Zone */
+  .prop-stage {
+    position: absolute;
+    top: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 89%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    z-index: 5;
+  }
+
+  .prop-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(20, 27, 45, 0.09);
+    border-radius: 14px;
+    padding: 7px 10px;
+    box-shadow: 0 10px 26px -14px rgba(20, 27, 45, 0.16);
+    animation: propRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes propRise {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .prop-title {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    gap: 6px;
+  }
+
+  .prop-chip {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--active-soft);
+    color: var(--active-accent);
+    white-space: nowrap;
+  }
+
+  .prop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+  }
+
+  .prop-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    padding: 3.5px 7px;
+    border-radius: 8px;
+    background: rgba(20, 27, 45, 0.038);
+    animation: itemSlide 0.36s ease forwards;
+  }
+
+  .prop-item.ok { background: var(--success-soft); color: var(--success); }
+  .prop-item.no { background: var(--danger-soft); color: var(--danger); text-decoration: line-through; }
+  .prop-item.warn { background: #FEF3C7; color: #92400E; }
+  .prop-item.accent { background: var(--active-soft); color: var(--active-accent); }
+
+  @keyframes itemSlide {
+    from { opacity: 0.4; transform: translateX(6px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .prop-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5px;
+  }
+
+  .prop-grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+
+  .pillar-mini {
+    background: rgba(91, 63, 209, 0.07);
+    border: 1px solid rgba(91, 63, 209, 0.16);
+    border-radius: 8px;
+    padding: 5px 2px;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .pillar-mini.hi {
+    background: var(--c315);
+    color: #FFFFFF;
+    border-color: var(--c315);
+    box-shadow: 0 4px 12px -4px rgba(91, 63, 209, 0.5);
+  }
+
+  .sig-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 3px;
+  }
+
+  .sig-box {
+    border: 1px dashed rgba(20, 27, 45, 0.22);
+    border-radius: 8px;
+    padding: 4.5px 7px;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+    background: #FFFFFF;
+  }
+
+  .sig-box.signed {
+    border-style: solid;
+    border-color: rgba(15, 123, 88, 0.38);
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .sig-box.missing {
+    border-color: rgba(201, 59, 59, 0.42);
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  /* Speech bubbles on stage */
+  .speech-bubble {
+    position: absolute;
+    max-width: 63%;
+    padding: 7px 11px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(20, 27, 45, 0.09);
+    box-shadow: var(--shadow-float);
+    font-size: 11.5px;
+    line-height: 1.38;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 7;
+  }
+
+  .speech-bubble.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .speech-bubble .speaker {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .speech-bubble.cpa {
+    right: 76px;
+    bottom: 27px;
+    border-bottom-right-radius: 4px;
+    border-color: var(--active-border);
+  }
+
+  .speech-bubble.cpa .speaker { color: var(--active-accent); }
+
+  .speech-bubble.client {
+    left: 76px;
+    bottom: 27px;
+    border-bottom-left-radius: 4px;
+    border-color: rgba(15, 118, 110, 0.24);
+  }
+
+  .speech-bubble.client .speaker { color: #0F766E; }
+
+  .char-tag {
+    position: absolute;
+    bottom: 7px;
+    padding: 2.5px 8px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.93);
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(20, 27, 45, 0.08);
+    z-index: 6;
+  }
+
+  .char-tag.cpa-tag { right: 10px; color: var(--c210); }
+  .char-tag.client-tag { left: 10px; color: #0F766E; }
+
+  /* SVG animations */
+  .char-float-cpa { animation: breathe 4.2s ease-in-out infinite; transform-origin: center bottom; }
+  .char-float-client { animation: breathe 4.6s ease-in-out 0.6s infinite; transform-origin: center bottom; }
+  @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.4px); } }
+
+  .eye-blink { animation: blink 5.2s infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96%, 98% { transform: scaleY(0.12); } }
+
+  .mouth-talk { animation: talkPulse 0.42s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes talkPulse { 0%, 100% { transform: scaleY(0.65); } 50% { transform: scaleY(1.35); } }
+
+  .sun-beam { animation: beamShift 9s ease-in-out infinite alternate; }
+  @keyframes beamShift { from { opacity: 0.35; transform: translateX(0); } to { opacity: 0.6; transform: translateX(8px); } }
+
+  .radar-ring { animation: radarPulse 2.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes radarPulse { 0% { transform: scale(0.7); opacity: 0.55; } 100% { transform: scale(1.45); opacity: 0; } }
+
+  /* Scene Headline & Interactive Beat Selector */
+  .scene-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 2px 2px 0;
+  }
+
+  .scene-kicker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .scene-act-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--active-accent);
+  }
+
+  .beat-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .beat-tab {
+    border: 1px solid var(--hairline);
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .beat-tab.active {
+    background: var(--active-accent);
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+
+  .scene-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.26;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  /* Mobile-First Audio Control Bar + Full Narration Box */
+  .narration-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-lg);
+    padding: 13px 14px 14px;
+    box-shadow: 0 6px 20px -12px rgba(20, 27, 45, 0.10);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .audio-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .read-aloud-btn {
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 13px;
+    border: 1.5px solid var(--active-accent);
+    background: var(--active-soft);
+    color: var(--active-accent);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    flex: 1 1 auto;
+    min-width: 150px;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  .read-aloud-btn:active {
+    transform: scale(0.98);
+  }
+
+  .read-aloud-btn.speaking {
+    background: var(--active-accent);
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px -10px var(--active-accent);
+  }
+
+  .audio-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .speed-pill {
+    min-height: 40px;
+    padding: 0 10px;
+    border-radius: 11px;
+    border: 1px solid var(--hairline-strong);
+    background: #F8F9FC;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    touch-action: manipulation;
+  }
+
+  .speed-pill:hover {
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+
+  .narration-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .status-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+
+  .eq-bars span {
+    width: 2.5px;
+    border-radius: 2px;
+    background: var(--active-accent);
+    height: 4px;
+  }
+
+  .eq-bars.live span:nth-child(1) { animation: eq 0.95s ease-in-out infinite; }
+  .eq-bars.live span:nth-child(2) { animation: eq 0.72s ease-in-out 0.16s infinite; }
+  .eq-bars.live span:nth-child(3) { animation: eq 1.1s ease-in-out 0.3s infinite; }
+
+  @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+
+  .narration-text {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .narration-text .sent {
+    display: inline;
+    border-radius: 6px;
+    padding: 1px 2px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    cursor: pointer;
+  }
+
+  .narration-text .sent:hover {
+    background: rgba(20, 27, 45, 0.04);
+  }
+
+  .narration-text .sent.active-sent {
+    background: var(--active-soft);
+    color: var(--ink);
+    box-shadow: 0 0 0 2px var(--active-soft);
+  }
+
+  .narration-text strong {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .tts-notice {
+    display: none;
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #FEF3C7;
+    color: #92400E;
+    font-weight: 600;
+  }
+
+  .tts-notice.show {
+    display: block;
+  }
+
+  /* Key Takeaway / Formula Box inside Narration for Deep Learning */
+  .concept-box {
+    background: rgba(20, 27, 45, 0.028);
+    border-right: 3px solid var(--active-accent);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 12.8px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .concept-box b {
+    color: var(--active-accent);
+    font-weight: 800;
+  }
+
+  /* Exam Point Card (נקודת מבחן) */
+  .exam-card {
+    background: linear-gradient(155deg, #FFFDF7 0%, var(--exam-bg) 100%);
+    border: 1px solid var(--exam-border);
+    border-radius: var(--radius-lg);
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .exam-card.reading-exam {
+    border-color: var(--exam-accent);
+    box-shadow: 0 0 0 3px rgba(200, 109, 23, 0.16);
+  }
+
+  .exam-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .exam-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--exam-ink);
+  }
+
+  .exam-icon {
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    background: rgba(200, 109, 23, 0.15);
+    color: var(--exam-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .exam-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .exam-ref {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--exam-accent);
+    background: rgba(200, 109, 23, 0.10);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .exam-speak-btn {
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(200, 109, 23, 0.35);
+    background: #FFFFFF;
+    color: var(--exam-ink);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    touch-action: manipulation;
+  }
+
+  .exam-speak-btn:active { transform: scale(0.96); }
+
+  .exam-body {
+    margin: 0;
+    font-size: 13.8px;
+    line-height: 1.62;
+    color: #4A3214;
+    font-weight: 500;
+  }
+
+  .exam-body strong {
+    color: #2D1C07;
+    font-weight: 800;
+  }
+
+  /* Recap Strip on Scene 10 */
+  .recap-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .recap-pill {
+    background: #FFFFFF;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 13px;
+    padding: 9px 6px;
+    text-align: center;
+  }
+
+  .recap-pill b { display: block; font-size: 14px; color: var(--ink); }
+  .recap-pill span { font-size: 10.5px; color: var(--ink-muted); font-weight: 600; }
+
+  /* End-of-Chapter Next Button */
+  .chapter-end-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .chapter-end-cta[hidden] {
+    display: none;
+  }
+
+  .next-chapter-btn {
+    min-height: 50px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: var(--active-accent);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 12px 24px -10px var(--active-accent);
+    transition: transform 0.16s ease, filter 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  .next-chapter-btn:hover { filter: brightness(1.06); }
+  .next-chapter-btn:active { transform: scale(0.98); }
+
+  .next-chapter-sub {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-top: 1px;
+  }
+
+  .next-chapter-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Bottom Navigation Dock */
+  .bottom-dock {
+    position: relative;
+    z-index: 8;
+    padding: 10px 16px max(14px, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(247, 246, 242, 0) 0%, rgba(247, 246, 242, 0.96) 24%, #F7F6F2 100%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    height: 48px;
+    border-radius: 16px;
+    border: 1px solid var(--hairline-strong);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: transform 0.16s ease, background 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 4px 12px -6px rgba(20, 27, 45, 0.12);
+    touch-action: manipulation;
+  }
+
+  .nav-btn:active { transform: scale(0.97); }
+  .nav-btn:disabled { opacity: 0.38; cursor: default; transform: none; }
+
+  .btn-prev { padding: 0 14px; min-width: 78px; }
+
+  .btn-play {
+    width: 48px;
+    flex-shrink: 0;
+    color: var(--active-accent);
+    border-color: var(--active-border);
+    background: var(--active-soft);
+  }
+
+  .btn-next {
+    flex: 1;
+    background: var(--active-accent);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px -10px var(--active-accent);
+    font-size: 15px;
+    padding: 0 18px;
+  }
+
+  /* Chapter Map Drawer Modal */
+  .map-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 27, 45, 0.42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 30;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .map-backdrop.open { display: flex; }
+
+  .map-sheet {
+    width: 100%;
+    max-height: 78%;
+    background: #FFFFFF;
+    border-radius: 24px 24px 0 0;
+    padding: 16px 16px max(18px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 -16px 40px rgba(20, 27, 45, 0.18);
+  }
+
+  .map-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .map-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
+
+  .map-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    background: #F6F7FB;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .map-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .map-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    border: 1px solid var(--hairline);
+    background: #FAFAFC;
+    text-align: right;
+    font-family: inherit;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .map-item.current {
+    background: var(--active-soft);
+    border-color: var(--active-border);
+  }
+
+  .map-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .map-item.c210 .map-num { background: var(--c210); }
+  .map-item.c300 .map-num { background: var(--c300); }
+  .map-item.c315 .map-num { background: var(--c315); }
+
+  .map-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .map-std { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); }
+  .map-ttl { font-size: 13px; font-weight: 700; color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main class="film-shell" id="filmShell" aria-label="סרט ביקורת פרק 1 גרסה 3: תקנים 210, 300, 315">
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Top Chrome + Film Timeline -->
+  <header class="top-chrome">
+    <div class="header-row">
+      <div class="chapter-brand">
+        <a href="index.html" class="home-link" title="חזרה לדף הבית" aria-label="חזרה לדף הבית">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        </a>
+        <span class="film-dot" id="filmDot" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-kicker">סרט ביקורת · פרק 01 · גרסה 3</span>
+          <span class="brand-title">210 התקשרות · 300 תכנון · 315 סיכונים</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-pill" id="topVoiceBtn" type="button" title="הפעל או עצור קריינות קולית" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="topVoiceLabel">קריינות</span>
+        </button>
+        <button type="button" class="scene-counter" id="sceneCounter" title="פתח תוכן עניינים של הסצנות">1 / 10 ▾</button>
+      </div>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="timeline-bars" id="timelineBars" role="tablist" aria-label="ציר זמן הסצנות"></div>
+      <div class="timeline-acts" id="timelineActs">
+        <button type="button" class="act-chip active" data-jump="0"><span class="act-dot"></span>210 התקשרות (1–3)</button>
+        <button type="button" class="act-chip" data-jump="3"><span class="act-dot"></span>300 תכנון (4–5)</button>
+        <button type="button" class="act-chip" data-jump="5"><span class="act-dot"></span>315 סיכונים (6–10)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Film Stage & Deep Teaching Layer -->
+  <section class="film-body" id="filmBody">
+
+    <!-- Animated Stage -->
+    <div class="stage-card" id="stageCard">
+      <div class="stage-badge-row">
+        <div class="std-pill" id="stdPill">
+          <span id="stdMain">תקן 210</span>
+          <span class="std-pill-sub" id="stdSub">סעיף 8א</span>
+        </div>
+        <div class="time-pill" id="timePill">שלב 1/3</div>
+      </div>
+
+      <!-- Handcrafted Editorial SVG Studio Stage + Characters -->
+      <svg class="stage-svg" viewBox="0 0 420 334" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FDFCFA"/>
+            <stop offset="100%" stop-color="#F1F3F8"/>
+          </linearGradient>
+          <linearGradient id="windowGlow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E7EEFF" stop-opacity="0.78"/>
+            <stop offset="100%" stop-color="#FFF7E8" stop-opacity="0.35"/>
+          </linearGradient>
+          <linearGradient id="deskGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EFE7DC"/>
+            <stop offset="100%" stop-color="#E2D6C5"/>
+          </linearGradient>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="blazerGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22356F"/>
+            <stop offset="100%" stop-color="#17244E"/>
+          </linearGradient>
+          <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2F7E76"/>
+            <stop offset="100%" stop-color="#1F5D57"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="0" y="0" width="420" height="334" fill="url(#wallGrad)"/>
+        <rect x="20" y="16" width="380" height="226" rx="16" fill="url(#windowGlow)" stroke="rgba(20,27,45,0.06)" stroke-width="1"/>
+        <line x1="146" y1="16" x2="146" y2="242" stroke="rgba(20,27,45,0.05)" stroke-width="1"/>
+        <line x1="274" y1="16" x2="274" y2="242" stroke="rgba(20,27,45,0.05)" stroke-width="1"/>
+        <polygon class="sun-beam" points="70,16 170,16 236,242 130,242" fill="url(#beamGrad)"/>
+
+        <g opacity="0.09" fill="#2546D4">
+          <rect x="38" y="180" width="22" height="62" rx="2"/>
+          <rect x="66" y="156" width="28" height="86" rx="2"/>
+          <rect x="102" y="190" width="18" height="52" rx="2"/>
+          <rect x="296" y="168" width="24" height="74" rx="2"/>
+          <rect x="326" y="148" width="32" height="94" rx="2"/>
+          <rect x="364" y="186" width="18" height="56" rx="2"/>
+        </g>
+
+        <g opacity="0.52">
+          <ellipse cx="144" cy="236" rx="8" ry="15" fill="#5A9A84" transform="rotate(-16 144 236)"/>
+          <ellipse cx="152" cy="238" rx="7" ry="13" fill="#77B59F" transform="rotate(14 152 238)"/>
+          <rect x="141" y="246" width="15" height="12" rx="3" fill="#D5C8B8"/>
+        </g>
+
+        <g id="svgSceneAccent"></g>
+
+        <!-- Conference Table Surface -->
+        <path d="M0 270 Q210 256 420 270 L420 334 L0 334 Z" fill="url(#deskGrad)"/>
+        <path d="M0 270 Q210 256 420 270" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.5"/>
+
+        <!-- Table Props -->
+        <g opacity="0.88">
+          <polygon points="274,280 316,276 322,288 278,292" fill="#1F2937"/>
+          <polygon points="278,281 312,278 317,286 281,289" fill="#DBEAFE"/>
+          <rect x="108" y="278" width="14" height="12" rx="3" fill="#FFFFFF" stroke="#D1C7BA" stroke-width="1"/>
+          <path d="M122 281 C126 281 126 287 122 287" fill="none" stroke="#D1C7BA" stroke-width="1.4"/>
+        </g>
+
+        <!-- CHARACTER 1 (RIGHT): רו"ח נועה לוי -->
+        <g id="charCPA" transform="translate(364, 218) scale(0.92)">
+          <g class="char-float-cpa">
+            <ellipse cx="0" cy="86" rx="38" ry="8" fill="rgba(20,27,45,0.09)"/>
+            <path d="M-34 86 C-34 50 -24 38 0 38 C24 38 34 50 34 86 Z" fill="url(#blazerGrad)"/>
+            <polygon points="-10,39 10,39 0,68" fill="#FFFFFF"/>
+            <path d="M-10 39 L-16 54 L0 68 L16 54 L10 39" fill="none" stroke="#3B59B6" stroke-width="1.4" opacity="0.65"/>
+            <rect x="-6.5" y="25" width="13" height="16" rx="6" fill="#F1C7A8"/>
+            <path d="M-24 12 C-26 -14 26 -14 24 12 L26 32 C26 38 18 40 16 34 L-16 34 C-18 40 -26 38 -26 32 Z" fill="#2A2233"/>
+            <ellipse cx="0" cy="8" rx="19" ry="21" fill="#F5CFB3"/>
+            <path d="M-20 4 C-18 -14 14 -16 20 3 C12 -5 -8 -5 -20 4 Z" fill="#2A2233"/>
+            <g stroke="#1E293B" stroke-width="1.5" fill="rgba(255,255,255,0.22)">
+              <circle cx="-7.5" cy="7" r="6.2"/>
+              <circle cx="7.5" cy="7" r="6.2"/>
+              <line x1="-1.3" y1="7" x2="1.3" y2="7"/>
+            </g>
+            <g class="eye-blink">
+              <circle cx="-7.5" cy="7" r="1.7" fill="#141B2D"/>
+              <circle cx="7.5" cy="7" r="1.7" fill="#141B2D"/>
+            </g>
+            <path id="cpaBrowL" d="M-12 -1 Q-7.5 -3 -3 -1" fill="none" stroke="#2A2233" stroke-width="1.5" stroke-linecap="round"/>
+            <path id="cpaBrowR" d="M3 -1 Q7.5 -3 12 -1" fill="none" stroke="#2A2233" stroke-width="1.5" stroke-linecap="round"/>
+            <path id="cpaMouth" d="M-4.5 18 Q0 21.5 4.5 18" fill="none" stroke="#9B4D42" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="14" cy="54" r="2.6" fill="#60A5FA"/>
+            <g transform="translate(-26, 62)">
+              <circle cx="0" cy="0" r="6.5" fill="#F5CFB3"/>
+              <line x1="-4" y1="-2" x2="-15" y2="-11" stroke="#2546D4" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- CHARACTER 2 (LEFT): עומר שחר -->
+        <g id="charClient" transform="translate(56, 218) scale(0.92)">
+          <g class="char-float-client">
+            <ellipse cx="0" cy="86" rx="38" ry="8" fill="rgba(20,27,45,0.09)"/>
+            <path d="M-35 86 C-35 49 -24 38 0 38 C24 38 35 49 35 86 Z" fill="url(#shirtGrad)"/>
+            <polygon points="-9,38 9,38 0,54" fill="#F0C4A2"/>
+            <path d="M-11 38 L-15 51 L0 54 L15 51 L11 38" fill="#FFFFFF" opacity="0.22"/>
+            <rect x="-7" y="25" width="14" height="16" rx="6" fill="#E8B896"/>
+            <ellipse cx="0" cy="8" rx="19.5" ry="21.5" fill="#F0C4A2"/>
+            <path d="M-20 4 C-21 -14 19 -17 20 3 C14 -6 -6 -8 -16 -2 Z" fill="#3B2F2F"/>
+            <path d="M-15 15 C-12 29 12 29 15 15 C11 24 -11 24 -15 15 Z" fill="#3B2F2F" opacity="0.12"/>
+            <g class="eye-blink">
+              <circle cx="-7" cy="7" r="1.8" fill="#141B2D"/>
+              <circle cx="7" cy="7" r="1.8" fill="#141B2D"/>
+            </g>
+            <path id="clientBrowL" d="M-12 0 Q-7 -2.5 -2.5 0" fill="none" stroke="#3B2F2F" stroke-width="1.6" stroke-linecap="round"/>
+            <path id="clientBrowR" d="M2.5 0 Q7 -2.5 12 0" fill="none" stroke="#3B2F2F" stroke-width="1.6" stroke-linecap="round"/>
+            <path id="clientMouth" d="M-5 18 Q0 21.5 5 18" fill="none" stroke="#8A4B3C" stroke-width="1.7" stroke-linecap="round"/>
+            <g transform="translate(26, 62)">
+              <circle cx="0" cy="0" r="6.5" fill="#F0C4A2"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Crisp HTML RTL Overlay Layer -->
+      <div class="stage-overlay">
+        <div class="prop-stage" id="propStage"></div>
+
+        <div class="speech-bubble client" id="bubbleClient">
+          <span class="speaker">עומר · סמנכ"ל כספים (נובה-טק)</span>
+          <span id="bubbleClientText"></span>
+        </div>
+
+        <div class="speech-bubble cpa" id="bubbleCPA">
+          <span class="speaker">רו"ח נועה · המבקרת</span>
+          <span id="bubbleCPAText"></span>
+        </div>
+
+        <span class="char-tag cpa-tag">רו"ח נועה</span>
+        <span class="char-tag client-tag">עומר · לקוח</span>
+      </div>
+    </div>
+
+    <!-- Scene Title & Clickable Beat Selector -->
+    <div class="scene-meta">
+      <div class="scene-kicker-row">
+        <span class="scene-act-label" id="sceneActLabel"></span>
+        <div class="beat-tabs" id="beatTabs" role="tablist" aria-label="שלבי ההסבר בסצנה">
+          <button type="button" class="beat-tab active" data-beat="0">שלב 1</button>
+          <button type="button" class="beat-tab" data-beat="1">שלב 2</button>
+          <button type="button" class="beat-tab" data-beat="2">שלב 3</button>
+        </div>
+      </div>
+      <h1 class="scene-title" id="sceneTitle"></h1>
+    </div>
+
+    <!-- Full Narration Card with Mobile-Ready Read-Aloud Button -->
+    <article class="narration-card" aria-live="polite">
+      <div class="audio-bar">
+        <button type="button" class="read-aloud-btn" id="readAloudBtn" aria-pressed="false">
+          <svg id="readAloudIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="readAloudText">הקרא סצנה בקול</span>
+        </button>
+        <div class="audio-tools">
+          <button type="button" class="speed-pill" id="speedBtn" title="שנה קצב הקראה">
+            <span>קצב:</span>
+            <span id="speedLabel">1.25× זריז</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="narration-status-row">
+        <span class="status-left">
+          <span class="eq-bars" id="eqBars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="audioStatus">קריינות מלאה · לחץ להקראה או על כל משפט</span>
+        </span>
+        <span id="beatHint">שלב 1 מתוך 3</span>
+      </div>
+
+      <p class="narration-text" id="narrationText"></p>
+
+      <div class="concept-box" id="conceptBox"></div>
+
+      <div class="tts-notice" id="ttsNotice"></div>
+    </article>
+
+    <!-- Exam Point Card (נקודת מבחן) -->
+    <aside class="exam-card" id="examCard" aria-label="נקודת מבחן">
+      <div class="exam-header">
+        <span class="exam-badge">
+          <span class="exam-icon" aria-hidden="true">★</span>
+          נקודת מבחן למועצה
+        </span>
+        <div class="exam-right">
+          <span class="exam-ref" id="examRef"></span>
+          <button type="button" class="exam-speak-btn" id="examSpeakBtn" title="הקרא נקודת מבחן">
+            🔊 הקרא
+          </button>
+        </div>
+      </div>
+      <p class="exam-body" id="examBody"></p>
+    </aside>
+
+    <!-- Final Summary Strip (Scene 10) -->
+    <div class="recap-strip" id="recapStrip" hidden>
+      <div class="recap-pill"><b>תקן 210</b><span>התקשרות, גבולות וחתימה</span></div>
+      <div class="recap-pill"><b>תקן 300</b><span>אסטרטגיה, תוכנית ועדכון</span></div>
+      <div class="recap-pill"><b>תקן 315</b><span>הבנה, בקרה ומפת סיכונים</span></div>
+    </div>
+
+    <!-- Next Chapter CTA (End of Chapter) -->
+    <div class="chapter-end-cta" id="chapterEndCta" hidden>
+      <a href="chapter2.html" class="next-chapter-btn" id="nextChapterBtn">
+        <span>
+          המשך לפרק הבא · פרק 2
+          <span class="next-chapter-sub">סיכונים ומענה (240 · 320 · 330 · 500)</span>
+        </span>
+        <span class="next-chapter-arrow" aria-hidden="true">←</span>
+      </a>
+    </div>
+
+  </section>
+
+  <!-- Thumb-Friendly Bottom Controls -->
+  <footer class="bottom-dock">
+    <button type="button" class="nav-btn btn-prev" id="prevBtn" aria-label="סצנה קודמת">
+      <span aria-hidden="true">→</span>
+      <span>הקודם</span>
+    </button>
+
+    <button type="button" class="nav-btn btn-play" id="playBtn" aria-label="הפעל או השהה מעבר אוטומטי">
+      <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+    </button>
+
+    <button type="button" class="nav-btn btn-next" id="nextBtn">
+      <span id="nextBtnLabel">הסצנה הבאה</span>
+      <span id="nextBtnArrow" aria-hidden="true">←</span>
+    </button>
+  </footer>
+
+  <!-- Chapter Scene Index Drawer -->
+  <div class="map-backdrop" id="mapBackdrop" role="dialog" aria-modal="true" aria-label="תוכן עניינים פרק 1">
+    <div class="map-sheet">
+      <div class="map-head">
+        <h2>מפת פרק 1 · כל 10 הסצנות</h2>
+        <button type="button" class="map-close" id="mapClose" aria-label="סגור">✕</button>
+      </div>
+      <div class="map-list" id="mapList"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  /* =========================================================================
+     DATA: 10 FULL TEACHING SCENES COVERING ISRAELI STANDARDS 210, 300, 315
+     Every narration beat is written as an array of complete, clear Hebrew
+     sentences designed both for calm reading and uncut mobile TTS narration.
+     ========================================================================= */
+  const SCENES = [
+    // ======================== ACT 1: STANDARD 210 (SCENES 1-3) ========================
+    {
+      id: 1,
+      act: 0,
+      actLabel: "מערכה 1 · תקן 210 ופעולות מקדמיות (300 סעיף 8א)",
+      stdCode: "210",
+      theme: "c210",
+      stdMain: "תקן 210 + 300 סעיף 8א",
+      stdSub: "פעולות מקדמיות להתקשרות",
+      title: "שלושת שערי הפתיחה: מה חובה לבדוק לפני שמתחילים ביקורת",
+      clientLine: "ברוכה הבאה לנובה-טק! המאזן שלנו כבר מוכן, אפשר לצלול ישר לבדיקת ההכנסות?",
+      cpaLine: "עוד רגע לפני הספרים. לפי תקני הביקורת, חובה לעבור קודם שלושה שערי התקשרות.",
+      beats: [
+        {
+          sentences: [
+            "הביקורת במשרד רואי החשבון לעולם אינה מתחילה בפתיחת מאזן הבוחן או בבדיקת חשבוניות.",
+            "עוד לפני שרואת החשבון נועה מקצה צוות ללקוח החדש שלה, חברת נובה-טק, היא מחויבת לבצע שלוש פעולות מקדמיות להתקשרות לפי סעיף שמונה אלף של תקן ביקורת 300.",
+            "מטרת הפעולות הללו היא לוודא שהמשרד אכן רשאי, מסוגל וכשיר לבצע את הביקורת באופן מקצועי ובלתי תלוי."
+          ],
+          concept: "<b>למה הסדר הזה קריטי?</b> בלי לעבור את שלושת השערים המקדמיים, כל עבודת הביקורת עלולה להיעשות תחת ניגוד עניינים, מול לקוח חסר יושרה, או בלי הסכמה חוקית על תנאי העבודה."
+        },
+        {
+          sentences: [
+            "השער הראשון הוא ביצוע נהלים לקבלת הלקוח וההתקשרות הספציפית בהתאם לתקן בקרת איכות 220, הכוללים בחינה של יושרת ההנהלה ושל הכשירות והמשאבים של המשרד.",
+            "השער השני הוא הערכה של עמידה בכל דרישות האתיקה הרלוונטיות, ובראשן שמירה מלאה על אי-תלות והעדר ניגוד עניינים.",
+            "השער השלישי הוא השגת הסכמה מלאה וברורה עם הגוף המבוקר לגבי תנאי ההתקשרות, כפי שנדרש בתקן ביקורת 210."
+          ],
+          concept: "<b>שלושת השערים:</b> (1) קבלת לקוח והתקשרות לפי תקן 220 · (2) אתיקה, אי-תלות והעדר ניגוד עניינים · (3) הסכמה על תנאי ההתקשרות לפי תקן 210."
+        },
+        {
+          sentences: [
+            "כאן מסתתרת הבחנה חשובה מאוד בין ביקורת ראשונה לבין ביקורת חוזרת.",
+            "כאשר מדובר בהתקשרות ביקורת המבוצעת לראשונה, חובה להשלים את שלוש הפעולות המקדמיות לפני תחילת עבודת הביקורת.",
+            "לעומת זאת, בביקורת חוזרת ונשנית אצל לקוח קיים, מבצעים את הנהלים להמשך הקשר, לבדיקת אי-תלות ולהסכמה על התנאים בתחילת התקשרות הביקורת השוטפת."
+          ],
+          concept: "<b>הבחנת המועד:</b> ביקורת ראשונה = <u>לפני התחלת הביקורת</u> (קבלת לקוח). ביקורת חוזרת = <u>בתחילת ההתקשרות השוטפת</u> (המשך קשר עם הלקוח)."
+        }
+      ],
+      examRef: "תקן 300 סעיף 8א · זיקה ל-210 ו-220",
+      examSentences: [
+        "בבחינת המועצה חשוב לציין את כל שלוש הפעולות המקדמיות לפי סעיף שמונה אלף של תקן 300: קבלת לקוח או המשך קשר לפי תקן 220, הערכת אתיקה ואי-תלות, והסכמה על תנאי ההתקשרות לפי תקן 210.",
+        "שימו לב במיוחד להבחנה בזמנים: בביקורת ראשונה חובה להשלים זאת לפני תחילת הביקורת, ואילו בביקורת חוזרת בתחילת ההתקשרות השוטפת."
+      ],
+      examHtml: "בבחינת המועצה חובה לציין את <strong>שלוש הפעולות המקדמיות</strong> (תקן 300 סעיף 8א): קבלת לקוח/המשך קשר (220), הערכת אתיקה ואי-תלות, והסכמה על תנאי ההתקשרות (210). שימו לב למועד: בביקורת ראשונה — <strong>לפני התחלת הביקורת</strong>; בביקורת חוזרת — <strong>בתחילת ההתקשרות השוטפת</strong>.",
+      expressions: { cpa: "calm", client: "friendly" },
+      svgAccent: `
+        <circle cx="210" cy="108" r="52" fill="none" stroke="rgba(37,70,212,0.12)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle class="radar-ring" cx="210" cy="108" r="36" fill="none" stroke="rgba(37,70,212,0.22)" stroke-width="1.5"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>שלושת שערי הפתיחה (תקן 300 סעיף 8א)</span>
+            <span class="prop-chip">טרום-ביקורת</span>
+          </div>
+          <div class="prop-list">
+            <div class="prop-item ${beat >= 0 ? 'ok' : ''}"><span>1. קבלת לקוח / המשך קשר (תקן 220)</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 1 ? 'ok' : ''}"><span>2. אתיקה, אי-תלות והעדר ניגוד עניינים</span><span>${beat >= 1 ? '✓' : '···'}</span></div>
+            <div class="prop-item ${beat >= 2 ? 'ok' : ''}"><span>3. הסכמה על תנאי ההתקשרות (תקן 210)</span><span>${beat >= 2 ? '✓' : '···'}</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 2,
+      act: 0,
+      actLabel: "מערכה 1 · תקן ביקורת (ישראל) 210",
+      stdCode: "210",
+      theme: "c210",
+      stdMain: "תקן ביקורת (ישראל) 210",
+      stdSub: "סעיפים 2–3, 6–7א",
+      title: "מכתב ההתקשרות: מה חייב להופיע בו ומה אסור להכניס",
+      clientLine: "מצוין! אם כבר עורכים מכתב התקשרות, תכניסי פנימה גם דוח מיוחד לרשות החדשנות ודיון שומה?",
+      cpaLine: "ממש לא באותו מכתב. תקן 210 קובע במדויק אילו סעיפים חובה לכלול ואילו שירותים נשארים בחוץ.",
+      beats: [
+        {
+          sentences: [
+            "מכתב ההתקשרות הוא החוזה המקצועי שמונע אי-הבנות בין המבקר לבין המבוקר.",
+            "סעיף שש לתקן 210 מפרט שורה של סעיפי חובה שחייבים להופיע במכתב: זיהוי הדוחות שיבוקרו, והבהרה ברורה כי הדירקטוריון וההנהלה הם האחראים להכנת הדוחות הכספיים ולקיום הבקרה הפנימית הנחוצה כדי למנוע הצגה מוטעית מהותית עקב טעות או תרמית.",
+            "המכתב גם מבהיר כי הביקורת נועדה להשיג מידה סבירה של ביטחון ולא ביטחון מלא, שהיא מתבצעת באופן מדגמי, ושהיא אינה מהווה חקירה לחשיפת תרמית."
+          ],
+          concept: "<b>עוד סעיפי חובה בסעיף 6 לתקן 210:</b> מחויבות המבוקר למתן גישה בלתי מוגבלת למידע, לעובדים, למומחים חיצוניים ולספקי מיקור חוץ (6 יד); מתן הצהרות בכתב (6 טו); תיעוד הביקורת הוא רכוש המבקר ואינו תחליף לרשומות המבוקר (6 טז); תקשורת דו-צדדית עם הדירקטוריון לפי תקן 260 וענייני מפתח לפי 701."
+        },
+        {
+          sentences: [
+            "כעת נבדוק מה מותר ומה אסור לצרף לאותו מכתב התקשרות לפי סעיף שלוש וסעיף שבע אלף.",
+            "מותר להתייחס באותו מכתב גם לביקורת של בקרה פנימית על הדיווח הכספי לפי תקנים 910 ו-911, גם לביקורת דוח ההתאמה לצורכי מס, וגם לסקירה של מידע כספי לתקופות ביניים.",
+            "אולם קיים תנאי מחייב לגבי הסקירה: ההתייחסות לעבודת הסקירה חייבת להופיע בפרק נפרד במכתב ההתקשרות ובהתאם לתקן סקירה 2410, ובדוח ההתאמה למס מציינים כי חוות הדעת אינה מבטיחה שדוח ההתאמה יתקבל ללא עוררין ברשויות המס."
+          ],
+          concept: "<b>מותר באותו מכתב (סעיפים 3, 7, 7א):</b> ביקורת דוחות כספיים · ביקורת בקרה פנימית (910/911) · ביקורת דוח התאמה למס · סקירת ביניים (<u>חובה בפרק נפרד</u>!)."
+        },
+        {
+          sentences: [
+            "לעומת זאת, סעיף שלוש אוסר במפורש להתייחס במכתב ההתקשרות לביקורת לשירותים אחרים הניתנים על ידי רואה החשבון, כגון דוחות מיוחדים או דיוני שומות.",
+            "ומה עושים בנוגע לשכר הטרחה לפי סעיף שש י״ז אחד?",
+            "המכתב חייב לפרט את אופן קביעת שכר הטרחה לביקורת, ל-910 או 911, לדוח ההתאמה ולסקירה; ורק בישות שאינה חברה רשומה, כאשר שכר הטרחה כולל גם שירותים אחרים ולא ניתן להפרידו, מתייחסים להסדר הכולל ומצרפים כנספח את הסדר שכר הטרחה הכולל ואת מכתב ההתקשרות לשירותים האחרים."
+          ],
+          concept: "<b>אסור במכתב + חריג שכר הטרחה (6 יז.1):</b> שירותים אחרים (דוחות מיוחדים, שומות) — אסורים במכתב! אם שכר הטרחה כולל אותם ללא אפשרות הפרדה (<u>רק בחברה שאינה רשומה</u>), מצרפים כנספח את ההסדר הכולל ומכתב ההתקשרות לשירותים האחרים. תוקף המכתב: עד השלמת השירותים וקבלת מלוא התמורה (6 יז.2)."
+        }
+      ],
+      examRef: "תקן 210 סעיפים 3, 6 יז.1 ו-7",
+      examSentences: [
+        "זוהי אחת השאלות החוזרות ביותר בבחינות המועצה על תקן 210.",
+        "אסור לכלול במכתב ההתקשרות לביקורת שירותים אחרים כמו דוחות מיוחדים או דיוני שומות, וסקירת ביניים מותרת רק בפרק נפרד.",
+        "אם שכר הטרחה כולל שירותים אחרים ולא ניתן להפרידו, הדבר אפשרי רק בישות שאינה רשומה ואינה מוחזקת של רשומה, ובתנאי שמצרפים כנספח גם את הסדר שכר הטרחה הכולל וגם את מכתב ההתקשרות לשירותים האחרים."
+      ],
+      examHtml: "מלכודת קלאסית בתקן 210: <strong>אסור</strong> לכלול במכתב שירותים אחרים (דוחות מיוחדים, דיוני שומות), וסקירה מותרת רק <strong>בפרק נפרד</strong>. חריג שכר הטרחה (סעיף 6 יז.1) — צירוף הסדר שכר הטרחה הכולל ומכתב השירותים האחרים <strong>כנספח</strong> — חל <strong>רק בישויות שאינן רשומות</strong> (ואינן מוחזקות של רשומות)!",
+      expressions: { cpa: "explaining", client: "curious" },
+      svgAccent: `
+        <rect x="128" y="42" width="164" height="122" rx="16" fill="rgba(37,70,212,0.05)" stroke="rgba(37,70,212,0.12)" stroke-width="1"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>גבולות מכתב ההתקשרות (תקן 210)</span>
+            <span class="prop-chip">סעיפים 3 ו-6</span>
+          </div>
+          <div class="prop-grid-2">
+            <div class="prop-item ok"><span>ביקורת + 910/911</span><span>✓</span></div>
+            <div class="prop-item ok"><span>דוח התאמה למס</span><span>✓</span></div>
+            <div class="prop-item ok"><span>סקירה (פרק נפרד)</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 2 ? 'no' : 'warn'}"><span>דוח מיוחד / שומה</span><span>✕</span></div>
+          </div>
+          ${beat >= 2 ? `<div class="prop-item accent" style="margin-top:4px"><span>📎 נספח שכ"ט כולל: מותר רק בחברה לא רשומה כשאין הפרדה</span></div>` : ''}
+        </div>
+      `
+    },
+
+    {
+      id: 3,
+      act: 0,
+      actLabel: "מערכה 1 · תקן ביקורת (ישראל) 210",
+      stdCode: "210",
+      theme: "c210",
+      stdMain: "תקן ביקורת (ישראל) 210",
+      stdSub: "סעיפים 4, 5, 10 ו-11",
+      title: "החתימה הכפולה, ביקורת חוזרת וחברות בנות: מתי אסור להתחיל",
+      clientLine: "אני סמנכ\"ל הכספים, כבר חתמתי לך על המכתב — אפשר לשלוח בקשות חומר למחלקת הנהלת החשבונות!",
+      cpaLine: "ללא חתימה בלתי-מסויגת של יו\"ר הדירקטוריון והמנכ\"ל, אני מנועה לחלוטין מלהתחיל בביקורת.",
+      beats: [
+        {
+          sentences: [
+            "עומר ממהר לחתום על המכתב, אבל נועה עוצרת מיד ומסבירה לו את הכלל הנוקשה שבסעיפים ארבע וחמש לתקן 210.",
+            "מכתב ההתקשרות מופנה אל החברה ואל הדירקטוריון שלה באמצעות יושב ראש הדירקטוריון והמנכ״ל, ורק הם מאשרים בחתימותיהם את ההסכמה הבלתי-מסויגת של החברה באישור הדירקטוריון.",
+            "חתימה של סמנכ״ל כספים או חשב אינה מספיקה, ובגוף שאינו חברה רגילה חותמים בעלי התפקידים המקבילים להם בממשל התאגידי לפי סעיף שלוש אלף."
+          ],
+          concept: "<b>חוק הברזל של החתימה (סעיפים 4–5):</b> המבקר יתחיל בביקורת <u>רק לאחר</u> שהמכתב נחתם על ידי המבקר ואושר בכתב באופן <u>בלתי-מסויג</u> בחתימת <b>יו\"ר הדירקטוריון + המנכ\"ל</b>."
+        },
+        {
+          sentences: [
+            "ומה קורה אם המבוקר מסתייג מהנוסח, מעכב את האישור, או מחתים בעל תפקיד שאינו מוסמך?",
+            "סעיף אחת-עשרה לתקן 210 קובע תוצאה ברורה: רואה החשבון המבקר מנוע מלהתחיל בעבודת הביקורת.",
+            "בנוסף, עליו לשלוח הודעה בכתב למבוקר, באמצעות יושב ראש הדירקטוריון והמנכ״ל, שבה הוא מצהיר על היותו מנוע מלהתחיל, מתריע על החשש שלא ניתן יהיה לעמוד בלוחות הזמנים, ומבהיר שאין לו כל אחריות להשלכות האפשריות."
+          ],
+          concept: "<b>אי-קבלת אישור (סעיף 11):</b> (1) מנוע מלהתחיל בביקורת · (2) הודעה בכתב ליו\"ר ולמנכ\"ל · (3) התרעה על עיכוב בלו\"ז · (4) הבהרה שאין למבקר אחריות להשלכות."
+        },
+        {
+          sentences: [
+            "חשוב להכיר עוד שתי הוראות ייחודיות וחשובות מאוד בתקן 210 הישראלי.",
+            "ראשית, לפי סעיף ארבע, גם בביקורת חוזרת שבה המבקר כבר ביקר את החברה בשנה הקודמת, חובה להכין ולחתום על מכתב התקשרות חדש ומאושר מחדש עבור התקופה השוטפת, אלא אם מבקרים בעת ובעונה אחת מספר תקופות במכתב אחד.",
+            "שנית, לפי סעיף עשר, כאשר המבקר מבקר גם תאגיד אחר שבשליטת המבוקר, ניתן לשקול לכלול אותו באותו מכתב התקשרות במקום מכתב נפרד, ובלבד שהתאגיד האחר אינו חייב להגיש דוחות לרשות ניירות ערך לפי פרק ו׳ לחוק ניירות ערך."
+          ],
+          concept: "<b>שני חוקים ישראליים חיוניים:</b> (א) בביקורת חוזרת נדרש <b>מכתב התקשרות חדש</b> בכל שנה (סעיף 4). (ב) תאגיד בשליטת המבוקר (סעיף 10): מותר לשלב באותו מכתב <u>אלא אם הוא תאגיד מדווח לרשות ני\"ע</u> (שיקולים: כללי דיווח ייחודיים, זהות הממנה, שיעור השליטה, עצמאות הדירקטוריון)."
+        }
+      ],
+      examRef: "תקן 210 סעיפים 4, 5, 10 ו-11",
+      examSentences: [
+        "שימו לב לשלוש מלכודות נפוצות בתקן 210: חתימת סמנכ״ל כספים או הסכמה מסויגת מחייבות לעצור ולשלוח הודעה בכתב ליושב ראש ולמנכ״ל עם הסרת אחריות לעיכוב.",
+        "בישראל נדרש מכתב התקשרות חדש בכל שנה גם בביקורת חוזרת.",
+        "ולגבי חברה בת בשליטת המבוקר, אסור לכלול אותה במכתב ההתקשרות של חברת האם אם החברה הבת היא תאגיד המדווח לרשות ניירות ערך."
+      ],
+      examHtml: "שלוש נקודות מבחן חדות בתקן 210: (1) ללא חתימה <strong>בלתי-מסויגת</strong> של <strong>יו\"ר הדירקטוריון והמנכ\"ל</strong> — המבקר מנוע מלהתחיל וחייב לשלוח הודעה בכתב + הסרת אחריות (סעיף 11). (2) גם ב<strong>ביקורת חוזרת</strong> חובה מכתב חדש בכל שנה (סעיף 4). (3) תאגיד מוחזק המדווח לרשות ני\"ע חייב <strong>מכתב נפרד</strong> (סעיף 10).",
+      expressions: { cpa: "alert", client: "surprised" },
+      svgAccent: `
+        <path d="M168 158 Q210 144 252 158" fill="none" stroke="rgba(15,123,88,0.25)" stroke-width="2" stroke-dasharray="3 3"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>תוקף ההתקשרות (סעיפים 4, 5, 10, 11)</span>
+            <span class="prop-chip">${beat < 2 ? 'מנוע מלהתחיל' : 'כללי תוקף'}</span>
+          </div>
+          <div class="sig-row">
+            <div class="sig-box ${beat >= 2 ? 'signed' : 'missing'}">
+              <span>יו"ר הדירקטוריון</span>
+              <span>${beat >= 2 ? '✍ אישור בלתי-מסויג' : '⏳ חובה חתימה'}</span>
+            </div>
+            <div class="sig-box ${beat >= 2 ? 'signed' : 'missing'}">
+              <span>מנכ"ל החברה</span>
+              <span>${beat >= 2 ? '✍ אישור בלתי-מסויג' : '⏳ חובה חתימה'}</span>
+            </div>
+          </div>
+          ${beat === 1 ? `<div class="prop-item warn" style="margin-top:4px"><span>✉ הודעה בכתב: מנוע מלהתחיל + אין אחריות לעיכוב בלו"ז</span></div>` : ''}
+          ${beat >= 2 ? `<div class="prop-item accent" style="margin-top:4px"><span>✓ מכתב חדש בכל שנה · תאגיד מדווח לרשות ני"ע = מכתב נפרד</span></div>` : ''}
+        </div>
+      `
+    },
+
+    // ======================== ACT 2: STANDARD 300 (SCENES 4-5) ========================
+    {
+      id: 4,
+      act: 1,
+      actLabel: "מערכה 2 · תקן ביקורת (ישראל) 300 — תכנון הביקורת",
+      stdCode: "300",
+      theme: "c300",
+      stdMain: "תקן ביקורת (ישראל) 300",
+      stdSub: "סעיפים 3–7, 9–10",
+      title: "התכנון הכולל של הביקורת: איך בונים אסטרטגיה חכמה",
+      clientLine: "מכתב ההתקשרות חתום על ידי היו\"ר והמנכ\"ל! אז הצוות שלך יוצא מחר בבוקר לבדוק חשבוניות?",
+      cpaLine: "עוד לא יוצאים לשטח. קודם בונים ומתעדים את התכנון הכולל — זו האסטרטגיה של כל הביקורת.",
+      beats: [
+        {
+          sentences: [
+            "עכשיו, כשהתקשרות הביקורת בתוקף, נועה פותחת את תקן ביקורת 300 ועוברת לשלב תכנון הביקורת.",
+            "סעיף ארבע לתקן מגדיר מהו תכנון: פיתוח אסטרטגיה כללית וגישה מפורטת לגבי האופי, העיתוי וההיקף הצפויים של הביקורת, כך שתבוצע ביעילות ובעיתוי המתאים.",
+            "תכנון נכון מבטיח שתינתן תשומת לב נאותה לתחומים חשובים, שבעיות אפשריות יזוהו מוקדם, שהעבודה תושלם במועד, ושיתקיים תיאום מדויק בין עוזרים, מבקרים אחרים ומומחים."
+          ],
+          concept: "<b>מה משפיע על היקף התכנון (סעיף 6)?</b> גודל הגוף המבוקר, מורכבות הביקורת, הניסיון וההיכרות של המבקר עם הפעילות. בביקורת ראשונה נדרש להרחיב את תהליך התכנון מעבר לביקורת חוזרת (סעיף 2)."
+        },
+        {
+          sentences: [
+            "הנדבך המרכזי הראשון בתקן 300 הוא התכנון הכולל של הביקורת, הקבוע בסעיפים תשע ועשר.",
+            "על המבקר לערוך ולתעד את התכנון הכולל המתאר את ההיקף והביצוע הצפויים של הביקורת, באופן מפורט דיו כדי להנחות את פיתוח תוכנית הביקורת.",
+            "כדי לבנות אותו, המבקר שוקל שישה תחומים עיקריים: הכרת הפעילות וכישורי ההנהלה, הבנת מערכות החשבונאות והבקרה הפנימית, והערכה ראשונית של סיכון מובנה, סיכון בקרה ורמות מהותיות."
+          ],
+          concept: "<b>3 העמודים הראשונים בתכנון הכולל (סעיף 10):</b> (1) הכרת הפעילות, הענף וכישורי ההנהלה · (2) מדיניות חשבונאית, תקנים חדשים, ודגש על בדיקות בקרה מול מבססות · (3) סיכון מובנה ובקרה, רמות מהותיות, חשש לתרמית ואומדנים מורכבים."
+        },
+        {
+          sentences: [
+            "לצד שלושת אלה, סעיף עשר מוסיף עוד שלושה תחומים חיוניים לתכנון הכולל.",
+            "התחום הרביעי הוא קביעת האופי, העיתוי וההיקף של הנהלים, כולל השפעת מערכות המידע ועבודת הביקורת הפנימית.",
+            "התחום החמישי הוא תיאום, הכוונה, פיקוח וסקירה של צוותי ההתקשרות, מומחים ומבקרים אחרים של חברות בנות; והתחום השישי הוא נושאים מיוחדים כמו ספקות בנוגע לעסק החי, צדדים קשורים ומועדי הדיווח."
+          ],
+          concept: "<b>3 העמודים הנוספים בתכנון הכולל (סעיף 10):</b> (4) אופי, עיתוי והיקף, IT וביקורת פנימית · (5) תיאום, הכוונה, פיקוח וסקירה (לרבות מומחים, אתרים ומבקרים אחרים) · (6) עסק חי, צדדים קשורים ומועדי דיווח."
+        }
+      ],
+      examRef: "תקן 300 סעיפים 2–7, 9–10",
+      examSentences: [
+        "בשאלות על תקן 300 זכרו את שלוש מילות המפתח של התכנון: אופי, עיתוי והיקף של נהלי הביקורת.",
+        "התכנון הכולל חייב להיות מתועד בכתב ולכלול את ששת התחומים של סעיף עשר, החל מהכרת הפעילות, המהותיות והסיכונים, ועד שילוב מומחים, ביקורת פנימית, עסק חי וצדדים קשורים."
+      ],
+      examHtml: "התכנון הכולל (תקן 300 סעיפים 9–10) חייב להיות <strong>מתועד בכתב</strong> ולהוות אסטרטגיה ל<strong>אופי, עיתוי והיקף</strong> הנהלים. זכרו את ששת התחומים: הכרת פעילות, מערכות חשבונאות ובקרה, סיכון ומהותיות, אופי/עיתוי/היקף ו-IT, תיאום/הכוונה/פיקוח ומומחים, ועסק חי/צדדים קשורים.",
+      expressions: { cpa: "focused", client: "curious" },
+      svgAccent: `
+        <g stroke="rgba(15,118,110,0.16)" stroke-width="1.4" fill="none">
+          <line x1="138" y1="92" x2="282" y2="92"/>
+          <line x1="210" y1="58" x2="210" y2="148"/>
+        </g>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>6 עמודי התכנון הכולל (תקן 300 סעיף 10)</span>
+            <span class="prop-chip">אסטרטגיה</span>
+          </div>
+          <div class="prop-grid-2">
+            <div class="prop-item ${beat >= 1 ? 'ok' : ''}"><span>1. הכרת פעילות וענף</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 1 ? 'ok' : ''}"><span>2. חשבונאות ובקרה</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 1 ? 'ok' : ''}"><span>3. סיכון ומהותיות</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 2 ? 'accent' : ''}"><span>4. אופי, עיתוי, IT</span><span>${beat >= 2 ? '✓' : '·'}</span></div>
+            <div class="prop-item ${beat >= 2 ? 'accent' : ''}"><span>5. צוות, מומחים, פיקוח</span><span>${beat >= 2 ? '✓' : '·'}</span></div>
+            <div class="prop-item ${beat >= 2 ? 'accent' : ''}"><span>6. עסק חי וצדדים קשורים</span><span>${beat >= 2 ? '✓' : '·'}</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 5,
+      act: 1,
+      actLabel: "מערכה 2 · תקן ביקורת (ישראל) 300 — תכנון הביקורת",
+      stdCode: "300",
+      theme: "c300",
+      stdMain: "תקן ביקורת (ישראל) 300",
+      stdSub: "סעיפים 8, 11–13",
+      title: "תוכנית הביקורת, גבול התיאום עם ההנהלה, ותכנון מתמשך",
+      clientLine: "אם אפשר, נשמח לקבוע יחד אילו סעיפים תבדקו ובאילו ימים בדיוק תגיעו לספור את המלאי.",
+      cpaLine: "מותר לנו לתאם לוחות זמנים כדי לעבוד ביעילות, אבל התכנון והתוכנית נשארים באחריותי הבלעדית.",
+      beats: [
+        {
+          sentences: [
+            "לאחר שהתכנון הכולל מוכן, נועה מתרגמת את האסטרטגיה למסמך מעשי מפורט: תוכנית הביקורת, המוסדרת בסעיפים אחת-עשרה ושתים-עשרה לתקן 300.",
+            "בעוד שהתכנון הכולל קובע את הכיוון האסטרטגי הרחב, תוכנית הביקורת קובעת בפועל את האופי, העיתוי וההיקף של כל נוהל ביקורת מתוכנן הנדרש ליישום האסטרטגיה.",
+            "תוכנית הביקורת משמשת כמערכת הוראות ברורה לעוזרים המעורבים בביקורת וכאמצעי בקרה ותיעוד של הביצוע הנאות, והיא כוללת גם מטרות ביקורת לכל תחום ותקציב שעות."
+          ],
+          concept: "<b>ההבדל בין שני המסמכים (300):</b> <u>התכנון הכולל</u> (סעיפים 9–10) = האסטרטגיה הכללית, המשאבים והסיכונים. <u>תוכנית הביקורת</u> (סעיפים 11–12) = הוראות ביצוע מפורטות לצוות, מטרות ביקורת ותקציב שעות."
+        },
+        {
+          sentences: [
+            "בהכנת תוכנית הביקורת מתחשבת נועה בהערכות הספציפיות של הסיכון המובנה ושל סיכון הבקרה, וברמת הביטחון הנדרשת מבדיקות מבססות.",
+            "כמו כן היא מתכננת את העיתוי של בדיקות הבקרה מול הבדיקות המבססות, את הסיוע הצפוי מצוות הלקוח, את זמינות העוזרים ואת שילוב המומחים.",
+            "כאן עולה השאלה של עומר: האם מותר לשתף את ההנהלה בתכנון? סעיף שמונה מאפשר לדון במרכיבי התכנון הכולל ובנהלים מסוימים עם ועדת הביקורת וההנהלה כדי לשפר יעילות ותיאום, אך מדגיש שהתכנון הכולל ותוכנית הביקורת נשארים באחריותו הבלעדית של המבקר."
+          ],
+          concept: "<b>גבול התיאום (סעיף 8):</b> מותר לדון עם ועדת הביקורת וההנהלה כדי לשפר אפקטיביות ויעילות ולתאם עבודה, אך <u>האחריות הבלעדית</u> נשארת של המבקר — בלי לפגוע באפקטיביות הביקורת ובאלמנט ההפתעה."
+        },
+        {
+          sentences: [
+            "העיקרון השלישי שחובה להפנים בתקן 300 מופיע בסעיף שלוש-עשרה: התכנון איננו מסמך קפוא שננעל ביום הראשון של הביקורת.",
+            "התכנון הוא תהליך מתמשך הנפרס על פני כל תקופת ההתקשרות.",
+            "אם במהלך הביקורת משתנים התנאים העסקיים או שמתקבלות תוצאות בלתי צפויות מנוהלי ביקורת, על המבקר לבחון מחדש ולעדכן בהתאם גם את התכנון הכולל וגם את תוכנית הביקורת."
+          ],
+          concept: "<b>תכנון הוא תהליך מתמשך (סעיף 13):</b> בכל פעם שמתגלים ממצאים בלתי צפויים או שינויים בנסיבות — בוחנים מחדש ומעדכנים את התכנון הכולל ואת תוכנית הביקורת."
+        }
+      ],
+      examRef: "תקן 300 סעיפים 8, 11–13",
+      examSentences: [
+        "בבחינה חשוב להבחין בבירור בין התכנון הכולל לבין תוכנית הביקורת, ולזכור שתוכנית הביקורת היא מערכת ההוראות לעוזרים ואמצעי בקרה לביצוע.",
+        "זכרו גם שני עקרונות מפתח: מותר לתאם עם ועדת הביקורת וההנהלה אך האחריות נשארת בלעדית של המבקר לפי סעיף שמונה, והתכנון מתעדכן באופן מתמשך לאורך הביקורת לפי סעיף שלוש-עשרה."
+      ],
+      examHtml: "נקודות חובה בתקן 300: (1) <strong>תוכנית הביקורת</strong> (סעיף 11) מיישמת את התכנון הכולל ומשמשת הוראות לעוזרים ובקרה על הביצוע. (2) מותר לדון במרכיבי התכנון עם ועדת הביקורת וההנהלה לשם תיאום, אך <strong>האחריות נשארת בלעדית למבקר</strong> (סעיף 8). (3) התכנון הוא <strong>תהליך מתמשך</strong> שמתעדכן בעקבות ממצאים בלתי צפויים (סעיף 13).",
+      expressions: { cpa: "explaining", client: "friendly" },
+      svgAccent: `
+        <path d="M132 108 Q210 72 288 108" fill="none" stroke="rgba(15,118,110,0.22)" stroke-width="1.6" stroke-dasharray="4 3"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>מהאסטרטגיה לביצוע בשטח (תקן 300)</span>
+            <span class="prop-chip">סעיפים 8, 11–13</span>
+          </div>
+          <div class="prop-list">
+            <div class="prop-item ok"><span>תוכנית ביקורת: הוראות לעוזרים, אופי, עיתוי, היקף ושעות</span><span>ס׳ 11</span></div>
+            <div class="prop-item ${beat >= 1 ? 'warn' : ''}"><span>🔒 תיאום עם ההנהלה מותר — האחריות בלעדית למבקר</span><span>ס׳ 8</span></div>
+            <div class="prop-item ${beat >= 2 ? 'accent' : ''}"><span>🔄 תהליך מתמשך: עדכון בכל שינוי או ממצא מפתיע</span><span>ס׳ 13</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    // ======================== ACT 3: STANDARD 315 (SCENES 6-10) ========================
+    {
+      id: 6,
+      act: 2,
+      actLabel: "מערכה 3 · תקן ביקורת (ישראל) 315 — הערכת סיכונים",
+      stdCode: "315",
+      theme: "c315",
+      stdMain: "תקן ביקורת (ישראל) 315",
+      stdSub: "סעיפים 2–3, 6–19",
+      title: "שלושת נהלי הערכת הסיכונים ודיון החובה בצוות ההתקשרות",
+      clientLine: "השנה קפצנו בשלושים ושמונה אחוזים בהכנסות! עברנו למודל חוזי מנויים רב-שנתיים עם לקוחות ארגוניים.",
+      cpaLine: "זה נתון מפתח. לפי תקן 315 אני לא מסתפקת בשיחה — אני משלבת אנליטיקה, תצפית ודיון סיכונים בצוות.",
+      beats: [
+        {
+          sentences: [
+            "תקן ביקורת 315 הוא הלב של הביקורת המודרנית מבוססת הסיכונים.",
+            "סעיף שתיים לתקן מחייב את המבקר להשיג הבנה של הגוף המבוקר וסביבתו, לרבות הבקרה הפנימית שלו, במידה מספקת כדי לזהות ולהעריך את הסיכונים להצגה מוטעית מהותית בדוחות הכספיים ולתכנן נוהלי ביקורת נוספים.",
+            "כדי לאסוף את ההבנה הזו, סעיף שבע מחייב לבצע שלושה סוגי נהלים להערכת סיכונים: בירורים, נהלים אנליטיים, והתבוננות ועיון."
+          ],
+          concept: "<b>שלושת נהלי הערכת הסיכונים (סעיף 7):</b> (1) בירורים עם ההנהלה ואחרים בגוף (סעיף 9) · (2) נהלים אנליטיים (סעיף 10) · (3) התבוננות ועיון במסמכים ותהליכים (סעיף 11)."
+        },
+        {
+          sentences: [
+            "חשוב להבין כיצד שלושת הנהלים משלימים זה את זה בפועל אצל נובה-טק.",
+            "בבירורים, נועה אינה שואלת רק את סמנכ״ל הכספים, אלא פונה גם למבקר הפנימי, ליועץ המשפטי ולאנשי מכירות ותפעול כדי לקבל זוויות שונות.",
+            "בנהלים האנליטיים היא מזהה את הזינוק החריג של שלושים ושמונה אחוזים בהכנסות, ובהתבוננות ועיון היא קוראת חוזי מנויים אמיתיים, פרוטוקולי דירקטוריון ודוחות הנהלה כדי לאמת את מה שנאמר לה. אם היא נשענת על מידע מהשנה הקודמת, עליה לוודא שלא חלו שינויים לפי סעיף שתים-עשרה."
+          ],
+          concept: "<b>למה לא מספיק לשאול רק את ההנהלה?</b> להנהלה יש לפעמים נקודת מבט חלקית או אינטרס. תשאול עובדים אחרים, אנליטיקה ועיון במסמכים מאמתים את התמונה וחושפים סיכונים נסתרים."
+        },
+        {
+          sentences: [
+            "במקביל לאיסוף המידע, סעיפים ארבע-עשרה עד תשע-עשרה מחייבים לקיים דיון בין חברי צוות ההתקשרות.",
+            "מטרת הדיון היא לאפשר לחברי הצוות המנוסים יותר, לרבות שותף ההתקשרות, לחלוק את תובנותיהם ולנתח יחד היכן וכיצד הדוחות הכספיים חשופים להצגה מוטעית מהותית עקב טעות או תרמית.",
+            "הדיון מחזק את הספקנות המקצועית של הצוות ומכוון כל חבר צוות להבין כיצד עבודתו משפיעה על שאר תחומי הביקורת."
+          ],
+          concept: "<b>דיון צוות ההתקשרות (סעיפים 14–19):</b> חובה לדון בחשיפת הדוחות ל<u>טעות או תרמית</u>, תוך הפעלת ספקנות מקצועית והשתתפות החברים המנוסים ושותף ההתקשרות. התוצאות וההחלטות חייבות <b>תיעוד</b> (סעיף 122א)."
+        }
+      ],
+      examRef: "תקן 315 סעיפים 7–19",
+      examSentences: [
+        "זכרו לכלל המבחנים: בירורים לבדם אינם מספיקים להערכת סיכונים לפי תקן 315.",
+        "חובה לשלב את כל שלושת הנהלים — בירורים גם עם גורמים מחוץ להנהלת הכספים, נהלים אנליטיים לזיהוי חריגות, והתבוננות ועיון במסמכים — ובנוסף חובה לקיים ולתעד דיון בין חברי צוות ההתקשרות על חשיפה לטעות או לתרמית."
+      ],
+      examHtml: "<strong>בירורים לבדם אינם מספיקים!</strong> תקן 315 מחייב לשלב: (1) <strong>בירורים</strong> (עם ההנהלה, ביקורת פנימית, יועץ משפטי ואנשי תפעול), (2) <strong>נהלים אנליטיים</strong>, (3) <strong>התבוננות ועיון</strong>. בנוסף: חובה לבחון שינויים במידע משנים קודמות (סעיף 12) ולקיים ולתעד <strong>דיון צוות</strong> על חשיפה לטעות ותרמית (סעיפים 14–19).",
+      expressions: { cpa: "focused", client: "confident" },
+      svgAccent: `
+        <circle class="radar-ring" cx="210" cy="104" r="42" fill="none" stroke="rgba(91,63,209,0.22)" stroke-width="1.6"/>
+        <circle cx="210" cy="104" r="62" fill="none" stroke="rgba(91,63,209,0.10)" stroke-width="1" stroke-dasharray="3 4"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>מכ"ם הערכת הסיכונים (תקן 315)</span>
+            <span class="prop-chip">סעיפים 7–19</span>
+          </div>
+          <div class="prop-list">
+            <div class="prop-item accent"><span>1. בירורים: הנהלה, תפעול, יועמ"ש וביקורת פנימית</span><span>ס׳ 9</span></div>
+            <div class="prop-item ${beat >= 1 ? 'warn' : ''}"><span>2. נהלים אנליטיים: קפיצה של 38% בהכנסות</span><span>📈 ס׳ 10</span></div>
+            <div class="prop-item ok"><span>3. התבוננות ועיון: קריאת חוזים ופרוטוקולים</span><span>🔍 ס׳ 11</span></div>
+            ${beat >= 2 ? `<div class="prop-item accent"><span>👥 דיון חובה בצוות ההתקשרות: חשיפה לטעות ותרמית (ס׳ 14)</span></div>` : ''}
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 7,
+      act: 2,
+      actLabel: "מערכה 3 · תקן ביקורת (ישראל) 315 — הבנת הגוף וסביבתו",
+      stdCode: "315",
+      theme: "c315",
+      stdMain: "תקן ביקורת (ישראל) 315",
+      stdSub: "סעיפים 20–41 · נספח 1",
+      title: "הבנת הגוף המבוקר וסביבתו: איך סיכון עסקי הופך לסיכון בדוח",
+      clientLine: "אנחנו בסך הכול מפתחים תוכנה ומוכרים מנויים. למה המבקרת צריכה להכיר את התחרות בענף ואת הבונוסים של המנהלים?",
+      cpaLine: "כי לחץ תחרותי ויעדי בונוס יוצרים סיכונים עסקיים — שמתגלגלים ישירות לסיכון של הצגה מוטעית בדוחות.",
+      beats: [
+        {
+          sentences: [
+            "סעיף עשרים לתקן 315 מגדיר את ההיבטים שעל המבקר להבין כדי להכיר באמת את הגוף המבוקר וסביבתו, עוד לפני שצוללים למרכיבי הבקרה הפנימית.",
+            "ההיבט הראשון הוא הגורמים הענפיים, הרגולטוריים והחיצוניים, כולל שוק התחרות, עונתיות, רגולציה מיוחדת ומסגרת הדיווח הכספי החלה על החברה.",
+            "ההיבט השני הוא אופיו של הגוף המבוקר, לרבות פעילויותיו העסקיות, מבנה הבעלות והמימון, וכן הבחירה והיישום של המדיניות החשבונאית והשינויים בה — כמו אופן ההכרה בהכנסה מחוזי המנויים החדשים."
+          ],
+          concept: "<b>שני היבטי היסוד (סעיפים 22–29):</b> (1) גורמים ענפיים, רגולטוריים ומסגרת הדיווח הכספי · (2) אופי הגוף, מבנה בעלות/מימון, והתאמת המדיניות החשבונאית לעסק."
+        },
+        {
+          sentences: [
+            "ההיבט השלישי הוא יעדי הגוף, האסטרטגיות שלו והסיכונים העסקיים הקשורים בהן, כפי שמפורט בסעיפים שלושים עד שלושים וארבע.",
+            "סיכון עסקי הוא סיכון שעלול לפגוע ביכולת החברה להשיג את יעדיה, למשל כניסה לתחום חדש, תלות בלקוח בודד או אמות מידה פיננסיות מול הבנק.",
+            "למבקר אין אחריות לזהות את כל הסיכונים העסקיים בעולם, מפני שלא כל סיכון עסקי יוצר טעות בדוח; אולם רוב הסיכונים העסקיים גוררים לבסוף השלכות כספיות ולכן עשויים להביא להצגה מוטעית מהותית."
+          ],
+          concept: "<b>מסיכון עסקי לסיכון ביקורת (סעיפים 30–34):</b> דוגמה אצל נובה-טק — מעבר מהיר לחוזים רב-שנתיים (סיכון עסקי) → טעות בהפרדת רכיבי חוזה או הקדמת הכנסה (סיכון להצגה מוטעית מהותית)."
+        },
+        {
+          sentences: [
+            "ההיבט הרביעי הוא האופן שבו ההנהלה מודדת וסוקרת את הביצוע הכספי של החברה, לפי סעיפים שלושים וחמש עד ארבעים ואחד.",
+            "נועה בודקת אילו מדדי ביצוע עיקריים, תקציבים ותוכניות תגמול מניעים את המנהלים בנובה-טק.",
+            "כאשר בונוס משמעותי של ההנהלה תלוי בעמידה ביעד צמיחה אגרסיבי בהכנסות, נוצר תמריץ מובהק ללחץ על הדוחות — וזה בדיוק האות האדום שמכוון את המבקר להחמיר את הבדיקות."
+          ],
+          concept: "<b>מדידת ביצועים (סעיפים 35–41):</b> מדדי KPI, תקציבים, תחזיות ותמריצי הנהלה עוזרים לזהות גם חריגות אמיתיות וגם <u>לחץ לתרמית או להטיית אומדנים</u>."
+        }
+      ],
+      examRef: "תקן 315 סעיפים 20–41 ונספח 1",
+      examSentences: [
+        "בשאלות מקרה בבחינה, כאשר אתם קוראים על שינוי בענף, תלות בספק, חוזה חדש, קובננטים מול בנק או בונוס מבוסס רווח — אל תתעלמו מהנתונים העסקיים האלה.",
+        "קשרו כל סיכון עסקי כזה ישירות להשלכה החשבונאית שלו בדוחות הכספיים לפי תקן 315 סעיפים עשרים עד ארבעים ואחד ונספח אחד."
+      ],
+      examHtml: "בשאלת מקרה במועצה, כל עובדה עסקית היא רמז לסיכון בדוח! לפי תקן 315 (סעיפים 20–41 ונספח 1), המבקר מבין את: <strong>הענף והרגולציה</strong>, <strong>אופי הגוף והמדיניות החשבונאית</strong>, <strong>יעדים וסיכונים עסקיים</strong> (רק אלו העשויים להשפיע מהותית על הדוחות), ו<strong>מדידת הביצוע הכספי ותמריצי הנהלה</strong>.",
+      expressions: { cpa: "explaining", client: "curious" },
+      svgAccent: `
+        <path d="M124 102 L296 102" stroke="rgba(91,63,209,0.16)" stroke-width="1.4" stroke-dasharray="4 3"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>4 מעגלי הבנת הגוף וסביבתו (סעיף 20)</span>
+            <span class="prop-chip">נספח 1</span>
+          </div>
+          <div class="prop-grid-2">
+            <div class="prop-item ok"><span>1. ענף, רגולציה ודיווח</span><span>✓</span></div>
+            <div class="prop-item ok"><span>2. אופי ומדיניות חשבונאית</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 1 ? 'warn' : ''}"><span>3. יעדים וסיכונים עסקיים</span><span>${beat >= 1 ? '⚡' : '·'}</span></div>
+            <div class="prop-item ${beat >= 2 ? 'accent' : ''}"><span>4. מדדי ביצוע ובונוסים</span><span>${beat >= 2 ? '🎯' : '·'}</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 8,
+      act: 2,
+      actLabel: "מערכה 3 · תקן ביקורת (ישראל) 315 — הבקרה הפנימית",
+      stdCode: "315",
+      theme: "c315",
+      stdMain: "תקן ביקורת (ישראל) 315",
+      stdSub: "סעיפים 42–99 · נספח 2",
+      title: "חמשת מרכיבי הבקרה הפנימית, מערכות מידע, ותכנון מול יישום",
+      clientLine: "השנה הטמענו מערכת ERP חדשה לחלוטין. כמעט כל אישורי ההזמנות והחשבוניות עובדים אצלנו אוטומטית!",
+      cpaLine: "מערכת מידע חדשה היא מוקד קריטי. נבחן את חמשת מרכיבי הבקרה ונאמת בפועל גם תכנון וגם יישום.",
+      beats: [
+        {
+          sentences: [
+            "החלק החמישי בהבנת הגוף הוא הבקרה הפנימית הרלוונטית לביקורת, המחולקת בסעיף ארבעים ושלוש ובנספח שתיים לחמישה מרכיבים קבועים.",
+            "המרכיב הראשון הוא סביבת הבקרה — כלומר הטון מלמעלה, ערכי יושרה ואתיקה, פיקוח הדירקטוריון וחלוקת סמכויות; חשוב לדעת שלסביבת הבקרה יש השפעה מחלחלת על כל הדוחות, אך כשלעצמה היא אינה מונעת או חושפת הצגה מוטעית מהותית לפי סעיף שבעים וחמש.",
+            "המרכיב השני הוא תהליך הערכת הסיכונים של הגוף עצמו — כיצד ההנהלה מזהה ומטפלת בסיכונים עסקיים המשפיעים על הדיווח הכספי."
+          ],
+          concept: "<b>מרכיבים 1–2 (סעיפים 67–79):</b> (1) <u>סביבת הבקרה</u> — התשתית האתית והניהולית (מחלחלת, אך לא מספיקה לבדה). (2) <u>תהליך הערכת הסיכונים של הגוף</u> — איך ההנהלה מזהה ומנהלת סיכוני דיווח."
+        },
+        {
+          sentences: [
+            "המרכיב השלישי הוא מערכת המידע והתקשורת הרלוונטית לדיווח הכספי, הכוללת את הדרך שבה עסקאות נוצרות, נרשמות, מעובדות ומדווחות — לרבות רישומי יומן לא סטנדרטיים בסוף תקופה.",
+            "המרכיב הרביעי הוא פעולות הבקרה, כגון אישורים, התאמות, הפרדת תפקידים, וכן בקרות במערכות מידע: בקרות כלליות של מערכות מידע כגון הרשאות גישה, ניהול שינויים והסבת נתונים, לצד בקרות יישום בתוך התוכנה עצמה.",
+            "המרכיב החמישי הוא מעקב אחר בקרות — הפיקוח השוטף או עבודת המבקר הפנימי על תפקוד הבקרות לאורך זמן, תוך בדיקת מהימנות הנתונים המשמשים למעקב לפי סעיף תשעים ותשע."
+          ],
+          concept: "<b>מרכיבים 3–5 (סעיפים 80–99):</b> (3) <u>מערכת המידע</u> (כולל רישומי יומן לא סטנדרטיים) · (4) <u>פעולות בקרה</u> (כולל ITGC — הרשאות/שינויים/הסבה — ובקרות יישום) · (5) <u>מעקב אחר בקרות</u> (כולל מהימנות דוחות המעקב)."
+        },
+        {
+          sentences: [
+            "וכאן מגיעה אחת ההבחנות החשובות ביותר בכל חומר הביקורת: מה בדיוק בודקים בבקרות בשלב תקן 315?",
+            "לפי סעיף חמישים וארבע, בשלב תקן 315 המבקר מעריך את תכנון הבקרה — כלומר האם הבקרה מסוגלת למנוע או לגלות ולתקן טעות מהותית — וקובע אם היא יושמה בפועל, כלומר קיימת והחברה משתמשת בה.",
+            "כדי לאמת יישום, בירורים עם ההנהלה לבדם לעולם אינם מספיקים: חובה לשלב התבוננות, עיון או מעקב עסקה מקצה לקצה. לעומת זאת, בדיקת יעילות תפעולית של הבקרה לאורך כל השנה אינה שייכת לתקן 315, אלא לתקן 330 בלבד."
+          ],
+          concept: "<b>הבחנת הזהב 315 מול 330:</b> בתקן <b>315</b> מעריכים <u>תכנון + יישום</u> (בעזרת תשאול + תצפית/עיון/Walkthrough). בתקן <b>330</b> בודקים <u>יעילות תפעולית</u> על פני התקופה (בדיקות בקרה)."
+        }
+      ],
+      examRef: "תקן 315 סעיפים 43, 54–56, 75 ונספח 2",
+      examSentences: [
+        "מלכודת מועצה שחוזרת שוב ושוב: אל תבלבלו בין תקן 315 לבין תקן 330.",
+        "בתקן 315 חובה להעריך תכנון ויישום של בקרות רלוונטיות, ובירורים לבדם אינם מספיקים לקביעת יישום — נדרש גם עיון, תצפית או מעקב עסקה.",
+        "בדיקת האפקטיביות התפעולית של הבקרה לאורך התקופה היא חלק מנוהלי המענה בתקן 330 בלבד, ולא מתקן 315."
+      ],
+      examHtml: "מלכודת מועצה קלאסית: לפי <strong>תקן 315</strong> מעריכים <strong>תכנון ויישום</strong> של בקרות רלוונטיות (תשאול לבדו אינו מספיק ליישום — חובה גם תצפית/עיון/מעקב עסקה!). בדיקת <strong>יעילות תפעולית</strong> שייכת ל<strong>תקן 330</strong>. בנוסף: סביבת בקרה טובה אינה מונעת טעות לבדה (סעיף 75), ובעת הסבת ERP יש לבחון גם <strong>ITGC</strong> וגם <strong>בקרות יישום</strong>.",
+      expressions: { cpa: "explaining", client: "curious" },
+      svgAccent: `
+        <rect x="110" y="52" width="200" height="100" rx="14" fill="rgba(91,63,209,0.04)" stroke="rgba(91,63,209,0.12)" stroke-width="1"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>5 מרכיבי הבקרה הפנימית (סעיף 43 ונספח 2)</span>
+            <span class="prop-chip">תקן 315</span>
+          </div>
+          <div class="prop-grid-5">
+            <div class="pillar-mini ${beat === 0 ? 'hi' : ''}">סביבת<br>בקרה</div>
+            <div class="pillar-mini ${beat === 0 ? 'hi' : ''}">הערכת<br>סיכונים</div>
+            <div class="pillar-mini ${beat === 1 ? 'hi' : ''}">מערכת<br>מידע</div>
+            <div class="pillar-mini ${beat === 1 ? 'hi' : ''}">פעולות<br>ו-ITGC</div>
+            <div class="pillar-mini ${beat === 1 ? 'hi' : ''}">מעקב<br>בקרות</div>
+          </div>
+          <div class="prop-grid-2" style="margin-top:5px">
+            <div class="prop-item ${beat >= 2 ? 'ok' : ''}"><span>315: תכנון + יישום</span><span>✓</span></div>
+            <div class="prop-item ${beat >= 2 ? 'accent' : ''}"><span>330: יעילות תפעולית</span><span>←</span></div>
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 9,
+      act: 2,
+      actLabel: "מערכה 3 · תקן ביקורת (ישראל) 315 — מיפוי הסיכונים",
+      stdCode: "315",
+      theme: "c315",
+      stdMain: "תקן ביקורת (ישראל) 315",
+      stdSub: "סעיפים 100–107",
+      title: "מפת הסיכונים: רמת הדוחות הכספיים מול רמת המצגים",
+      clientLine: "עכשיו אחרי שבחנת את העסק ואת הבקרות שלנו, איך את הופכת את כל המידע הזה לתוכנית בדיקה מסודרת?",
+      cpaLine: "אני ממפה כל סיכון לשתי שכבות מדויקות: רמת הדוחות הכספיים ורמת המצגים בסעיפים ספציפיים.",
+      beats: [
+        {
+          sentences: [
+            "סעיף מאה לתקן 315 מגדיר את התהליך המדויק של זיהוי והערכת הסיכונים להצגה מוטעית מהותית.",
+            "המבקר פועל בארבעה צעדים עוקבים: ראשית הוא מזהה סיכונים מתוך הבנת הגוף והבקרות; שנית הוא מקשר כל סיכון למה שעלול להשתבש ברמת המצגים; שלישית הוא שוקל את גודל הטעות האפשרית; ורביעית הוא מעריך את הסבירות שהסיכון אכן יגרום להצגה מוטעית מהותית.",
+            "כל סיכון שזוהה מסווג במדויק לאחת משתי רמות שונות לחלוטין."
+          ],
+          concept: "<b>ארבעת צעדי הערכת הסיכון (סעיף 100):</b> (1) זיהוי הסיכון והבקרות הקשורות → (2) קישור למה שעלול להשתבש במצג → (3) הערכת גודל (מהותיות) → (4) הערכת סבירות."
+        },
+        {
+          sentences: [
+            "השכבה העליונה היא סיכונים ברמת הדוחות הכספיים בכללותם, כפי שמתואר בסעיף מאה ושתיים.",
+            "אלה סיכונים בעלי השפעה נרחבת שיכולים לפגוע בסעיפים ובמצגים רבים בו-זמנית — לדוגמה סביבת בקרה חלשה, בעיה ביושרת ההנהלה, או חשש מהפרת אמות מידה ועסק חי.",
+            "לעומתם, השכבה התחתונה היא סיכונים ברמת המצגים, שבהם הסיכון ממוקד בסוג עסקאות, ביתרת חשבון או בגילוי מסוים: למשל חשש להקדמת הכנסות מחוזי המנויים פוגע במצגי התרחשות וחתך, ואילו תקלה בהסבת ה-ERP פוגעת במצגי שלמות ודיוק."
+          ],
+          concept: "<b>רמת הדוחות (נרחב) מול רמת המצגים (ממוקד):</b> מצגי עסקאות — התרחשות, שלמות, דיוק, חתך, סיווג. מצגי יתרות — קיום, זכויות ומחויבויות, שלמות, שווי והקצאה."
+        },
+        {
+          sentences: [
+            "שתי נקודות נוספות בסעיפים מאה ושש ומאה ושבע משלימות את התמונה.",
+            "ראשית, בקרות קשורות למצג באופן ישיר או עקיף: ככל שהבקרה ישירה יותר, כמו התאמת תעודת משלוח לחשבונית, כך היא אפקטיבית יותר בהקטנת הסיכון מאשר סקירה כללית של מנהל.",
+            "שנית, אם הבנת הבקרה מעלה חששות חמורים ליושרת ההנהלה או לאמינות הרשומות עד שהדוחות אינם ניתנים לביקורת, על המבקר לשקול הסתייגות, הימנעות ממתן חוות דעת, ובמקרים קיצוניים אף התפטרות מתפקידו."
+          ],
+          concept: "<b>זיקת בקרה וניתנות לביקורת (סעיפים 106–107):</b> בקרה ישירה יעילה מבקרה עקיפה. כאשר יושרת ההנהלה או מצב הרשומות אינם מאפשרים ראיות נאותות — שוקלים הסתייגות, הימנעות או התפטרות."
+        }
+      ],
+      examRef: "תקן 315 סעיפים 100–107 · זיקה ל-500",
+      examSentences: [
+        "בשאלת מועצה על הערכת סיכונים, לעולם אל תכתבו רק שיש סיכון בהכנסות או במלאי באופן כללי.",
+        "תמיד סווגו במדויק האם מדובר בסיכון ברמת הדוחות הכספיים בעל השפעה נרחבת, או בסיכון ברמת המצגים תוך ציון שם המצג המדויק שנפגע — כמו התרחשות, חתך, שלמות, דיוק, קיום או שווי והקצאה — כי המענה בתקן 330 נגזר ישירות מהסיווג הזה."
+      ],
+      examHtml: "חובה לסווג כל סיכון במדויק: <strong>ברמת הדוחות הכספיים</strong> (השפעה נרחבת, למשל סביבת בקרה חלשה ← מענה כולל ב-330) או <strong>ברמת המצגים</strong> עם שם המצג המדויק (התרחשות, חתך, שלמות, דיוק, סיווג; קיום, זכויות ומחויבויות, שווי והקצאה). אם הרשומות או יושרת ההנהלה מונעים ביקורת — שוקלים הסתייגות, הימנעות או התפטרות (סעיף 107).",
+      expressions: { cpa: "focused", client: "curious" },
+      svgAccent: `
+        <path d="M126 112 L294 112" stroke="rgba(91,63,209,0.22)" stroke-width="1.2" stroke-dasharray="4 3"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>מיפוי סיכונים דו-שכבתי (סעיפים 100–107)</span>
+            <span class="prop-chip">תקן 315</span>
+          </div>
+          <div class="prop-list">
+            <div class="prop-item warn"><span>🌐 רמת הדוחות (נרחב): לחץ בונוסים / סביבת בקרה</span><span>מענה כולל</span></div>
+            <div class="prop-grid-2">
+              <div class="prop-item ${beat >= 1 ? 'accent' : ''}"><span>הכנסות · התרחשות וחתך</span></div>
+              <div class="prop-item ${beat >= 1 ? 'accent' : ''}"><span>הסבת ERP · שלמות ודיוק</span></div>
+            </div>
+            ${beat >= 2 ? `<div class="prop-item ok"><span>בקרה ישירה > עקיפה (ס׳ 106) · חשש לניתנות לביקורת (ס׳ 107)</span></div>` : ''}
+          </div>
+        </div>
+      `
+    },
+
+    {
+      id: 10,
+      act: 2,
+      actLabel: "סיום פרק 1 · תקן 315 — סיכון משמעותי, תקשור ותיעוד",
+      stdCode: "315",
+      theme: "c315",
+      stdMain: "תקן ביקורת (ישראל) 315",
+      stdSub: "סעיפים 108–123 · סוף פרק 1",
+      title: "סיכון משמעותי, מערכות ממוחשבות, תקשור ותיעוד — סוגרים פרק 1",
+      clientLine: "מפת הסיכונים ברורה לגמרי! האם יש סיכונים שמחייבים טיפול מיוחד לפני שמתקדמים לביצוע?",
+      cpaLine: "בהחלט. נסמן סיכונים משמעותיים, נזהה היכן בדיקות מבססות לבדן לא מספיקות, ונתעד הכול — ומשם נצא למענה בתקן 330.",
+      beats: [
+        {
+          sentences: [
+            "לפני סיום הערכת הסיכונים, סעיף מאה ושמונה לתקן 315 מחייב את המבקר לקבוע אילו מהסיכונים שזוהו הם סיכונים משמעותיים המחייבים שיקול דעת מיוחד בביקורת.",
+            "כלל זהב חיוני בסעיף מאה ותשע: בקביעה האם סיכון הוא משמעותי, המבקר אינו מביא בחשבון את ההשפעה של בקרות קיימות, אלא בוחן את הסיכון המובנה לפי שישה סימני אזהרה: חשש לתרמית, התפתחויות כלכליות או חשבונאיות חדשות, מורכבות העסקאות, צדדים קשורים, סובייקטיביות גבוהה באומדנים, ועסקאות בלתי שגרתיות מחוץ למהלך העסקים הרגיל.",
+            "ולפי סעיף מאה ושלוש-עשרה, עבור כל סיכון משמעותי המבקר חייב להעריך את תכנון הבקרות הקשורות ולקבוע אם הן יושמו — גם כאשר הוא אינו מתכוון להסתמך עליהן בביקורת."
+          ],
+          concept: "<b>סיכון משמעותי (סעיפים 108–113):</b> קובעים <u>ללא התחשבות בבקרות</u> (נטו סיכון מובנה!). חובה להעריך <u>תכנון ויישום</u> של בקרות קשורות (לרבות פעולות בקרה) לכל סיכון משמעותי!"
+        },
+        {
+          sentences: [
+            "סוג מיוחד נוסף מופיע בסעיפים מאה וחמש-עשרה עד מאה ושמונה-עשרה: סיכונים שלגביהם בדיקות מבססות בלבד אינן מספקות ראיות ביקורת נאותות ומספיקות.",
+            "מצב זה מתרחש בעיקר כאשר החברה מנהלת עסקאות שגרתיות בנפח גבוה בעיבוד ממוכן לחלוטין ללא מסמכי נייר חיצוניים, כמו מערכת חיוב מנויים אוטומטית לחלוטין.",
+            "במקרה כזה חובה להעריך תכנון ויישום של הבקרות בתקן 315, ובהמשך חובה לבדוק את יעילותן התפעולית בתקן 330, כי בלי בקרות אמינות אין שום דרך לוודא שהנתונים האלקטרוניים שלמים ומדויקים."
+          ],
+          concept: "<b>בדיקות מבססות לבדן לא מספיקות (סעיפים 115–118):</b> בסביבה אלקטרונית אוטומטית ללא ניירת — חובה להעריך תכנון ויישום (315) ולבדוק אפקטיביות בקרות (330 סעיף 25)."
+        },
+        {
+          sentences: [
+            "לסיום פרק 1, תקן 315 קובע שלוש חובות סגירה: הערכה מחדש אם מתגלות ראיות סותרות במהלך הביקורת לפי סעיף מאה ותשע-עשרה, תקשור מוקדם של ליקויים מהותיים בבקרה הפנימית לדירקטוריון ולהנהלה לפי סעיפים מאה ועשרים ומאה ועשרים ואחד, ותיעוד מלא של ארבעה מרכיבים לפי סעיף מאה עשרים ושתיים.",
+            "ארבעת פרטי התיעוד הם: דיון צוות ההתקשרות וההחלטות שהתקבלו, יסודות ההבנה של הגוף וחמשת מרכיבי הבקרה ומקורות המידע, הסיכונים שהוערכו בשתי הרמות, והבקרות שהוערכו לסיכונים משמעותיים ולמערכות אוטומטיות.",
+            "כל הכבוד, השלמתם את פרק 1 במלואו! חיברנו יחד את ההתקשרות בתקן 210, את התכנון בתקן 300 ואת הערכת הסיכונים בתקן 315 — ועכשיו אנחנו מוכנים לפרק הבא על מענה המבקר לסיכונים לפי תקן 330."
+          ],
+          concept: "<b>חובות הסגירה (סעיפים 119–122):</b> הערכה מחדש · תקשור ליקויים מהותיים (זיקה ל-265/260) · תיעוד 4 רכיבים: דיון צוות, הבנת הגוף ו-5 מרכיבי בקרה, סיכונים בשתי רמות, ובקרות סעיפים 113 ו-115."
+        }
+      ],
+      examRef: "תקן 315 סעיפים 108–122",
+      examSentences: [
+        "שלוש נקודות חמות במיוחד לסיום תקן 315: ראשית, סיכון משמעותי נקבע תמיד בלי להביא בחשבון את השפעת הבקרות הקיימות, ועבורו חובה להעריך תכנון ויישום של בקרות גם אם לא מסתמכים עליהן.",
+        "שנית, במערכת ממוכנת לחלוטין שבה בדיקות מבססות לבדן אינן מספיקות, חובה לבחון את הבקרות.",
+        "שלישית, חובה לתקשר ליקויים מהותיים למופקדים על ממשל תאגידי ולתעד את כל ארבעת פריטי סעיף מאה עשרים ושתיים."
+      ],
+      examHtml: "שלישיית הגמר של תקן 315: (1) <strong>סיכון משמעותי</strong> נקבע <strong>ללא התחשבות בבקרות</strong> (סעיף 109), וחובה להעריך עבורו תכנון ויישום של בקרות קשורות גם כשלא מסתמכים עליהן (סעיף 113). (2) בעיבוד ממוכן ללא ניירת שבו <strong>מבססות לבדן אינן מספיקות</strong> — חובה להעריך בקרות (סעיף 115). (3) חובת <strong>תקשור ליקויים מהותיים</strong> (120) ו<strong>תיעוד 4 הפריטים</strong> (122).",
+      expressions: { cpa: "smiling", client: "confident" },
+      svgAccent: `
+        <circle class="radar-ring" cx="210" cy="102" r="46" fill="none" stroke="rgba(200,109,23,0.28)" stroke-width="1.8"/>
+      `,
+      propHtml: (beat) => `
+        <div class="prop-card">
+          <div class="prop-title">
+            <span>⚡ סיכון משמעותי וסגירת פרק 1</span>
+            <span class="prop-chip" style="background:#FEF3C7;color:#92400E;">סעיפים 108–122</span>
+          </div>
+          <div class="prop-list">
+            <div class="prop-item warn"><span>1. סיכון משמעותי: נקבע ללא בקרות + חובת תכנון ויישום</span><span>ס׳ 109,113</span></div>
+            <div class="prop-item ${beat >= 1 ? 'accent' : ''}"><span>2. מערכת ממוכנת: מבססות לבדן לא מספיקות</span><span>ס׳ 115</span></div>
+            <div class="prop-item ${beat >= 2 ? 'ok' : ''}"><span>3. תקשור ליקויים + תיעוד 4 פריטים · פרק 1 הושלם!</span><span>✓</span></div>
+          </div>
+        </div>
+      `
+    }
+  ];
+
+  const THEMES = {
+    c210: { accent: 'var(--c210)', soft: 'var(--c210-soft)', border: 'var(--c210-border)' },
+    c300: { accent: 'var(--c300)', soft: 'var(--c300-soft)', border: 'var(--c300-border)' },
+    c315: { accent: 'var(--c315)', soft: 'var(--c315-soft)', border: 'var(--c315-border)' }
+  };
+
+  // Speech rates: 0.8, 0.86, 1.0, 1.25 (default), 1.5, 2.0
+  const SPEEDS = [
+    { rate: 0.8,  label: "0.8× איטי מאוד" },
+    { rate: 0.86, label: "0.86× איטי וברור" },
+    { rate: 1.0,  label: "1.0× רגיל" },
+    { rate: 1.25, label: "1.25× זריז" },
+    { rate: 1.5,  label: "1.5× מהיר" },
+    { rate: 2.0,  label: "2.0× מהיר מאוד" }
+  ];
+
+  // DOM References
+  const root = document.documentElement;
+  const timelineBars = document.getElementById('timelineBars');
+  const actChips = Array.from(document.querySelectorAll('.act-chip'));
+  const sceneCounter = document.getElementById('sceneCounter');
+  const filmDot = document.getElementById('filmDot');
+  const stdMain = document.getElementById('stdMain');
+  const stdSub = document.getElementById('stdSub');
+  const timePill = document.getElementById('timePill');
+  const svgSceneAccent = document.getElementById('svgSceneAccent');
+  const propStage = document.getElementById('propStage');
+  const bubbleClient = document.getElementById('bubbleClient');
+  const bubbleClientText = document.getElementById('bubbleClientText');
+  const bubbleCPA = document.getElementById('bubbleCPA');
+  const bubbleCPAText = document.getElementById('bubbleCPAText');
+  const sceneActLabel = document.getElementById('sceneActLabel');
+  const sceneTitle = document.getElementById('sceneTitle');
+  const beatTabs = Array.from(document.querySelectorAll('.beat-tab'));
+  const beatHint = document.getElementById('beatHint');
+  const eqBars = document.getElementById('eqBars');
+  const audioStatus = document.getElementById('audioStatus');
+  const narrationText = document.getElementById('narrationText');
+  const conceptBox = document.getElementById('conceptBox');
+  const ttsNotice = document.getElementById('ttsNotice');
+  const examCard = document.getElementById('examCard');
+  const examRef = document.getElementById('examRef');
+  const examBody = document.getElementById('examBody');
+  const examSpeakBtn = document.getElementById('examSpeakBtn');
+  const recapStrip = document.getElementById('recapStrip');
+  const chapterEndCta = document.getElementById('chapterEndCta');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const nextBtnLabel = document.getElementById('nextBtnLabel');
+  const nextBtnArrow = document.getElementById('nextBtnArrow');
+  const playBtn = document.getElementById('playBtn');
+  const playIcon = document.getElementById('playIcon');
+  const topVoiceBtn = document.getElementById('topVoiceBtn');
+  const topVoiceLabel = document.getElementById('topVoiceLabel');
+  const readAloudBtn = document.getElementById('readAloudBtn');
+  const readAloudText = document.getElementById('readAloudText');
+  const speedBtn = document.getElementById('speedBtn');
+  const speedLabel = document.getElementById('speedLabel');
+  const stageCard = document.getElementById('stageCard');
+  const mapBackdrop = document.getElementById('mapBackdrop');
+  const mapList = document.getElementById('mapList');
+  const mapClose = document.getElementById('mapClose');
+
+  // Character facial elements
+  const cpaBrowL = document.getElementById('cpaBrowL');
+  const cpaBrowR = document.getElementById('cpaBrowR');
+  const cpaMouth = document.getElementById('cpaMouth');
+  const clientBrowL = document.getElementById('clientBrowL');
+  const clientBrowR = document.getElementById('clientBrowR');
+  const clientMouth = document.getElementById('clientMouth');
+
+  // Playback & Mobile TTS State
+  const hasTTS = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  let currentScene = 0;
+  let currentBeat = 0;
+  let isAutoPlaying = false;       // Silent visual auto-advance (off by default on load so nothing rushes!)
+  let voiceMode = false;           // Continuous voice narration mode (unlocked by user tap!)
+  let isSpeakingNow = false;
+  let readingExamMode = false;
+  let speedIndex = 3;              // Default: 1.25x
+  let speechSessionId = 0;         // Monotonic guard so cancelled utterances never trigger stale callbacks
+  let activeUtterance = null;      // Persistent ref prevents iOS/Android GC mid-utterance!
+  let sentencePauseTimer = null;
+  let silentBeatTimer = null;
+  let silentProgressRaf = null;
+  let silentBeatStartTs = 0;
+  let silentBeatDurationMs = 16000;
+  let watchdogInterval = null;
+  let cachedHebrewVoice = null;
+  let currentSentenceIndex = -1;
+
+  // Build Timeline Segments & Chapter Map
+  const segFills = [];
+  SCENES.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 't-seg';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-label', `סצנה ${i + 1}: ${s.title}`);
+    const fill = document.createElement('span');
+    fill.className = 't-seg-fill';
+    btn.appendChild(fill);
+    btn.addEventListener('click', () => {
+      goToScene(i, { autoSpeakIfVoice: true });
+    });
+    timelineBars.appendChild(btn);
+    segFills.push({ btn, fill });
+
+    const mBtn = document.createElement('button');
+    mBtn.type = 'button';
+    mBtn.className = `map-item ${s.theme}`;
+    mBtn.innerHTML = `
+      <span class="map-num">${i + 1}</span>
+      <span class="map-meta">
+        <span class="map-std">${s.stdMain} · ${s.stdSub}</span>
+        <span class="map-ttl">${s.title}</span>
+      </span>
+    `;
+    mBtn.addEventListener('click', () => {
+      mapBackdrop.classList.remove('open');
+      goToScene(i, { autoSpeakIfVoice: true });
+    });
+    mapList.appendChild(mBtn);
+  });
+
+  /* =========================================================================
+     MOBILE-ROCK-SOLID HEBREW WEB SPEECH ENGINE (ZERO CUT-OFF)
+     - Direct synchronous speak() inside user tap handlers (iOS Safari + Android)
+     - Sentence-by-sentence queue: every utterance is short (~5–11s) so Chrome
+       NEVER hits the 15s cutoff bug, and beats NEVER advance until onend fires!
+     - Persistent utterance reference prevents mobile GC dropping onend.
+     - Gentle post-start idle watchdog ONLY if synth stops without firing onend
+       (never interrupts while synth.speaking is true!).
+     ========================================================================= */
+  function resolveHebrewVoice() {
+    if (!hasTTS) return null;
+    try {
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return cachedHebrewVoice;
+      const heVoices = voices.filter(v => /^(he|iw)([-_]|$)/i.test(v.lang || '') || /hebrew|עברית|carmit|asaf|hila/i.test(v.name || ''));
+      if (!heVoices.length) return null;
+      // Prefer local/enhanced Hebrew voices (Carmit on iOS, Google/Microsoft Hebrew)
+      const preferred =
+        heVoices.find(v => /carmit|hila|google/i.test(v.name) && v.localService) ||
+        heVoices.find(v => /carmit|hila|google/i.test(v.name)) ||
+        heVoices.find(v => v.localService) ||
+        heVoices[0];
+      cachedHebrewVoice = preferred;
+      return preferred;
+    } catch (_) {
+      return cachedHebrewVoice;
+    }
+  }
+
+  if (hasTTS) {
+    resolveHebrewVoice();
+    if ('onvoiceschanged' in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = () => resolveHebrewVoice();
+    }
+  }
+
+  function normalizeHebrewForTTS(text) {
+    return String(text || '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/רו"ח/g, 'רואת חשבון')
+      .replace(/יו"ר/g, 'יושב ראש')
+      .replace(/סמנכ"ל/g, 'סמנכ״ל')
+      .replace(/מנכ"ל/g, 'מנכ״ל')
+      .replace(/לו"ז/g, 'לוח זמנים')
+      .replace(/ני"ע/g, 'ניירות ערך')
+      .replace(/שכ"ט/g, 'שכר טרחה')
+      .replace(/יועמ"ש/g, 'יועץ משפטי')
+      .replace(/ERP/g, 'אי אר פי')
+      .replace(/ITGC/g, 'בקרות כלליות של מערכות מידע')
+      .replace(/KPI/g, 'מדדי ביצוע')
+      .replace(/Walkthrough/gi, 'מעקב עסקה')
+      .replace(/910\/911/g, '910 ו-911')
+      .replace(/·/g, ', ')
+      .replace(/—/g, ', ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /**
+   * Splits any long Hebrew sentence into natural clause chunks (<= maxChars)
+   * at sentence/semicolon/colon/comma boundaries so mobile Chrome & Safari
+   * NEVER cut off long utterances mid-sentence.
+   */
+  function splitIntoSafeTTSChunks(text, maxChars = 155) {
+    const trimmed = String(text || '').trim();
+    if (!trimmed) return [];
+    if (trimmed.length <= maxChars) return [trimmed];
+
+    // First split by sentence endings (. ? !) or semicolons/colons
+    const primaryParts = trimmed.split(/(?<=[.!?؛;:])\s+/).filter(Boolean);
+    const chunks = [];
+
+    for (const part of primaryParts) {
+      if (part.length <= maxChars) {
+        chunks.push(part);
+        continue;
+      }
+      // Split further by commas if still long
+      const commaParts = part.split(/(?<=,)\s+/).filter(Boolean);
+      let buf = '';
+      for (const cp of commaParts) {
+        if (!buf) {
+          buf = cp;
+        } else if ((buf.length + 1 + cp.length) <= maxChars) {
+          buf += ' ' + cp;
+        } else {
+          chunks.push(buf);
+          buf = cp;
+        }
+      }
+      if (buf) chunks.push(buf);
+    }
+
+    // Merge tiny trailing fragments (< 28 chars) with previous chunk if safe
+    const merged = [];
+    for (const c of chunks) {
+      if (merged.length && c.length < 28 && (merged[merged.length - 1].length + 1 + c.length) <= maxChars + 25) {
+        merged[merged.length - 1] += ' ' + c;
+      } else {
+        merged.push(c);
+      }
+    }
+    return merged.length ? merged : [trimmed];
+  }
+
+  function clearSpeechTimers() {
+    if (sentencePauseTimer) { clearTimeout(sentencePauseTimer); sentencePauseTimer = null; }
+    if (watchdogInterval) { clearInterval(watchdogInterval); watchdogInterval = null; }
+  }
+
+  function stopSpeech(keepVoiceModeOff = true) {
+    speechSessionId += 1;
+    clearSpeechTimers();
+    activeUtterance = null;
+    window.__auditActiveUtterance = null;
+    isSpeakingNow = false;
+    readingExamMode = false;
+    currentSentenceIndex = -1;
+    examCard.classList.remove('reading-exam');
+    highlightActiveSentence(-1);
+    if (keepVoiceModeOff) voiceMode = false;
+    if (hasTTS) {
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (_) {}
+    }
+    updateAudioUI();
+    updateCharacterTalking();
+  }
+
+  function clearSilentTimers() {
+    if (silentBeatTimer) { clearTimeout(silentBeatTimer); silentBeatTimer = null; }
+    if (silentProgressRaf) { cancelAnimationFrame(silentProgressRaf); silentProgressRaf = null; }
+  }
+
+  function showTtsNotice(msg) {
+    if (!msg) {
+      ttsNotice.textContent = '';
+      ttsNotice.classList.remove('show');
+      return;
+    }
+    ttsNotice.textContent = msg;
+    ttsNotice.classList.add('show');
+  }
+
+  /**
+   * Speaks a queue of complete Hebrew sentences sequentially with ZERO cut-off.
+   * Called synchronously from user gestures on the first sentence so mobile Safari & Chrome allow audio.
+   */
+  function speakSentenceQueue(sentences, opts = {}) {
+    const {
+      startIndex = 0,
+      isExam = false,
+      onSentenceStart = null,
+      onQueueComplete = null
+    } = opts;
+
+    if (!hasTTS) {
+      showTtsNotice("הדפדפן הזה אינו תומך בהקראה קולית (Web Speech). מומלץ לפתוח את הקובץ בדפדפן Safari באייפון או Chrome באנדרואיד.");
+      stopSpeech(true);
+      return;
+    }
+
+    showTtsNotice('');
+    clearSilentTimers();
+    clearSpeechTimers();
+    speechSessionId += 1;
+    const mySession = speechSessionId;
+
+    const synth = window.speechSynthesis;
+    const wasBusy = synth.speaking || synth.pending;
+    if (wasBusy) {
+      try { synth.cancel(); } catch (_) {}
+    }
+
+    isSpeakingNow = true;
+    readingExamMode = isExam;
+    examCard.classList.toggle('reading-exam', isExam);
+    updateAudioUI();
+    updateCharacterTalking();
+
+    let idx = startIndex;
+
+    function speakNext() {
+      if (mySession !== speechSessionId) return;
+
+      if (idx >= sentences.length) {
+        clearSpeechTimers();
+        activeUtterance = null;
+        window.__auditActiveUtterance = null;
+        isSpeakingNow = false;
+        readingExamMode = false;
+        examCard.classList.remove('reading-exam');
+        highlightActiveSentence(-1);
+        updateAudioUI();
+        updateCharacterTalking();
+        if (onQueueComplete) onQueueComplete(mySession);
+        return;
+      }
+
+      // Hold strong reference to prevent mobile GC dropping onend!
+      // Also split any very long sentence (>155 chars) into natural clause chunks
+      // so Chrome/Android NEVER hits the 15-second synthesis timeout!
+      const rawSentence = sentences[idx];
+      const cleanFull = normalizeHebrewForTTS(rawSentence);
+      const chunks = splitIntoSafeTTSChunks(cleanFull, 155);
+      let chunkIdx = 0;
+
+      if (onSentenceStart) onSentenceStart(idx, sentences.length);
+      updateSceneProgressForSpeech(isExam, idx, sentences.length);
+
+      function speakChunk() {
+        if (mySession !== speechSessionId) return;
+        if (chunkIdx >= chunks.length) {
+          idx += 1;
+          // Calm, natural breathing pause between complete sentences (380ms)
+          sentencePauseTimer = setTimeout(() => {
+            if (mySession !== speechSessionId) return;
+            speakNext();
+          }, idx < sentences.length ? 380 : 260);
+          return;
+        }
+
+        const chunkText = chunks[chunkIdx];
+        const u = new SpeechSynthesisUtterance(chunkText);
+        const voice = resolveHebrewVoice();
+        if (voice) {
+          u.voice = voice;
+          u.lang = voice.lang || 'he-IL';
+        } else {
+          u.lang = 'he-IL';
+        }
+        u.rate = SPEEDS[speedIndex].rate;
+        u.pitch = 1.0;
+        u.volume = 1.0;
+
+        activeUtterance = u;
+        window.__auditActiveUtterance = u;
+
+        let finishedChunk = false;
+        let hasStarted = false;
+        let idleAfterStartMs = 0;
+        let waitBeforeStartMs = 0;
+
+        function finishChunk() {
+          if (finishedChunk || mySession !== speechSessionId) return;
+          finishedChunk = true;
+          if (watchdogInterval) { clearInterval(watchdogInterval); watchdogInterval = null; }
+          chunkIdx += 1;
+          if (chunkIdx < chunks.length) {
+            // Brief natural clause breath (140ms) inside the same sentence
+            sentencePauseTimer = setTimeout(() => {
+              if (mySession !== speechSessionId) return;
+              speakChunk();
+            }, 140);
+          } else {
+            speakChunk();
+          }
+        }
+
+        u.onstart = () => {
+          if (mySession !== speechSessionId) return;
+          hasStarted = true;
+          isSpeakingNow = true;
+          updateAudioUI();
+          updateCharacterTalking();
+        };
+
+        u.onend = () => {
+          finishChunk();
+        };
+
+        u.onerror = (ev) => {
+          if (mySession !== speechSessionId) return;
+          const err = ev && ev.error ? String(ev.error) : '';
+          if (err === 'interrupted' || err === 'canceled') return;
+          if (err === 'not-allowed') {
+            showTtsNotice("הדפדפן חסם הפעלה אוטומטית של קול. לחצו שוב על כפתור 'הקרא סצנה בקול' כדי להפעיל.");
+            stopSpeech(true);
+            return;
+          }
+          finishChunk();
+        };
+
+        // Gentle watchdog: NEVER cuts off active speech! Only recovers if an engine
+        // finishes speaking without firing onend (synth.speaking becomes false).
+        if (watchdogInterval) clearInterval(watchdogInterval);
+        watchdogInterval = setInterval(() => {
+          if (mySession !== speechSessionId || finishedChunk) {
+            clearInterval(watchdogInterval);
+            watchdogInterval = null;
+            return;
+          }
+          if (hasStarted) {
+            if (!synth.speaking && !synth.pending) {
+              idleAfterStartMs += 400;
+              if (idleAfterStartMs >= 1200) finishChunk();
+            } else {
+              idleAfterStartMs = 0;
+            }
+          } else {
+            if (synth.speaking) {
+              hasStarted = true;
+            } else if (!synth.pending) {
+              waitBeforeStartMs += 400;
+              // If iOS cancel+speak race dropped the very first utterance, retry once gently
+              if (waitBeforeStartMs === 800 && wasBusy && idx === startIndex && chunkIdx === 0) {
+                try {
+                  if (synth.paused) synth.resume();
+                  synth.speak(u);
+                } catch (_) {}
+              } else if (waitBeforeStartMs >= 4200) {
+                finishChunk();
+              }
+            }
+          }
+        }, 400);
+
+        // Synchronous speak() call — essential for iOS Safari & Android Chrome user-gesture unlock!
+        try {
+          if (synth.paused) synth.resume();
+          synth.speak(u);
+        } catch (_) {
+          showTtsNotice("לא ניתן היה להפעיל הקראה בדפדפן זה. נסו לפתוח ב-Safari או Chrome.");
+          stopSpeech(true);
+        }
+      }
+
+      speakChunk();
+    }
+
+    speakNext();
+  }
+
+  /**
+   * Narrates the current beat in full complete sentences, then smoothly moves
+   * to the next beat, then reads the Exam Point, then advances to the next scene
+   * — NEVER cutting off a single word!
+   */
+  function speakFromCurrentBeat(startSentenceIdx = 0) {
+    voiceMode = true;
+    const scene = SCENES[currentScene];
+    const beatObj = scene.beats[currentBeat];
+
+    speakSentenceQueue(beatObj.sentences, {
+      startIndex: startSentenceIdx,
+      isExam: false,
+      onSentenceStart: (sIdx, total) => {
+        currentSentenceIndex = sIdx;
+        highlightActiveSentence(sIdx);
+        audioStatus.textContent = `מקריא משפט ${sIdx + 1} מתוך ${total} · אודיו מלא`;
+      },
+      onQueueComplete: (session) => {
+        if (session !== speechSessionId || !voiceMode) return;
+        // Natural calm pause after finishing a beat (950ms)
+        sentencePauseTimer = setTimeout(() => {
+          if (session !== speechSessionId || !voiceMode) return;
+          if (currentBeat < scene.beats.length - 1) {
+            setBeat(currentBeat + 1, { triggeredByVoiceFlow: true });
+            speakFromCurrentBeat(0);
+          } else {
+            // After Beat 3, read the Exam Point cleanly so the student learns everything!
+            speakExamPoint({ continueToNextScene: true });
+          }
+        }, 950);
+      }
+    });
+  }
+
+  function speakExamPoint({ continueToNextScene = false } = {}) {
+    const scene = SCENES[currentScene];
+    if (continueToNextScene) voiceMode = true;
+    audioStatus.textContent = "מקריא נקודת מבחן למועצה...";
+
+    speakSentenceQueue(scene.examSentences, {
+      startIndex: 0,
+      isExam: true,
+      onSentenceStart: (sIdx, total) => {
+        audioStatus.textContent = `מקריא נקודת מבחן (${sIdx + 1}/${total})`;
+      },
+      onQueueComplete: (session) => {
+        if (session !== speechSessionId) return;
+        if (continueToNextScene && voiceMode) {
+          if (currentScene < SCENES.length - 1) {
+            audioStatus.textContent = "עוברים לסצנה הבאה...";
+            sentencePauseTimer = setTimeout(() => {
+              if (session !== speechSessionId || !voiceMode) return;
+              goToScene(currentScene + 1, { autoSpeakIfVoice: true });
+            }, 1350);
+          } else {
+            voiceMode = false;
+            segFills[currentScene].fill.style.width = '100%';
+            audioStatus.textContent = "הפרק הושלם במלואו! אפשר להאזין שוב בכל עת.";
+            updateAudioUI();
+          }
+        } else {
+          updateAudioUI();
+        }
+      }
+    });
+  }
+
+  /* =========================================================================
+     CALM SILENT AUTO-PLAY (WHEN VOICE IS OFF)
+     Calculates generous reading duration from word count (~130 wpm) so text
+     is NEVER rushed even without audio!
+     ========================================================================= */
+  function estimateCalmReadingMs(sentences) {
+    const words = sentences.join(' ').trim().split(/\s+/).filter(Boolean).length;
+    // ~470ms per word (~128 words/min) + 2800ms breathing margin, min 11s
+    return Math.max(11000, Math.round(words * 470 + 2800));
+  }
+
+  function startSilentBeatTimer() {
+    clearSilentTimers();
+    if (!isAutoPlaying || voiceMode) return;
+
+    const scene = SCENES[currentScene];
+    const beatObj = scene.beats[currentBeat];
+    silentBeatDurationMs = estimateCalmReadingMs(beatObj.sentences);
+    silentBeatStartTs = performance.now();
+
+    function stepProgress(now) {
+      if (!isAutoPlaying || voiceMode) return;
+      const elapsed = now - silentBeatStartTs;
+      const frac = Math.min(1, elapsed / silentBeatDurationMs);
+      const basePct = (currentBeat / 3) * 100;
+      const beatSpan = 100 / 3;
+      segFills[currentScene].fill.style.width = `${Math.min(100, basePct + frac * beatSpan)}%`;
+      if (frac < 1) {
+        silentProgressRaf = requestAnimationFrame(stepProgress);
+      }
+    }
+    silentProgressRaf = requestAnimationFrame(stepProgress);
+
+    silentBeatTimer = setTimeout(() => {
+      if (!isAutoPlaying || voiceMode) return;
+      if (currentBeat < scene.beats.length - 1) {
+        setBeat(currentBeat + 1);
+        startSilentBeatTimer();
+      } else if (currentScene < SCENES.length - 1) {
+        goToScene(currentScene + 1, { keepSilentAuto: true });
+      } else {
+        isAutoPlaying = false;
+        segFills[currentScene].fill.style.width = '100%';
+        updatePlayUI();
+      }
+    }, silentBeatDurationMs);
+  }
+
+  function updateSceneProgressForSpeech(isExam, sIdx, totalSentences) {
+    // 3 beats = 0..85%, Exam point = 85..98% (clamped below 100% until finished!)
+    let pct = 0;
+    if (!isExam) {
+      const beatBase = (currentBeat / 3) * 84;
+      const beatSpan = 84 / 3;
+      pct = beatBase + ((sIdx + 0.5) / Math.max(1, totalSentences)) * beatSpan;
+    } else {
+      pct = 84 + ((sIdx + 0.5) / Math.max(1, totalSentences)) * 14;
+    }
+    segFills[currentScene].fill.style.width = `${Math.min(98, pct)}%`;
+  }
+
+  /* =========================================================================
+     VISUAL & DOM RENDERING
+     ========================================================================= */
+  function setCharacterExpressions(cpaExp, clientExp) {
+    const cpaMap = {
+      calm:       { bl: 'M-12 -1 Q-7.5 -3 -3 -1', br: 'M3 -1 Q7.5 -3 12 -1', m: 'M-4.5 18 Q0 21.5 4.5 18' },
+      explaining: { bl: 'M-12 -2 Q-7.5 -4.5 -3 -1.5', br: 'M3 -1.5 Q7.5 -4.5 12 -2', m: 'M-4 18.5 Q0 22 4 18.5' },
+      focused:    { bl: 'M-12 -1 Q-7.5 -2 -3 0', br: 'M3 0 Q7.5 -2 12 -1', m: 'M-4 18.5 Q0 20 4 18.5' },
+      alert:      { bl: 'M-12 -2.5 Q-7.5 -5 -3 -1', br: 'M3 -1 Q7.5 -5 12 -2.5', m: 'M-3.5 19 Q0 17.5 3.5 19' },
+      smiling:    { bl: 'M-12 -2 Q-7.5 -4.5 -3 -2', br: 'M3 -2 Q7.5 -4.5 12 -2', m: 'M-5.5 17.5 Q0 23 5.5 17.5' }
+    };
+    const cliMap = {
+      friendly:  { bl: 'M-12 0 Q-7 -2.5 -2.5 0', br: 'M2.5 0 Q7 -2.5 12 0', m: 'M-5 18 Q0 22 5 18' },
+      curious:   { bl: 'M-12 -1.5 Q-7 -4 -2.5 -1', br: 'M2.5 0 Q7 -1.5 12 0.5', m: 'M-3.5 18.5 Q0 19.5 3.5 18.5' },
+      surprised: { bl: 'M-12 -3 Q-7 -6 -2.5 -3', br: 'M2.5 -3 Q7 -6 12 -3', m: 'M-2.5 18.5 A2.5 2.5 0 1 0 2.5 18.5 A2.5 2.5 0 1 0 -2.5 18.5' },
+      confident: { bl: 'M-12 -1 Q-7 -3 -2.5 -1', br: 'M2.5 -1 Q7 -3 12 -1', m: 'M-5.5 17.5 Q0 22.5 5.5 17.5' }
+    };
+
+    const c = cpaMap[cpaExp] || cpaMap.calm;
+    const l = cliMap[clientExp] || cliMap.friendly;
+    cpaBrowL.setAttribute('d', c.bl);
+    cpaBrowR.setAttribute('d', c.br);
+    cpaMouth.setAttribute('d', c.m);
+    clientBrowL.setAttribute('d', l.bl);
+    clientBrowR.setAttribute('d', l.br);
+    clientMouth.setAttribute('d', l.m);
+    updateCharacterTalking();
+  }
+
+  function updateCharacterTalking() {
+    const active = isSpeakingNow || isAutoPlaying;
+    clientMouth.classList.toggle('mouth-talk', active && !readingExamMode && currentBeat === 0);
+    cpaMouth.classList.toggle('mouth-talk', active && (readingExamMode || currentBeat >= 1));
+  }
+
+  function highlightActiveSentence(sIdx) {
+    const spans = narrationText.querySelectorAll('.sent');
+    spans.forEach((sp, i) => sp.classList.toggle('active-sent', i === sIdx));
+  }
+
+  function renderNarrationSentences(beatObj) {
+    narrationText.innerHTML = '';
+    beatObj.sentences.forEach((sent, idx) => {
+      const span = document.createElement('span');
+      span.className = 'sent';
+      span.dataset.s = String(idx);
+      span.textContent = sent + (idx < beatObj.sentences.length - 1 ? ' ' : '');
+      // Tapping any sentence immediately reads from that exact sentence!
+      span.addEventListener('click', () => {
+        isAutoPlaying = false;
+        updatePlayUI();
+        speakFromCurrentBeat(idx);
+      });
+      narrationText.appendChild(span);
+    });
+    conceptBox.innerHTML = beatObj.concept;
+  }
+
+  function setBeat(beatIdx, { triggeredByVoiceFlow = false } = {}) {
+    const scene = SCENES[currentScene];
+    currentBeat = Math.max(0, Math.min(scene.beats.length - 1, beatIdx));
+    currentSentenceIndex = -1;
+
+    beatTabs.forEach((t, i) => t.classList.toggle('active', i === currentBeat));
+    beatHint.textContent = `שלב ${currentBeat + 1} מתוך ${scene.beats.length}`;
+    timePill.textContent = `שלב ${currentBeat + 1}/${scene.beats.length}`;
+
+    // Stage dialogue choreography:
+    // Beat 0: Client poses real-world question/scenario
+    // Beat 1: CPA answers with the standard's rule
+    // Beat 2: Both settle cleanly so stage visual is unobstructed
+    bubbleClient.classList.toggle('visible', currentBeat === 0);
+    bubbleCPA.classList.toggle('visible', currentBeat === 1);
+
+    propStage.innerHTML = scene.propHtml(currentBeat);
+    renderNarrationSentences(scene.beats[currentBeat]);
+    setCharacterExpressions(scene.expressions.cpa, scene.expressions.client);
+
+    if (!triggeredByVoiceFlow && !voiceMode) {
+      const pct = ((currentBeat + 0.35) / scene.beats.length) * 100;
+      segFills[currentScene].fill.style.width = `${pct}%`;
+    }
+  }
+
+  function updateAudioUI() {
+    const active = voiceMode || isSpeakingNow;
+    readAloudBtn.classList.toggle('speaking', active);
+    readAloudBtn.setAttribute('aria-pressed', String(active));
+    readAloudText.textContent = active ? 'עצור הקראה' : 'הקרא סצנה בקול';
+
+    topVoiceBtn.classList.toggle('active', active);
+    topVoiceBtn.setAttribute('aria-pressed', String(active));
+    topVoiceLabel.textContent = active ? 'מקריא' : 'קריינות';
+
+    eqBars.classList.toggle('live', isSpeakingNow);
+    filmDot.classList.toggle('playing', isSpeakingNow || isAutoPlaying);
+
+    if (!active) {
+      audioStatus.textContent = "קריינות מלאה · לחץ להקראה או על כל משפט";
+    }
+    speedLabel.textContent = SPEEDS[speedIndex].label;
+  }
+
+  function updatePlayUI() {
+    filmDot.classList.toggle('playing', isSpeakingNow || isAutoPlaying);
+    if (isAutoPlaying || voiceMode) {
+      playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/>';
+      playBtn.setAttribute('aria-label', 'השהה');
+    } else {
+      playIcon.innerHTML = '<polygon points="7 4 20 12 7 20 7 4"/>';
+      playBtn.setAttribute('aria-label', 'הפעל מעבר אוטומטי רגוע');
+    }
+    updateCharacterTalking();
+  }
+
+  function renderScene(index) {
+    const scene = SCENES[index];
+    const t = THEMES[scene.theme];
+
+    root.style.setProperty('--active-accent', t.accent);
+    root.style.setProperty('--active-soft', t.soft);
+    root.style.setProperty('--active-border', t.border);
+
+    sceneCounter.textContent = `${index + 1} / ${SCENES.length} ▾`;
+    actChips.forEach((chip, i) => chip.classList.toggle('active', i === scene.act));
+
+    segFills.forEach((item, i) => {
+      item.btn.classList.toggle('done', i < index);
+      item.btn.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      item.fill.style.width = i < index ? '100%' : '0%';
+    });
+
+    Array.from(mapList.children).forEach((el, i) => el.classList.toggle('current', i === index));
+
+    stdMain.textContent = scene.stdMain;
+    stdSub.textContent = scene.stdSub;
+    svgSceneAccent.innerHTML = scene.svgAccent;
+    bubbleClientText.textContent = scene.clientLine;
+    bubbleCPAText.textContent = scene.cpaLine;
+
+    sceneActLabel.textContent = scene.actLabel;
+    sceneTitle.textContent = scene.title;
+    examRef.textContent = scene.examRef;
+    examBody.innerHTML = scene.examHtml;
+
+    const isLast = index === SCENES.length - 1;
+    recapStrip.hidden = !isLast;
+    if (chapterEndCta) chapterEndCta.hidden = !isLast;
+    prevBtn.disabled = index === 0;
+    nextBtnLabel.textContent = isLast ? 'המשך לפרק 2' : 'הסצנה הבאה';
+    nextBtnArrow.textContent = '←';
+
+    setBeat(0, { triggeredByVoiceFlow: voiceMode });
+    document.getElementById('filmBody').scrollTop = 0;
+  }
+
+  function goToScene(index, { autoSpeakIfVoice = false, keepSilentAuto = false } = {}) {
+    if (index < 0) index = 0;
+    if (index >= SCENES.length) index = 0;
+
+    const wasVoice = voiceMode;
+    clearSilentTimers();
+    if (!autoSpeakIfVoice || !wasVoice) {
+      stopSpeech(true);
+    } else {
+      // Stop current utterance cleanly without turning off voiceMode
+      stopSpeech(false);
+    }
+
+    currentScene = index;
+    renderScene(currentScene);
+
+    if (autoSpeakIfVoice && wasVoice) {
+      // Synchronously start speaking the new scene inside the click/tap stack!
+      speakFromCurrentBeat(0);
+    } else if (keepSilentAuto && isAutoPlaying) {
+      startSilentBeatTimer();
+    } else {
+      isAutoPlaying = false;
+    }
+    updateAudioUI();
+    updatePlayUI();
+  }
+
+  /* =========================================================================
+     CONTROLS & MOBILE-FRIENDLY EVENT HANDLERS
+     ========================================================================= */
+  function toggleVoiceNarration() {
+    if (voiceMode || isSpeakingNow) {
+      stopSpeech(true);
+      updatePlayUI();
+    } else {
+      isAutoPlaying = false;
+      clearSilentTimers();
+      // Synchronously trigger Web Speech inside this user click handler!
+      speakFromCurrentBeat(0);
+      updatePlayUI();
+    }
+  }
+
+  readAloudBtn.addEventListener('click', toggleVoiceNarration);
+  topVoiceBtn.addEventListener('click', toggleVoiceNarration);
+
+  examSpeakBtn.addEventListener('click', () => {
+    isAutoPlaying = false;
+    clearSilentTimers();
+    if (readingExamMode && isSpeakingNow) {
+      stopSpeech(true);
+    } else {
+      voiceMode = false; // Just read exam point unless already in full voice flow
+      speakExamPoint({ continueToNextScene: false });
+    }
+    updatePlayUI();
+  });
+
+  speedBtn.addEventListener('click', () => {
+    speedIndex = (speedIndex + 1) % SPEEDS.length;
+    speedLabel.textContent = SPEEDS[speedIndex].label;
+    // If currently speaking, restart cleanly from the current sentence at the new speed!
+    if (isSpeakingNow) {
+      if (readingExamMode) {
+        speakExamPoint({ continueToNextScene: voiceMode });
+      } else {
+        const resumeIdx = Math.max(0, currentSentenceIndex);
+        speakFromCurrentBeat(resumeIdx);
+      }
+    }
+  });
+
+  beatTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetBeat = Number(tab.dataset.beat || 0);
+      const wasVoice = voiceMode;
+      clearSilentTimers();
+      if (wasVoice) {
+        stopSpeech(false);
+        setBeat(targetBeat, { triggeredByVoiceFlow: true });
+        speakFromCurrentBeat(0);
+      } else {
+        stopSpeech(true);
+        setBeat(targetBeat);
+        if (isAutoPlaying) startSilentBeatTimer();
+      }
+    });
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (currentScene === SCENES.length - 1) {
+      stopSpeech(true);
+      window.location.href = 'chapter2.html';
+    } else {
+      goToScene(currentScene + 1, { autoSpeakIfVoice: true });
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (currentScene > 0) {
+      goToScene(currentScene - 1, { autoSpeakIfVoice: true });
+    }
+  });
+
+  // Play/Pause button: if voice is active, pauses/stops voice; otherwise toggles calm silent auto-play
+  playBtn.addEventListener('click', () => {
+    if (voiceMode || isSpeakingNow) {
+      stopSpeech(true);
+      isAutoPlaying = false;
+      updatePlayUI();
+      return;
+    }
+    isAutoPlaying = !isAutoPlaying;
+    if (isAutoPlaying) {
+      startSilentBeatTimer();
+    } else {
+      clearSilentTimers();
+    }
+    updatePlayUI();
+  });
+
+  // Tap stage to step beat smoothly
+  stageCard.addEventListener('click', () => {
+    const scene = SCENES[currentScene];
+    const nextB = (currentBeat + 1) % scene.beats.length;
+    const wasVoice = voiceMode;
+    clearSilentTimers();
+    if (wasVoice) {
+      stopSpeech(false);
+      setBeat(nextB, { triggeredByVoiceFlow: true });
+      speakFromCurrentBeat(0);
+    } else {
+      stopSpeech(true);
+      setBeat(nextB);
+      if (isAutoPlaying) startSilentBeatTimer();
+    }
+  });
+
+  // Act jump chips
+  actChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const target = Number(chip.dataset.jump || 0);
+      goToScene(target, { autoSpeakIfVoice: true });
+    });
+  });
+
+  // Chapter map drawer
+  sceneCounter.addEventListener('click', () => mapBackdrop.classList.add('open'));
+  mapClose.addEventListener('click', () => mapBackdrop.classList.remove('open'));
+  mapBackdrop.addEventListener('click', (e) => {
+    if (e.target === mapBackdrop) mapBackdrop.classList.remove('open');
+  });
+
+  // Touch swipe navigation on mobile (RTL-friendly, ignores taps on interactive buttons)
+  let touchStartX = 0;
+  let touchStartY = 0;
+  document.getElementById('filmShell').addEventListener('touchstart', (e) => {
+    if (!e.touches.length) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.getElementById('filmShell').addEventListener('touchend', (e) => {
+    if (!e.changedTouches.length || mapBackdrop.classList.contains('open')) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      if (dx > 0 && currentScene < SCENES.length - 1) {
+        goToScene(currentScene + 1, { autoSpeakIfVoice: true });
+      } else if (dx < 0 && currentScene > 0) {
+        goToScene(currentScene - 1, { autoSpeakIfVoice: true });
+      }
+    }
+  }, { passive: true });
+
+  // Keyboard shortcuts (RTL-aware)
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mapBackdrop.classList.contains('open')) {
+      mapBackdrop.classList.remove('open');
+      return;
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (currentScene < SCENES.length - 1) goToScene(currentScene + 1, { autoSpeakIfVoice: true });
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (currentScene > 0) goToScene(currentScene - 1, { autoSpeakIfVoice: true });
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      toggleVoiceNarration();
+    }
+  });
+
+  // Stop speech cleanly on page leave
+  window.addEventListener('pagehide', () => stopSpeech(true));
+  window.addEventListener('beforeunload', () => stopSpeech(true));
+
+  // Initial render (calmly ready on requested scene or Scene 1, Beat 1)
+  const initScene = Math.max(0, Math.min(SCENES.length - 1, Number(new URLSearchParams(location.search).get('scene') || 0) || 0));
+  renderScene(initScene);
+  updateAudioUI();
+  updatePlayUI();
+})();
+</script>
+</body>
+</html>
