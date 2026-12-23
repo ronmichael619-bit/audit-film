@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="אי תלות">
+<meta name="description" content="השוואת כללי אי התלות בין חברה ציבורית לחברה פרטית, סעיף מול סעיף">
+<link rel="apple-touch-icon" href="study-icon.png">
+<link rel="icon" href="study-icon.png">
+<title>אי תלות · סרט הביקורת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F5F1;
+    --bg-deep: #ECE9E1;
+    --surface: #FFFFFF;
+    --surface-glass: rgba(255, 255, 255, 0.82);
+    --ink: #141B2D;
+    --ink-soft: #455066;
+    --ink-muted: #727D94;
+    --hairline: rgba(20, 27, 45, 0.08);
+    --hairline-strong: rgba(20, 27, 45, 0.14);
+
+    /* Series standard palette (aligned with Chapters 1-8) */
+    --ch1: #2546D4;
+    --ch1-soft: #EEF2FF;
+    --ch1-border: rgba(37, 70, 212, 0.24);
+    --ch1-alt: #0F766E;
+    --ch1-plum: #5B3FD1;
+
+    --ch2: #B91C1C;
+    --ch2-soft: #FEF2F2;
+    --ch2-border: rgba(185, 28, 28, 0.22);
+    --ch2-sky: #0369A1;
+    --ch2-indigo: #4F46E5;
+
+    --ch3: #1E3A8A;
+    --ch3-soft: #EFF6FF;
+    --ch3-border: rgba(30, 58, 138, 0.24);
+
+    --ch4: #0F766E;
+    --ch4-soft: #ECFDF5;
+    --ch4-border: rgba(15, 118, 110, 0.24);
+
+    --ch5: #5B3FD1;
+    --ch5-soft: #F3F0FF;
+    --ch5-border: rgba(91, 63, 209, 0.24);
+
+    --ch6: #B45309;
+    --ch6-soft: #FFFBEB;
+    --ch6-border: rgba(180, 83, 9, 0.24);
+
+    --ch7: #0369A1;
+    --ch7-soft: #F0F9FF;
+    --ch7-border: rgba(3, 105, 161, 0.24);
+
+    --ch8: #9D174D;
+    --ch8-soft: #FDF2F8;
+    --ch8-border: rgba(157, 23, 77, 0.24);
+
+    --gold: #C86D17;
+    --gold-soft: #FFFBF2;
+    --gold-border: rgba(196, 122, 34, 0.28);
+
+    --radius-2xl: 30px;
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+
+    --shadow-hero: 0 28px 70px -24px rgba(20, 27, 45, 0.14), 0 4px 18px -6px rgba(20, 27, 45, 0.06);
+    --shadow-card: 0 18px 42px -20px rgba(20, 27, 45, 0.12), 0 2px 6px rgba(20, 27, 45, 0.04);
+    --shadow-hover: 0 28px 56px -22px rgba(20, 27, 45, 0.18), 0 4px 12px rgba(20, 27, 45, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(900px 560px at 88% -8%, rgba(37, 70, 212, 0.09), transparent 62%),
+      radial-gradient(760px 500px at 8% 18%, rgba(15, 118, 110, 0.08), transparent 60%),
+      radial-gradient(840px 520px at 50% 102%, rgba(91, 63, 209, 0.07), transparent 64%);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle architectural paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(rgba(20, 27, 45, 0.045) 0.75px, transparent 0.75px);
+    background-size: 24px 24px;
+    opacity: 0.45;
+  }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    background: rgba(246, 245, 241, 0.8);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1A2B6D 0%, #2546D4 55%, #0F766E 100%);
+    box-shadow: 0 8px 18px -6px rgba(37, 70, 212, 0.42);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  .brand-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .brand-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .rate-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    color: #8C4A08;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rate-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200, 109, 23, 0.18);
+  }
+
+  .nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--hairline-strong);
+  }
+
+  .nav-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .nav-pill:hover {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  /* Main Container */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 28px 20px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 251, 248, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-hero), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-2xl);
+    padding: 36px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid var(--hairline);
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: -180px;
+    left: -120px;
+    background: radial-gradient(circle, rgba(37, 70, 212, 0.12) 0%, rgba(15, 118, 110, 0.06) 45%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--ch1-soft);
+    border: 1px solid var(--ch1-border);
+    color: var(--ch1);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ch1);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(37, 70, 212, 0.4); }
+    50% { transform: scale(1.18); opacity: 0.85; box-shadow: 0 0 0 6px rgba(37, 70, 212, 0); }
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: clamp(32px, 4.4vw, 48px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .hero-title span {
+    display: block;
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 600;
+    margin-top: 8px;
+    background: linear-gradient(95deg, #2546D4 0%, #0F766E 55%, #5B3FD1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.015em;
+  }
+
+  .hero-lead {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.68;
+    color: var(--ink-soft);
+    max-width: 56ch;
+  }
+
+  .hero-lead strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #182342 0%, #2546D4 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 14px 30px -12px rgba(37, 70, 212, 0.55);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 36px -12px rgba(37, 70, 212, 0.62);
+    filter: brightness(1.05);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline-strong);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(20, 27, 45, 0.26);
+    background: #FAF9F6;
+    transform: translateY(-1px);
+  }
+
+  /* Hero Visual Stage */
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    border-radius: 22px;
+    background: linear-gradient(155deg, #F8FAFF 0%, #F4F2EC 58%, #F2FBF8 100%);
+    border: 1px solid var(--hairline);
+    padding: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .arc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .arc-tag {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .arc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .arc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--hairline);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .arc-item:hover {
+    transform: translateX(-4px);
+    border-color: var(--item-border, var(--ch1-border));
+    box-shadow: 0 10px 22px -14px rgba(20, 27, 45, 0.22);
+  }
+
+  .arc-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    background: var(--item-soft);
+    color: var(--item-color);
+    border: 1px solid var(--item-border);
+  }
+
+  .arc-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .arc-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .arc-stds {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .arc-arrow {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .arc-item:hover .arc-arrow {
+    transform: translateX(-3px);
+    color: var(--item-color);
+  }
+
+  /* Metrics Ribbon */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .metric-card {
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 6px 18px -12px rgba(20, 27, 45, 0.1);
+  }
+
+  .metric-val {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .metric-val.accent {
+    color: var(--gold);
+  }
+
+  .metric-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  /* Section Header */
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: -14px;
+  }
+
+  .section-kicker {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .section-note {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  /* Chapters Grid */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .chapter-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+
+  .chapter-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--card-border);
+  }
+
+  .chapter-poster {
+    position: relative;
+    height: 158px;
+    padding: 18px 20px;
+    background: var(--poster-bg);
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .poster-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .poster-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ep-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--card-border);
+    color: var(--card-accent);
+    font-size: 12px;
+    font-weight: 800;
+    backdrop-filter: blur(8px);
+  }
+
+  .ep-scenes-pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(20, 27, 45, 0.06);
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .poster-watermark {
+    position: absolute;
+    left: 18px;
+    bottom: -14px;
+    font-size: 92px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--card-accent);
+    opacity: 0.1;
+    user-select: none;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .poster-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .std-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(20, 27, 45, 0.09);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    transition: all 0.18s ease;
+  }
+
+  .std-chip b {
+    color: var(--chip-color, var(--card-accent));
+    font-weight: 800;
+  }
+
+  .std-chip:hover {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+
+  .std-chip:hover b {
+    color: #93C5FD;
+  }
+
+  .chapter-body {
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .chapter-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .chapter-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+
+  .chapter-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: #F6F5F1;
+    border: 1px solid var(--hairline);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta-tag.speed {
+    background: var(--gold-soft);
+    border-color: var(--gold-border);
+    color: #8C4A08;
+    font-weight: 700;
+  }
+
+  /* Expandable Scene List */
+  .scene-details {
+    border-top: 1px solid var(--hairline);
+    padding-top: 12px;
+    margin-top: auto;
+  }
+
+  .scene-details summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    padding: 4px 2px;
+    user-select: none;
+    transition: color 0.18s ease;
+  }
+
+  .scene-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .scene-details summary:hover {
+    color: var(--card-accent);
+  }
+
+  .summary-chevron {
+    transition: transform 0.22s ease;
+    font-size: 12px;
+  }
+
+  .scene-details[open] .summary-chevron {
+    transform: rotate(180deg);
+  }
+
+  .scene-list {
+    margin: 10px 0 2px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  .scene-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.4;
+    background: #FAF9F6;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+  }
+
+  .scene-link:hover {
+    background: var(--card-soft);
+    border-color: var(--card-border);
+    color: var(--ink);
+  }
+
+  .scene-idx {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--card-accent);
+    font-variant-numeric: tabular-nums;
+    min-width: 18px;
+  }
+
+  .chapter-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: var(--card-accent);
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 12px 24px -12px var(--card-accent);
+    transition: filter 0.2s ease, transform 0.2s ease;
+    margin-top: 6px;
+  }
+
+  .chapter-cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .chapter-cta span.cta-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 14px;
+    transition: transform 0.2s ease;
+  }
+
+  .chapter-cta:hover span.cta-arrow {
+    transform: translateX(-3px);
+  }
+
+  /* Quick Standards Index */
+  .standards-panel {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xl);
+    padding: 24px 26px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .standards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .std-index-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 13px;
+    background: #FAF9F6;
+    border: 1px solid var(--hairline);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .std-index-pill:hover {
+    background: var(--pill-soft);
+    border-color: var(--pill-border);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -12px rgba(20, 27, 45, 0.25);
+  }
+
+  .std-num {
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--pill-color);
+  }
+
+  .std-ch-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--hairline);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--hairline);
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--ink-muted);
+    font-size: 13px;
+  }
+
+  .footer-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kbd-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--hairline);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 26px;
+    }
+    .chapters-grid {
+      grid-template-columns: 1fr;
+    }
+    .metrics-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .topbar-inner {
+      padding: 10px 14px;
+    }
+    .nav-pills {
+      display: none;
+    }
+    .page {
+      padding: 18px 14px 48px;
+      gap: 24px;
+    }
+    .hero {
+      padding: 22px 18px;
+      border-radius: 24px;
+    }
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .btn-primary, .btn-secondary {
+      width: 100%;
+    }
+    .standards-panel {
+      padding: 18px 16px;
+    }
+  }
+
+  /* ===== Study pages (additions on top of the site styles) ===== */
+  :root{ --page-accent:#2546D4; --page-soft:#EEF2FF; --page-border:rgba(37,70,212,.24); }
+  html{ -webkit-text-size-adjust:100%; scroll-padding-top:124px; }
+  .topbar{ padding-top:env(safe-area-inset-top); }
+  .page{ max-width:980px; padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
+  .s-hero{ position:relative; background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(252,251,248,.9)); box-shadow:var(--shadow-hero); border:1px solid var(--hairline); border-radius:var(--radius-2xl); padding:34px 36px 30px; overflow:hidden; display:flex; flex-direction:column; gap:16px; }
+  .s-hero .kicker-pill{ background:var(--page-soft); border-color:var(--page-border); color:var(--page-accent); }
+  .s-hero h1{ margin:0; font-size:clamp(29px,4.4vw,44px); font-weight:900; line-height:1.12; letter-spacing:-.03em; }
+  .s-hero p{ margin:0; font-size:16px; line-height:1.68; color:var(--ink-soft); max-width:62ch; }
+  .s-hero .hero-glow{ background:radial-gradient(circle,var(--page-border) 0%,transparent 68%); opacity:.6; }
+  .s-hero > *:not(.hero-glow){ position:relative; z-index:1; }
+  .s-stats{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:6px; }
+  .s-stat{ background:#fff; border:1px solid var(--hairline); border-radius:var(--radius-lg); padding:14px 16px; }
+  .s-stat b{ display:block; font-size:26px; font-weight:900; letter-spacing:-.03em; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--page-accent); }
+  .s-stat span{ font-size:12.5px; font-weight:600; color:var(--ink-muted); line-height:1.35; display:block; margin-top:4px; }
+  .toolbar{ position:sticky; top:calc(61px + env(safe-area-inset-top)); z-index:30; margin:0 -8px; padding:8px; border-radius:20px; background:rgba(246,245,241,.88); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); display:flex; flex-direction:column; gap:8px; }
+  .tool-row{ display:flex; gap:8px; align-items:center; }
+  .search{ flex:1; min-width:0; height:44px; border-radius:14px; border:1px solid var(--hairline-strong); background:#fff; padding:0 14px; font:500 16px 'Heebo',sans-serif; color:var(--ink); -webkit-appearance:none; appearance:none; }
+  .search:focus{ outline:none; border-color:var(--page-accent); box-shadow:0 0 0 3px var(--page-soft); }
+  .chips{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding:1px; }
+  .chips::-webkit-scrollbar{ display:none; }
+  .chip{ flex:none; min-height:38px; padding:0 14px; border-radius:999px; border:1px solid var(--hairline-strong); background:#fff; color:var(--ink-soft); font:700 13.5px 'Heebo',sans-serif; cursor:pointer; transition:background .18s,color .18s,border-color .18s; }
+  .chip[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:#fff; }
+  .chip.drill[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); }
+  .chip:focus-visible,.fold > summary:focus-visible,.dlink:focus-visible,.btn-reveal:focus-visible{ outline:3px solid var(--page-border); outline-offset:2px; }
+  .group{ display:flex; flex-direction:column; gap:12px; }
+  .group-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:0 4px; }
+  .group-head h2{ margin:0; font-size:clamp(21px,2.6vw,26px); font-weight:800; letter-spacing:-.02em; }
+  .group-head span{ font-size:13.5px; color:var(--ink-muted); font-weight:500; }
+  .fold{ background:var(--surface); border:1px solid var(--hairline); border-radius:22px; box-shadow:0 10px 26px -20px rgba(20,27,45,.22); overflow:hidden; }
+  .fold[open]{ border-color:var(--page-border); box-shadow:var(--shadow-card); }
+  .fold > summary{ list-style:none; cursor:pointer; padding:17px 20px; display:flex; align-items:center; gap:14px; user-select:none; -webkit-user-select:none; }
+  .fold > summary::-webkit-details-marker{ display:none; }
+  .fold-t{ flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; }
+  .fold-t h3{ margin:0; font-size:17.5px; font-weight:800; line-height:1.3; letter-spacing:-.01em; }
+  .fold-t p{ margin:0; font-size:14px; line-height:1.5; color:var(--ink-soft); }
+  .chev{ flex:none; width:30px; height:30px; border-radius:10px; background:#F6F5F1; border:1px solid var(--hairline); display:grid; place-items:center; transition:transform .22s; color:var(--ink-soft); }
+  .fold[open] > summary .chev{ transform:rotate(180deg); background:var(--page-soft); color:var(--page-accent); }
+  .fold-b{ padding:2px 20px 20px; display:flex; flex-direction:column; gap:16px; }
+  .freq{ display:inline-flex; align-items:center; gap:6px; align-self:flex-start; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background:#F6F5F1; border:1px solid var(--hairline); color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+  .freq.hi{ background:#FEF2F2; border-color:rgba(185,28,28,.22); color:#B91C1C; }
+  .freq.mid{ background:var(--gold-soft); border-color:var(--gold-border); color:#8C4A08; }
+  .freq.none{ color:var(--ink-muted); }
+  .pts{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+  .pts li{ display:grid; grid-template-columns:92px minmax(0,1fr); gap:14px; padding:11px 0; border-top:1px solid var(--hairline); font-size:15.5px; line-height:1.62; }
+  .pts li:first-child{ border-top:0; }
+  .sec{ font-size:12.5px; font-weight:800; color:var(--page-accent); padding-top:3px; line-height:1.4; font-variant-numeric:tabular-nums; }
+  .pts b, .cell b, .sol b{ font-weight:700; }
+  .box{ border-radius:16px; padding:13px 16px; font-size:14.5px; line-height:1.62; background:#FAF9F6; border:1px solid var(--hairline); color:var(--ink-soft); }
+  .box strong{ color:var(--ink); }
+  .box.ask{ background:var(--page-soft); border-color:var(--page-border); }
+  .box.warn{ background:var(--gold-soft); border-color:var(--gold-border); color:#6B3A08; }
+  .box.warn strong{ color:#6B3A08; }
+  .links{ display:flex; flex-wrap:wrap; gap:8px; }
+  .dlink{ display:inline-flex; align-items:center; gap:7px; min-height:40px; padding:0 14px; border-radius:13px; background:#fff; border:1px solid var(--hairline-strong); color:var(--ink); font-size:13.5px; font-weight:700; text-decoration:none; }
+  .dlink:hover{ border-color:var(--page-accent); color:var(--page-accent); }
+  .dlink svg{ flex:none; }
+  .drill-on .k{ background:var(--gold-soft); border-radius:7px; box-shadow:inset 0 0 0 1px var(--gold-border); color:transparent; cursor:pointer; padding:0 4px; }
+  .drill-on .k.shown{ color:#8C4A08; }
+  .empty{ display:none; text-align:center; padding:36px 16px; color:var(--ink-muted); font-weight:600; }
+  .hide{ display:none !important; }
+  @media (max-width:760px){
+    .page{ padding:16px 12px calc(56px + env(safe-area-inset-bottom)); gap:20px; }
+    .s-hero{ padding:22px 18px 18px; border-radius:24px; gap:13px; }
+    .s-hero p{ font-size:15.5px; }
+    .s-stats{ gap:8px; }
+    .s-stat{ padding:11px 12px; border-radius:15px; }
+    .s-stat b{ font-size:22px; } .s-stat span{ font-size:11.5px; }
+    .rate-badge{ display:none; }
+    .toolbar{ margin:0 -4px; padding:8px 4px; top:calc(57px + env(safe-area-inset-top)); }
+    .fold > summary{ padding:15px 16px; gap:10px; }
+    .fold-b{ padding:0 16px 16px; }
+    .pts li{ grid-template-columns:1fr; gap:2px; padding:11px 0; }
+    .sec{ padding-top:0; }
+  }
+  @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  @media print{ .topbar,.toolbar,.links{ display:none; } }
+
+  @media (min-width:1180px){
+    .topbar.study{ display:none; }
+    .toolbar{ top:8px; }
+    html{ scroll-padding-top:72px; }
+  }
+
+  :root{ --page-accent:#5B3FD1; --page-soft:#F3F0FF; --page-border:rgba(91,63,209,.24); }
+
+  .badges{ display:flex; flex-wrap:wrap; gap:6px; }
+  .freq.ok{ background:#ECFDF5; border-color:rgba(15,118,110,.24); color:#0F766E; }
+  .cmp{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .cell{ border-radius:18px; padding:15px 16px; border:1px solid var(--hairline); background:#fff; }
+  .cell h4{ margin:0 0 10px; font-size:13.5px; font-weight:800; display:inline-block; padding:4px 11px; border-radius:999px; }
+  .cell.pub{ background:#FDFCFF; border-color:rgba(91,63,209,.2); } .cell.pub h4{ background:#F3F0FF; color:#5B3FD1; } .cell.pub .sec{ color:#5B3FD1; }
+  .cell.prv{ background:#FBFEFD; border-color:rgba(15,118,110,.2); } .cell.prv h4{ background:#ECFDF5; color:#0F766E; } .cell.prv .sec{ color:#0F766E; }
+  .src + .src{ margin-top:12px; padding-top:12px; border-top:1px solid var(--hairline); }
+  .src p{ margin:3px 0 0; font-size:15px; line-height:1.62; } .src.mute p{ color:var(--ink-muted); font-size:14px; }
+  .quick{ background:var(--surface); border:1px solid var(--hairline); border-radius:22px; box-shadow:0 10px 26px -20px rgba(20,27,45,.22); overflow:hidden; }
+  .quick table{ width:100%; border-collapse:collapse; font-size:15px; font-variant-numeric:tabular-nums; }
+  .quick th,.quick td{ text-align:right; padding:12px 16px; border-top:1px solid var(--hairline); line-height:1.4; vertical-align:top; }
+  .quick thead th{ border-top:0; font-size:13px; font-weight:800; background:#FAF9F6; }
+  .quick thead th:nth-child(2),.quick td:nth-child(2){ color:#5B3FD1; font-weight:700; } .quick thead th:nth-child(3),.quick td:nth-child(3){ color:#0F766E; font-weight:700; }
+  .quick tbody th{ font-weight:600; color:var(--ink-soft); width:36%; }
+  @media (max-width:760px){ .cmp{ grid-template-columns:1fr; } .quick table{ font-size:14px; } .quick th,.quick td{ padding:10px 11px; } }
+</style>
+</head>
+<body>
+  <header class="topbar study">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" aria-label="סרט הביקורת · דף הבית">
+        <span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 4 20 12 7 20 7 4" fill="#FFFFFF"/></svg></span>
+        <span class="brand-copy"><span class="brand-name">סרט הביקורת</span><span class="brand-sub">אי תלות</span></span>
+      </a>
+    </div>
+  </header>
+  <main class="page">
+<section class="s-hero"><div class="hero-glow" aria-hidden="true"></div>
+<div class="kicker-row"><span class="kicker-pill">סעיף מול סעיף</span></div>
+<h1>אי תלות: ציבורית מול פרטית</h1>
+<p>כל המצבים שמופיעים בשתי החברות, זה ליד זה, ואחריהם מה שקיים רק באחת. הנושא הופיע בכל אחד מ-12 מבחני המועצה שבדקתי, בדרך כלל כרשימת מצבים שצריך להכריע בה ולנמק.</p>
+<div class="s-stats"><div class="s-stat"><b>34</b><span>מצבים משותפים</span></div><div class="s-stat"><b>10</b><span>רק בציבורית</span></div><div class="s-stat"><b>6</b><span>הקלות רק בפרטית</span></div></div>
+</section>
+<section class="group"><div class="group-head"><h2>המספרים בטבלה אחת</h2><span>ההבדלים שהכי קל לבלבל</span></div>
+<div class="quick"><table><thead><tr><th></th><th>ציבורית</th><th>פרטית</th></tr></thead><tbody><tr><th scope="row">הכנסות מלקוח</th><td>עד 15%</td><td>עד 25%</td></tr><tr><th scope="row">אותו כלל, משרד חדש (3 שנים)</th><td>עד 25%</td><td>עד 33%</td></tr><tr><th scope="row">הכנסות מביקורת</th><td>לפחות חצי</td><td>גילוי, אם האחרות מעל שליש</td></tr><tr><th scope="row">צינון לעובד לשעבר</th><td>שנתיים</td><td>שנה לפני תקופת הביקורת</td></tr><tr><th scope="row">החזקה של רואה החשבון</th><td>0%</td><td>0%</td></tr><tr><th scope="row">החזקה של בן משפחה</th><td>10%, או פחות אם מהותית</td><td>10%, אלא אם כולם הסכימו</td></tr><tr><th scope="row">חוב שכר טרחה</th><td>כל חוב</td><td>חוב משמעותי</td></tr><tr><th scope="row">הנהלת חשבונות</th><td>אסור לכל המשרד</td><td>אסור רק לצוות הביקורת</td></tr></tbody></table></div></section>
+<details class="fold" id="how"><summary><span class="fold-t"><h3>לפני הסעיפים: איך עונים, ומי זה מי</h3><p>שלד לתשובה והגדרות</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b">
+<ul class="pts"><li><span class="sec">צעד 1</span><span>איזו חברה? <b class="k">תאגיד מדווח נחשב ציבורית</b> גם אם מניותיו לא נסחרות. חל"צ אינה חברה פרטית לעניין התקנות.</span></li>
+<li><span class="sec">צעד 2</span><span>בציבורית בודקים <b class="k">שני מקורות</b>, ומספיק שאחד מהם נפגע. בפרטית רק את התקנות.</span></li>
+<li><span class="sec">צעד 3</span><span>מי האדם? <b class="k">רואה החשבון המטפל</b> הוא האחראי על התיק וצוות הביקורת. רואה החשבון המבקר הוא כל המשרד ושותפיו.</span></li>
+<li><span class="sec">צעד 4</span><span>מסקנה: יש <b class="k">חזקה</b> או אין, אפשר לסתור או לא (תקנה 12), ומה עושים: מפסיקים, נותנים גילוי או לא מקבלים את התיק.</span></li>
+<li><span class="sec">קרוב</span><span>בתקנות: בן משפחה ש<b class="k">גר איתו</b>, מי שיש ביניהם <b class="k">תלות בפרנסה</b>, ותאגיד או נאמן שלהם. בהחלטה: כל מי שגר איתו, לא רק משפחה.</span></li>
+<li><span class="sec">בן משפחה</span><span>בתקנות: צאצא, בן זוג, אח, הורה ובני זוגם. בהחלטה גם <b class="k">סבים והורי בן הזוג</b>.</span></li>
+<li><span class="sec">דרגות</span><span>ראשונה: <b class="k">צאצא, אח, בן זוג, הורה</b>. שנייה: <b class="k">בן זוג</b> של אחד מהם.</span></li>
+<li><span class="sec">לקוח</span><span>המבוקר <b class="k">וגם מי ששולט בו</b>. חברה מאוחדת היא מבוקר.</span></li>
+<li><span class="sec">8 עד 10, 14</span><span>חובה לנקוט <b class="k">אמצעים סבירים</b>. הפרה שאינה זוטי דברים היא התנהגות שאינה הולמת. מי שחשד ולא בירר <b class="k">נחשב כיודע</b>. התקנות מוסיפות על כל דין.</span></li></ul>
+<div class="links"><a class="dlink" href="https://drive.google.com/file/d/1oyNnHpuU7RF19WE1B4-YX00cf1bWXWIn/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקנות אי התלות 2008</span></a><a class="dlink" href="https://drive.google.com/file/d/1t4v015qBLoL14-PJ1oC8GM0i1EE5c56x/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>החלטת הרשות 1992</span></a><a class="dlink" href="https://drive.google.com/file/d/1XDUHXfmK69_OBjUrIlcMMhzKAWsklc7k/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>חוק החברות: 160 עד 167</span></a><a class="dlink" href="chapter7.html?scene=12"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: אי תלות</span></a></div></div></details>
+<div class="toolbar"><div class="tool-row"><input id="q" class="search" type="search" placeholder="חיפוש: מצב, אחוז או סעיף" aria-label="חיפוש"><button id="drill" class="chip drill" style="min-height:44px" aria-pressed="false">שינון</button></div>
+<div class="chips" role="group" aria-label="סינון"><button class="chip" data-f="all" aria-pressed="true">הכל</button><button class="chip" data-f="shared" aria-pressed="false">משותף</button><button class="chip" data-f="pub" aria-pressed="false">רק ציבורית</button><button class="chip" data-f="priv" aria-pressed="false">רק פרטית</button><button class="chip" data-f="seen" aria-pressed="false">חזר במבחנים</button><button class="chip" data-f="money" aria-pressed="false">כסף</button><button class="chip" data-f="family" aria-pressed="false">משפחה ועבודה</button><button class="chip" data-f="services" aria-pressed="false">שירותים</button><button class="chip" data-f="roles" aria-pressed="false">תפקידים</button><button class="chip" data-f="rules" aria-pressed="false">כללים</button></div></div>
+<section class="group"><div class="group-head"><h2>מופיע בשתיהן</h2><span>34 מצבים</span></div><details class="fold" id="hold" data-item data-tags="shared money"><summary><span class="fold-t"><h3>החזקה בניירות ערך של הלקוח</h3><p>רואה החשבון עצמו, קרובו או עובד בכיר</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(7)</span><p>אסור <b class="k">בשיעור כלשהו</b>. גם להיות בעל עניין בתאגיד שבשליטת הלקוח ולא אוחד. חריג: קרוב שהוא בעל עניין שם רק כי הוא דירקטור או מנכ"ל.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 1.1.1</span><p>אסור בכל שיעור, גם בחברה אם, בחברה בת ובחברה <b class="k">מסונפת</b>.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(7)</span><p>אותו כלל בדיוק. גם כאן <b class="k">בשיעור כלשהו</b>.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל בשיעור. בציבורית ההחלטה מרחיבה את רשימת החברות.</div></div></details>
+<details class="fold" id="famhold" data-item data-tags="shared family"><summary><span class="fold-t"><h3>החזקה של בן משפחה שאינו קרוב</h3><p>למשל אח או הורה שלא גרים איתו</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(8)</span><p>חזקת תלות מ-<b class="k">10%</b> ומעלה.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 1.1.2</span><p>אסור כשההחזקה <b class="k">מהותית למחזיק או לחברה</b>, גם מתחת ל-10%.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(8)</span><p>אותו סף של <b class="k">10%</b>, אבל הוא לא חל אם <b class="k">כל בעלי המניות הסכימו בכתב</b>.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> בפרטית יש פתח של הסכמה בכתב. בציבורית אין, ויש גם מבחן מהותיות. מ-5% נדרש גילוי בשתיהן: תקנה 4(א)(2)(א).</div></div></details>
+<details class="fold" id="income" data-item data-tags="shared money seen"><summary><span class="fold-t"><h3>ריכוז הכנסות מלקוח אחד</h3><p>כמה מההכנסות של המשרד מגיע מהלקוח</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(3)</span><p>מעל <b class="k">25%</b> מהכנסות המשרד. ב-3 השנים הראשונות של המשרד עד <b class="k">33%</b>.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 3.1</span><p>מעל <b class="k">15%</b> מהכנסות השנה <b class="k">הקודמת</b>, יחד עם מבוקרים קשורים. ב-3 השנים הראשונות עד <b class="k">25%</b>.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(3)</span><p>מעל <b class="k">25%</b>. ב-3 השנים הראשונות עד <b class="k">33%</b>.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> ציבורית: 15% בפועל. פרטית: 25%. בציבורית מסתכלים על השנה הקודמת ומצרפים חברות קשורות.</div></div></details>
+<details class="fold" id="conting" data-item data-tags="shared money seen"><summary><span class="fold-t"><h3>שכר מותנה</h3><p>שכר, בונוס או הטבה שתלויים בתוצאה</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(1)</span><p>אסור לקבל מהלקוח שכר שמותנה <b class="k">בתוצאות הטיפול או במצב הלקוח</b>. חריג צר: שכר מותנה מ<b class="k">בעל השליטה</b>, על שירות שלא קשור לביקורת, עד גובה הכנסות הביקורת.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 2.2</span><p>שכר מותנה, וגם שכר <b class="k">שאינו בכסף</b>, פוגע באי התלות.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(1)</span><p>אותו כלל בדיוק. כולל אותו חריג.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> בציבורית גם תשלום שלא בכסף אסור. לשתיהן מצטרף סעיף 166(א) לחוק החברות.</div></div></details>
+<details class="fold" id="debt" data-item data-tags="shared money"><summary><span class="fold-t"><h3>חוב שכר טרחה שלא שולם</h3><p>הלקוח חייב לרואה החשבון כסף</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(4)</span><p>חוב <b class="k">משמעותי</b> שעבר מועד פירעונו. לא חל כשהמבוקר בפירוק, בהקפאת הליכים או בכינוס.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 2.5</span><p><b class="k">כל חוב</b> שהגיע מועדו ולא נפרע, על ביקורת או על שירות אחר.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(4)</span><p>אותו כלל בדיוק. רק חוב <b class="k">משמעותי</b>.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> פרטית: רק חוב משמעותי. ציבורית: כל חוב.</div></div></details>
+<details class="fold" id="gifts" data-item data-tags="shared money seen"><summary><span class="fold-t"><h3>מתנות, אירוח ותוספות</h3><p>הטבות מהלקוח מעבר לשכר</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(2)</span><p>אסורים מתנות, אירוח או הטבה <b class="k">משמעותיים</b>.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 2.3</span><p>אסור תגמול מעבר למה שנקבע מראש, <b class="k">בלי שהיקף הביקורת הורחב</b>.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(2)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> בציבורית גם בונוס כספי על אותה עבודה פוגע באי התלות.</div></div></details>
+<details class="fold" id="biz" data-item data-tags="shared money seen"><summary><span class="fold-t"><h3>קשר עסקי או כלכלי</h3><p>שותפות, השכרה, ספק ולקוח</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(6)</span><p>קשר <b class="k">מהותי</b> עם הלקוח, עם נושאי משרה או עם עובדים בכירים, בתקופת הביקורת, <b class="k">בשנה שלפניה</b>, או שידוע שיתחיל. חריג: עסקה שגרתית בתנאי שוק שאינה מהותית ללקוח ומיועדת לציבור.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 1.4.1, 1.4.2</span><p><b class="k">כל קשר עסקי</b> עם המבוקר, האם או הבת, חוץ מקנייה שגרתית בסכום לא מהותי. מול בעל שליטה או נושא משרה: רק אם מהותי <b class="k">לאחד הצדדים</b>.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(6)</span><p>אותו כלל בדיוק. הקשר צריך להיות <b class="k">מהותי</b>.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> בציבורית קשר עם החברה עצמה פוסל גם בלי מהותיות.</div></div></details>
+<details class="fold" id="loan" data-item data-tags="shared money"><summary><span class="fold-t"><h3>הלוואות וערבויות</h3><p>בין רואה החשבון ללקוח, בשני הכיוונים</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(6)</span><p>הלוואה מהלקוח או אליו היא <b class="k">קשר עסקי</b>. חריג: הלוואה מ<b class="k">בנק</b>, בתנאי שוק, במהלך העסקים הרגיל, ולא מהותית לבנק.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 1.6.1, 1.6.2</span><p>הלוואה או ערבות אסורות בשני הכיוונים, גם מול חברות קשורות ונושאי משרה. חריג: מי ש<b class="k">לא עוסק בפועל בביקורת</b>, ומהמלווה שזה עיסוקו, בתנאים רגילים.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(6)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> בציבורית חבר צוות הביקורת לא נהנה מהחריג, גם בתנאי שוק. ההחלטה מזכירה במפורש גם ערבות.</div></div></details>
+<details class="fold" id="exemp" data-item data-tags="shared people seen"><summary><span class="fold-t"><h3>עבד אצל הלקוח בעבר</h3><p>עובד לשעבר שהצטרף למשרד</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(10)</span><p>חזקה לגבי מי ש<b class="k">מעורב בביקורת</b> ועבד אצל הלקוח בתקופת הביקורת או <b class="k">בשנה שלפניה</b>.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 1.3</span><p>מי שעוסק בפועל בביקורת והיה עובד או נושא משרה: צינון של <b class="k">שנתיים</b> מיום הסיום.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(10)</span><p><b class="k">שנה</b> לפני תקופת הביקורת.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> פרטית: שנה לפני תקופת הביקורת. ציבורית: שנתיים מיום שעזב.</div></div></details>
+<details class="fold" id="emp" data-item data-tags="shared family seen"><summary><span class="fold-t"><h3>עובד אצל הלקוח היום</h3><p>איש משרד או בן משפחה שמועסקים בלקוח</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(11)</span><p>אסור לכל אדם במשרד, וגם ל<b class="k">בן משפחה או קרוב של רואה החשבון המטפל</b>, לעבוד בלקוח דרך קבע.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 1.2.1, 1.2.3, 6.2</span><p>המבקר לא עובד בחברה או אצל בעל עניין. קרוב לא יהיה <b class="k">עובד בכיר</b>. ולמי שמבקר בפועל: גם לא בן משפחה ש<b class="k">שולט ישירות על נתונים</b> מהותיים לדוחות.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(11)</span><p>אותו איסור, חוץ מבן משפחה מ<b class="k">דרגה שנייה</b> שאינו קרוב, אם <b class="k">כל בעלי המניות הסכימו בכתב</b>.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> ההקלה לדרגה שנייה קיימת רק בפרטית, ומחייבת גם גילוי.</div></div></details>
+<details class="fold" id="officer" data-item data-tags="shared family seen"><summary><span class="fold-t"><h3>נושא משרה אצל הלקוח</h3><p>דירקטור, מנכ"ל, סמנכ"ל</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(12)</span><p>לא יכהן כנושא משרה: איש המשרד, <b class="k">קרוב או בן משפחה</b> של רואה החשבון המבקר.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 1.2.1, 1.2.2, 6.1</span><p>גם בחברה אם או בת, גם מי שהוא <b class="k">שותף של נושא משרה</b>, וגם קרוב או בן משפחה של נושא משרה.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(12)(א), (ב)</span><p>אותו איסור, עם שתי הקלות ב<b class="k">הסכמה בכתב של כל בעלי המניות</b>: בן משפחה לא קרוב של רואה חשבון <b class="k">שאינו המטפל</b>, או <b class="k">דרגה שנייה</b> לא קרוב של המטפל.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אח שהוא סמנכ"ל: בציבורית פסול. בפרטית תלוי מי המטפל, באיזו דרגה, ובהסכמה.</div></div></details>
+<details class="fold" id="decide" data-item data-tags="shared roles"><summary><span class="fold-t"><h3>קבלת החלטות ניהוליות</h3><p>מותר לייעץ, אסור לנהל</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(14)</span><p>אסור לאיש המשרד, לקרוב ולבן משפחה מ<b class="k">דרגה ראשונה</b> להשתתף בהחלטות ניהוליות.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 4.1</span><p>אסור ששירות נלווה יהיה <b class="k">בפועל או במראית</b> השתתפות בניהול.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(14)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> בציבורית מספיקה גם מראית עין.</div></div></details>
+<details class="fold" id="books" data-item data-tags="shared services seen"><summary><span class="fold-t"><h3>הנהלת חשבונות</h3><p>מי רושם את מה שמבקרים</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 3(12)</span><p><b class="k">אסור לכל המשרד</b>.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 4.2</span><p>דוגמה מפורשת לשירות שהמבקר עלול <b class="k">לבקר בעצמו</b>.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 3(13)</span><p>אסור רק ל<b class="k">רואה החשבון המטפל ולצוות</b>. עובד אחר במשרד מותר.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> ההבדל הכי חשוב בעמוד. בפרטית מותר מחוץ לצוות, ונותנים גילוי לפי 4(א)(1)(א). עמותה או חל"צ מ-5 מיליון שקלים: כמו ציבורית.</div></div></details>
+<details class="fold" id="intaudit" data-item data-tags="shared roles"><summary><span class="fold-t"><h3>מבקר פנימי</h3><p>של אותו לקוח</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 3(7)</span><p>איש המשרד לא יהיה <b class="k">מבקר פנימי</b> של הלקוח ולא יעבוד מטעמו.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 4.3</span><p>אסור.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 3(7)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל. בציבורית גם סעיף 146(ב) לחוק החברות אוסר.</div></div></details>
+<details class="fold" id="tax" data-item data-tags="shared services seen"><summary><span class="fold-t"><h3>חוות דעת לצורכי מס</h3><p>מתי היא לא יוצרת תלות</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(א)(2)</span><p>מותר רק אם מתקיימים <b class="k">שני התנאים</b>: לא נעשתה בידי המטפל, <b class="k">וגם</b> אינה בסיס לנתונים בדוח.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 4.2</span><p>נבחן לפי השאלה אם המבקר יבקר את <b class="k">עבודתו שלו</b>.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(א)(2)</span><p>מספיק <b class="k">תנאי אחד</b> מהשניים.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> מילה אחת עושה את ההבדל: בציבורית וגם, בפרטית או.</div></div></details>
+<details class="fold" id="opin" data-item data-tags="shared services seen"><summary><span class="fold-t"><h3>דוח שנשען על חוות דעת של המשרד</h3><p>הערכת שווי, אקטואריה, תוכנית עסקית</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 3(5)</span><p>אסור כשהדוח מבוסס על עבודת המשרד ב<b class="k">הערכת שווי, קיום זכויות, מצב נכסים, תוכנית עסקית או אקטואריה</b>. חריג: חוות דעת אקראית, לא מהותית, שלא נתן המטפל.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 4.2</span><p>נכנס לשירותים שהמבקר <b class="k">עלול לבקר</b>.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 3(5)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אותו כלל. בשתיהן יש גם חובת גילוי על הערכות שווי: 4(א)(1)(ב), (ג).</div></div></details>
+<details class="fold" id="valself" data-item data-tags="shared services"><summary><span class="fold-t"><h3>הערכת שווי של המבוקר עצמו</h3><p>כמה שווה החברה</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 3(6)</span><p>אסור, אלא אם <b class="k">לא נעשתה עבור המבוקר</b> ובמצטבר: לפני תקופת הביקורת, לא עבור <b class="k">בעל השליטה</b>, ולא בידי המטפל.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 4.2</span><p>נבחן כשירות שהמבקר עלול לבקר.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 3(6)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל בתקנות.</div></div></details>
+<details class="fold" id="it" data-item data-tags="shared services seen"><summary><span class="fold-t"><h3>תכנון או יישום של מערכות מידע</h3><p>מערכת שמייצרת נתונים לדוחות</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 3(9)</span><p>אסור כשיש למערכת <b class="k">השפעה של ממש</b> על הנתונים המבוקרים.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 4.2</span><p>נבחן כשירות שהמבקר עלול לבקר.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 3(9)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל. שים לב: בעותק שבדרייב הנוסח כתוב הפוך, כנראה נשמטה המילה "למעט". כתבתי לפי ההיגיון של התקנה, ואת זה צריך לבדוק בספר המודפס.</div></div></details>
+<details class="fold" id="sell" data-item data-tags="shared services"><summary><span class="fold-t"><h3>מכירת ניירות ערך וחיתום</h3><p>שירותים פיננסיים ללקוח</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 3(10)</span><p>אסור לתת שירות פיננסי הנוגע ל<b class="k">מכירת ניירות ערך</b> של הלקוח, כולל חיתום.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 5.5</span><p>אסור גם להיות <b class="k">בעל עניין בחתם</b> של ההנפקה.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 3(10)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> ההחלטה מוסיפה בציבורית גם אחזקה בחתם.</div></div></details>
+<details class="fold" id="invest" data-item data-tags="shared services"><summary><span class="fold-t"><h3>ייעוץ השקעות וניהול תיקים</h3><p>באופן שוטף</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 3(11)</span><p>אסור עיסוק <b class="k">שוטף</b> כיועץ השקעות או כמנהל תיקים של המבוקר.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 4.1</span><p>יכול להיחשב השתתפות ב<b class="k">החלטות</b>.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 3(11)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל בתקנות.</div></div></details>
+<details class="fold" id="law" data-item data-tags="shared services"><summary><span class="fold-t"><h3>עריכת דין עבור הלקוח</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 3(1)</span><p>אסורה, חוץ מפעולות שהדין <b class="k">מתיר לרואה חשבון</b>.</p></div><div class="src mute"><span class="sec">החלטת הרשות 1992</span><p>לא מוזכר במפורש. הרשימה שלה פתוחה.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 3(1)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל. ההחלטה של הרשות לא מזכירה את זה.</div></div></details>
+<details class="fold" id="arb" data-item data-tags="shared roles"><summary><span class="fold-t"><h3>בורר או מגשר</h3><p>גם בין בעלי המניות</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 3(3)</span><p>אסור, גם בסכסוך <b class="k">בין בעלי המניות</b>.</p></div><div class="src mute"><span class="sec">החלטת הרשות 1992</span><p>לא מוזכר במפורש. הרשימה שלה פתוחה.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 3(3)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל. יש חריג היסטורי להוראת תקנון מלפני 2008.</div></div></details>
+<details class="fold" id="expert" data-item data-tags="shared roles"><summary><span class="fold-t"><h3>מומחה בהליך משפטי</h3><p>חוות דעת לבית משפט או לבוררות</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 3(4)</span><p>אסור. חריג: עדות על <b class="k">נתונים שידועים מהביקורת</b>, או כשהדין לא מאפשר לסרב.</p></div><div class="src mute"><span class="sec">החלטת הרשות 1992</span><p>לא מוזכר במפורש. הרשימה שלה פתוחה.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 3(4)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל.</div></div></details>
+<details class="fold" id="liq" data-item data-tags="shared roles"><summary><span class="fold-t"><h3>מפרק, כונס, מנהל עיזבון או נאמן</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 3(2)</span><p>אסור. חריג: נאמן ש<b class="k">רק מבצע הוראות</b>, בלי החלטות ניהוליות.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 5.1.1, 5.1.2, 5.2</span><p>אסור גם בחברה אם או בת, בחברה עם <b class="k">קשר עסקי מהותי</b> למבוקר, ולגבי החזקות או עיזבון של <b class="k">בעל עניין</b>.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 3(2)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> בציבורית האיסור רחב יותר, וכולל גם קרוב של המבקר.</div></div></details>
+<details class="fold" id="disp" data-item data-tags="shared roles"><summary><span class="fold-t"><h3>סכסוך משפטי עם הלקוח</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(15)</span><p>ביום חוות הדעת יש סכסוך <b class="k">מתמשך</b>, או שהוגשה <b class="k">תביעה</b>.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 5.4</span><p>הליכים תלויים ועומדים, כולל <b class="k">בוררות</b>, גם מול חברה אם או בת ובעל שליטה, וגם של קרוב.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(15)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> בציבורית יותר צדדים, וגם בוררות.</div></div></details>
+<details class="fold" id="comp" data-item data-tags="shared money"><summary><span class="fold-t"><h3>תחרות</h3><p>קשר עם מתחרה, או תחרות עם הלקוח</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(9)</span><p>קשר עסקי <b class="k">מהותי ומתמשך עם מתחרה מובהק</b> של המבוקר.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 5.3</span><p><b class="k">תחרות עסקית מהותית</b> בין המבקר או קרובו לבין החברה או בעל השליטה.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(9)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אלה שני מצבים שונים. בציבורית צריך לבדוק את שניהם.</div></div></details>
+<details class="fold" id="nego" data-item data-tags="shared people"><summary><span class="fold-t"><h3>משא ומתן על עבודה אצל הלקוח</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(13)</span><p>המטפל ניהל <b class="k">בתקופת הביקורת</b> משא ומתן על העסקתו אצל הלקוח.</p></div><div class="src mute"><span class="sec">החלטת הרשות 1992</span><p>לא מוזכר במפורש. הרשימה שלה פתוחה.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(13)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל.</div></div></details>
+<details class="fold" id="cond" data-item data-tags="shared money"><summary><span class="fold-t"><h3>התניית הביקורת בעבודה אחרת</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(5)</span><p>אסור להתנות את הביקורת ב<b class="k">קבלת עבודה נוספת</b>.</p></div><div class="src mute"><span class="sec">החלטת הרשות 1992</span><p>לא מוזכר במפורש. הרשימה שלה פתוחה.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(ב)(5)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל.</div></div></details>
+<details class="fold" id="dd" data-item data-tags="shared services"><summary><span class="fold-t"><h3>בדיקת נאותות</h3><p>מה כן מותר</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 2(א)(1)</span><p>לא יוצרת תלות אם נעשתה <b class="k">לפני המינוי</b> או לפני רכישה שהמבוקר עשה, ו<b class="k">אין בה הערכת שווי</b>.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 4.2</span><p>נבחן כשירות נלווה.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 2(א)(1)</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל. הגבול הוא הערכת שווי.</div></div></details>
+<details class="fold" id="time" data-item data-tags="shared rules"><summary><span class="fold-t"><h3>באיזו תקופה חייבים להיות בלתי תלויים</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 1, 3</span><p><b class="k">תקופת הביקורת</b>: השנה המבוקרת עד יום חוות הדעת. לעיסוקים בתקנה 3 ולקשר עסקי: גם <b class="k">השנה שלפניה</b>.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · ד.1</span><p>כל התקופה המבוקרת עד חוות הדעת. בחברה ש<b class="k">מנפיקה לראשונה</b> שנים קודמות נבחנות לפי מהותיות.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 1, 3</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> חברה פרטית לפני הנפקה: לבדוק מראש אם העבר שלה עומד בכללי הציבורית.</div></div></details>
+<details class="fold" id="discl" data-item data-tags="shared rules seen"><summary><span class="fold-t"><h3>גילוי על שירותים אחרים ועל היחס ביניהם</h3><p>מה כותבים כשמותר</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 4(א)(1), 4(ב)</span><p>גילוי בדוח רואה החשבון על הנהלת חשבונות והערכות שווי, אם לא ניתן ב<b class="k">דוחות או בדוח הדירקטוריון</b>. גילוי יחס ההכנסות, אלא אם האחרות עד <b class="k">שליש</b>.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 3.2</span><p>ומעבר לגילוי: הכנסות הביקורת חייבות להיות <b class="k">לפחות חצי</b>.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 4(א)(1), 4(ב)</span><p>אותה חובה. אין גילוי יחס אם העיסוק האחר היחיד הוא <b class="k">הנהלת חשבונות</b>.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> בפרטית יחס גבוה מחייב גילוי. בציבורית יחס מעל חצי פוסל.</div></div></details>
+<details class="fold" id="review" data-item data-tags="shared rules"><summary><span class="fold-t"><h3>סקירת דוחות ביניים</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 13</span><p>התקנות חלות <b class="k">גם על סקירה</b>.</p></div><div class="src"><span class="sec">החלטת הרשות 1992 · 3.2</span><p>הכנסות מסקירה נספרות יחד עם <b class="k">הביקורת</b>.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 13</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל.</div></div></details>
+<details class="fold" id="merge" data-item data-tags="shared rules"><summary><span class="fold-t"><h3>מיזוג או רכישת שליטה באמצע השנה</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 6</span><p>פעולה בחברה הנרכשת לפני המיזוג לא פוסלת, אם <b class="k">חדלו ממנה</b> אחריו ו<b class="k">ניתן גילוי</b>.</p></div><div class="src mute"><span class="sec">החלטת הרשות 1992</span><p>לא מוזכר במפורש. הרשימה שלה פתוחה.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 6</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל.</div></div></details>
+<details class="fold" id="experts" data-item data-tags="shared people"><summary><span class="fold-t"><h3>מומחים שעובדים עם המבקר</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cmp"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנות 2008 · 5</span><p>מומחה חיצוני: לפי תקני הביקורת. מומחה שמועסק <b class="k">דרך שגרה</b>: אותם כללים כמו המשרד. שגרה היא 3 חודשים בשנה, בחצי משרה לפחות.</p></div><div class="src mute"><span class="sec">החלטת הרשות 1992</span><p>לא מוזכר במפורש. הרשימה שלה פתוחה.</p></div></div><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנות 2008 · 5</span><p>אותו כלל בדיוק.</p></div></div></div>
+<div class="box ask"><strong>ההבדל:</strong> אין הבדל. מתחבר לתקן 620.</div></div></details>
+</section>
+<section class="group"><div class="group-head"><h2>רק בחברה ציבורית</h2><span>10 סעיפים</span></div><details class="fold" id="half" data-item data-tags="pub money seen"><summary><span class="fold-t"><h3>לפחות חצי מההכנסות מהביקורת</h3><p>מבחן היחס</p><span class="badges"><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">החלטה 3.2, 3.3</span><p>הכנסות הביקורת והסקירה בשנה הקודמת לא יהיו <b class="k">פחות ממחצית</b> ההכנסות מאותו מבוקר. לא סופרים <b class="k">תשקיף והכנסה חד פעמית</b>.</p></div></div><div class="box">בפרטית אין מבחן כזה, רק גילוי לפי 4(ב).</div></div></details>
+<details class="fold" id="secr" data-item data-tags="pub roles"><summary><span class="fold-t"><h3>מזכיר חברה</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנה 3(8)</span><p>רואה החשבון לא ימלא תפקיד של <b class="k">מזכיר החברה</b>, גם אם התואר אחר.</p></div></div><div class="box">התקנה מדברת במפורש רק על חברה ציבורית.</div></div></details>
+<details class="fold" id="prefee" data-item data-tags="pub money"><summary><span class="fold-t"><h3>שכר הטרחה נקבע מראש</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">החלטה 2.1</span><p><b class="k">תעריף</b> שכר הטרחה חייב להיקבע מראש.</p></div></div><div class="box">בשתי החברות אסור לקשור שכר לתוצאה: סעיף 166(א) לחוק החברות.</div></div></details>
+<details class="fold" id="third" data-item data-tags="pub money"><summary><span class="fold-t"><h3>מישהו אחר משלם על הביקורת</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">החלטה 2.4</span><p>אסור שישלם מי שאינו המבוקר ועשוי להיות לו <b class="k">עניין בתוצאות הביקורת</b>.</p></div></div></div></details>
+<details class="fold" id="ins" data-item data-tags="pub money"><summary><span class="fold-t"><h3>ביטוח אחריות מקצועית אצל הלקוח</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">החלטה 1.5</span><p>המבקר לא יבטח את אחריותו המקצועית אצל <b class="k">המבוקר או הקבוצה שלו</b>.</p></div></div><div class="box">רלוונטי לחברת ביטוח.</div></div></details>
+<details class="fold" id="indem" data-item data-tags="pub money"><summary><span class="fold-t"><h3>שיפוי או ביטוח על חשבון המבוקר</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">החלטה 5.7</span><p>אסור הסדר שבו המבוקר <b class="k">משפה או מבטח</b> את המבקר על אחריותו המקצועית.</p></div></div><div class="box">בכל חברה, סעיף 166(ב) לחוק החברות שולל תוקף להתחייבות לשיפוי.</div></div></details>
+<details class="fold" id="uw" data-item data-tags="pub money"><summary><span class="fold-t"><h3>עניין בחתם</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">החלטה 5.5</span><p>המבקר או קרובו לא יהיו <b class="k">בעלי עניין בחתם</b> של הנפקת המבוקר.</p></div></div></div></details>
+<details class="fold" id="trust" data-item data-tags="pub roles"><summary><span class="fold-t"><h3>שליטה בנאמן לניירות הערך</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">החלטה 5.6</span><p>המבקר או קרובו לא ישלטו ב<b class="k">נאמן</b> לניירות הערך של המבוקר.</p></div></div></div></details>
+<details class="fold" id="dual" data-item data-tags="pub rules"><summary><span class="fold-t"><h3>חברה כפולה או חברת חוץ</h3><p>הקלה</p></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">תקנה 11</span><p>לחברה שמניותיה נסחרות גם ב<b class="k">אנגליה או בארצות הברית</b>: ציות בתום לב לדין הזר הוא הגנה טובה.</p></div></div><div class="box">ההגנה היא מול התקנות.</div></div></details>
+<details class="fold" id="sanct" data-item data-tags="pub rules"><summary><span class="fold-t"><h3>מה קורה כשהמבקר תלוי</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell pub"><h4>חברה ציבורית</h4><div class="src"><span class="sec">החלטה א.7</span><p>הדוחות <b class="k">אינם מבוקרים כדין</b>, והחברה לא עמדה בחובת הדיווח.</p></div></div><div class="box">בכל חברה: ביקורת נוספת לפי סעיף 161 לחוק החברות, והתנהגות שאינה הולמת לפי תקנה 9.</div></div></details>
+</section>
+<section class="group"><div class="group-head"><h2>רק בחברה פרטית</h2><span>6 הקלות</span></div><details class="fold" id="p-books" data-item data-tags="priv services seen"><summary><span class="fold-t"><h3>הנהלת חשבונות בידי עובד מחוץ לצוות</h3><span class="badges"><span class="freq ok">מותר</span><span class="freq mid">סוג מצב שחזר במבחנים</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנה 3(13)</span><p>עובד במשרד שאינו חלק מ<b class="k">צוות הביקורת</b> יכול לנהל את הספרים.</p></div></div><div class="box">נותנים גילוי לפי 4(א)(1)(א). לא חל על עמותה או חל"צ מ-5 מיליון שקלים.</div></div></details>
+<details class="fold" id="p-fam" data-item data-tags="priv family"><summary><span class="fold-t"><h3>בן משפחה מחזיק 10% ומעלה</h3><span class="badges"><span class="freq ok">מותר בהסכמה</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנה 2(ב)(8)</span><p>מותר כשהוא <b class="k">לא קרוב</b>, ו<b class="k">כל בעלי המניות</b> הסכימו בכתב.</p></div></div><div class="box">מ-5% נותנים גילוי: 4(א)(2)(א).</div></div></details>
+<details class="fold" id="p-emp" data-item data-tags="priv family"><summary><span class="fold-t"><h3>בן משפחה מדרגה שנייה עובד בלקוח</h3><span class="badges"><span class="freq ok">מותר בהסכמה</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנה 2(ב)(11)</span><p><b class="k">בן זוג</b> של צאצא, אח או הורה, שאינו קרוב, בהסכמת <b class="k">כל בעלי המניות</b> בכתב.</p></div></div><div class="box">גילוי: 4(א)(2)(ב).</div></div></details>
+<details class="fold" id="p-off1" data-item data-tags="priv family"><summary><span class="fold-t"><h3>בן משפחה נושא משרה, ורואה החשבון אינו המטפל</h3><span class="badges"><span class="freq ok">מותר בהסכמה</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנה 2(ב)(12)(א)</span><p>בן משפחה <b class="k">לא קרוב</b> של שותף ש<b class="k">אינו המטפל</b>, בהסכמת כולם בכתב.</p></div></div><div class="box">גילוי: 4(א)(2)(ג).</div></div></details>
+<details class="fold" id="p-off2" data-item data-tags="priv family"><summary><span class="fold-t"><h3>בן משפחה מדרגה שנייה של המטפל כנושא משרה</h3><span class="badges"><span class="freq ok">מותר בהסכמה</span></span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנה 2(ב)(12)(ב)</span><p>רק <b class="k">דרגה שנייה</b> ולא קרוב. אח או הורה של המטפל: אסור, גם בהסכמה.</p></div></div><div class="box">גילוי: 4(א)(2)(ג).</div></div></details>
+<details class="fold" id="p-tax" data-item data-tags="priv services"><summary><span class="fold-t"><h3>חוות דעת מס: מספיק תנאי אחד</h3></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="fold-b"><div class="cell prv"><h4>חברה פרטית</h4><div class="src"><span class="sec">תקנה 2(א)(2)</span><p>לא נעשתה בידי המטפל, <b class="k">או</b> שאינה בסיס לנתונים בדוח.</p></div></div><div class="box">בציבורית צריך את שני התנאים.</div></div></details>
+</section>
+<div class="empty" id="empty">לא נמצא מצב שמתאים לחיפוש</div>
+<section class="box"><strong>על מה זה מבוסס.</strong> תקנות רואי חשבון (ניגוד עניינים ופגיעה באי תלות) 2008, שחלות על שתי החברות, והחלטת רשות ניירות ערך מ-1992, שחלה על חברות שחוק ניירות ערך חל עליהן. שני המקורות נמצאים בכרך ב, שנכנס איתך למבחן. שורות בצד הציבורי שמתחילות ב"נבחן", ב"נכנס ל" או ב"יכול להיחשב" הן הסקה מהכלל הכללי בהחלטה, ולא איסור שכתוב בה במילים האלה.</section>
+<div class="links"><a class="dlink" href="https://drive.google.com/file/d/1oyNnHpuU7RF19WE1B4-YX00cf1bWXWIn/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקנות אי התלות 2008</span></a><a class="dlink" href="https://drive.google.com/file/d/1t4v015qBLoL14-PJ1oC8GM0i1EE5c56x/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>החלטת הרשות 1992</span></a><a class="dlink" href="https://drive.google.com/file/d/1XDUHXfmK69_OBjUrIlcMMhzKAWsklc7k/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>חוק החברות: 160 עד 167</span></a><a class="dlink" href="chapter7.html?scene=12"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: אי תלות</span></a></div>
+  </main>
+<script>
+
+(function(){
+  var q=document.getElementById('q'), folds=[].slice.call(document.querySelectorAll('.fold[data-item]')), empty=document.getElementById('empty'), f='all';
+  function norm(s){ return s.replace(/["'\u05f3\u05f4]/g,'').toLowerCase(); }
+  folds.forEach(function(d){ d._t=norm(d.textContent); });
+  function run(){
+    var w=norm(q.value.trim()).split(/\s+/).filter(Boolean), n=0;
+    folds.forEach(function(d){
+      var ok=(f==='all'||(' '+d.dataset.tags+' ').indexOf(' '+f+' ')>-1)&&w.every(function(x){return d._t.indexOf(x)>-1;});
+      d.classList.toggle('hide',!ok); if(ok)n++;
+    });
+    document.querySelectorAll('.group').forEach(function(g){ g.classList.toggle('hide',!g.querySelector('.fold[data-item]:not(.hide)')); });
+    empty.style.display=n?'none':'block';
+  }
+  q.addEventListener('input',run);
+  document.querySelectorAll('.chip[data-f]').forEach(function(c){ c.addEventListener('click',function(){
+    f=c.dataset.f; document.querySelectorAll('.chip[data-f]').forEach(function(o){o.setAttribute('aria-pressed',o===c);}); run();
+  });});
+  var drill=document.getElementById('drill');
+  if(drill) drill.addEventListener('click',function(){
+    var on=document.body.classList.toggle('drill-on'); drill.setAttribute('aria-pressed',on);
+    document.querySelectorAll('.k.shown').forEach(function(k){k.classList.remove('shown');});
+  });
+  document.addEventListener('click',function(e){ var k=e.target.closest('.k'); if(k&&document.body.classList.contains('drill-on')) k.classList.toggle('shown'); });
+  function openHash(){ var t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1))); if(t&&t.tagName==='DETAILS'){ t.open=true; t.scrollIntoView(); } }
+  addEventListener('hashchange',openHash); openHash();
+})();
+
+</script>
+<script src="site-menu.js" defer></script>
+</body>
+</html>
