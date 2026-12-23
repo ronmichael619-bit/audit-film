@@ -30,8 +30,8 @@
     { href: 'not-in-exam.html', icon: 'book', color: '#1D4ED8', label: 'מה לא נכנס למבחן', note: 'דגשים מהחוקים והעמדות' },
     { href: 'independence.html', icon: 'scale', color: '#5B3FD1', label: 'אי תלות', note: 'ציבורית מול פרטית' },
     { title: 'מתרגלים' },
-    { href: 'questions.html', icon: 'ask', color: '#B45309', label: 'שאלות לפי תקן', note: 'קצרות, עם תשובה מוסתרת', ready: false },
-    { href: 'predict.html', icon: 'exam', color: '#0F766E', label: 'מבחני חיזוי', note: 'מקוריים, בנוסח המועצה', match: /^predict/, ready: false }
+    { href: 'questions.html', icon: 'ask', color: '#B45309', label: 'שאלות לפי תקן', note: 'קצרות, עם תשובה מוסתרת', ready: true },
+    { href: 'predict.html', icon: 'exam', color: '#0F766E', label: 'מבחני חיזוי', note: 'מקוריים, בנוסח המועצה', match: /^predict/, ready: true }
   ];
 
   var CSS = '' +

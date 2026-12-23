@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מבחן חיזוי 1">
+<meta name="description" content="מבחן תרגול מקורי בביקורת, לא רשמי, עם פתרון מוסתר">
+<link rel="apple-touch-icon" href="study-icon.png">
+<link rel="icon" href="study-icon.png">
+<title>מבחן חיזוי 1 · סרט הביקורת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F5F1;
+    --bg-deep: #ECE9E1;
+    --surface: #FFFFFF;
+    --surface-glass: rgba(255, 255, 255, 0.82);
+    --ink: #141B2D;
+    --ink-soft: #455066;
+    --ink-muted: #727D94;
+    --hairline: rgba(20, 27, 45, 0.08);
+    --hairline-strong: rgba(20, 27, 45, 0.14);
+
+    /* Series standard palette (aligned with Chapters 1-8) */
+    --ch1: #2546D4;
+    --ch1-soft: #EEF2FF;
+    --ch1-border: rgba(37, 70, 212, 0.24);
+    --ch1-alt: #0F766E;
+    --ch1-plum: #5B3FD1;
+
+    --ch2: #B91C1C;
+    --ch2-soft: #FEF2F2;
+    --ch2-border: rgba(185, 28, 28, 0.22);
+    --ch2-sky: #0369A1;
+    --ch2-indigo: #4F46E5;
+
+    --ch3: #1E3A8A;
+    --ch3-soft: #EFF6FF;
+    --ch3-border: rgba(30, 58, 138, 0.24);
+
+    --ch4: #0F766E;
+    --ch4-soft: #ECFDF5;
+    --ch4-border: rgba(15, 118, 110, 0.24);
+
+    --ch5: #5B3FD1;
+    --ch5-soft: #F3F0FF;
+    --ch5-border: rgba(91, 63, 209, 0.24);
+
+    --ch6: #B45309;
+    --ch6-soft: #FFFBEB;
+    --ch6-border: rgba(180, 83, 9, 0.24);
+
+    --ch7: #0369A1;
+    --ch7-soft: #F0F9FF;
+    --ch7-border: rgba(3, 105, 161, 0.24);
+
+    --ch8: #9D174D;
+    --ch8-soft: #FDF2F8;
+    --ch8-border: rgba(157, 23, 77, 0.24);
+
+    --gold: #C86D17;
+    --gold-soft: #FFFBF2;
+    --gold-border: rgba(196, 122, 34, 0.28);
+
+    --radius-2xl: 30px;
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+
+    --shadow-hero: 0 28px 70px -24px rgba(20, 27, 45, 0.14), 0 4px 18px -6px rgba(20, 27, 45, 0.06);
+    --shadow-card: 0 18px 42px -20px rgba(20, 27, 45, 0.12), 0 2px 6px rgba(20, 27, 45, 0.04);
+    --shadow-hover: 0 28px 56px -22px rgba(20, 27, 45, 0.18), 0 4px 12px rgba(20, 27, 45, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(900px 560px at 88% -8%, rgba(37, 70, 212, 0.09), transparent 62%),
+      radial-gradient(760px 500px at 8% 18%, rgba(15, 118, 110, 0.08), transparent 60%),
+      radial-gradient(840px 520px at 50% 102%, rgba(91, 63, 209, 0.07), transparent 64%);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle architectural paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(rgba(20, 27, 45, 0.045) 0.75px, transparent 0.75px);
+    background-size: 24px 24px;
+    opacity: 0.45;
+  }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    background: rgba(246, 245, 241, 0.8);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1A2B6D 0%, #2546D4 55%, #0F766E 100%);
+    box-shadow: 0 8px 18px -6px rgba(37, 70, 212, 0.42);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  .brand-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .brand-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .rate-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    color: #8C4A08;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rate-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200, 109, 23, 0.18);
+  }
+
+  .nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--hairline-strong);
+  }
+
+  .nav-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .nav-pill:hover {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  /* Main Container */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 28px 20px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 251, 248, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-hero), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-2xl);
+    padding: 36px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid var(--hairline);
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: -180px;
+    left: -120px;
+    background: radial-gradient(circle, rgba(37, 70, 212, 0.12) 0%, rgba(15, 118, 110, 0.06) 45%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--ch1-soft);
+    border: 1px solid var(--ch1-border);
+    color: var(--ch1);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ch1);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(37, 70, 212, 0.4); }
+    50% { transform: scale(1.18); opacity: 0.85; box-shadow: 0 0 0 6px rgba(37, 70, 212, 0); }
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: clamp(32px, 4.4vw, 48px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .hero-title span {
+    display: block;
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 600;
+    margin-top: 8px;
+    background: linear-gradient(95deg, #2546D4 0%, #0F766E 55%, #5B3FD1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.015em;
+  }
+
+  .hero-lead {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.68;
+    color: var(--ink-soft);
+    max-width: 56ch;
+  }
+
+  .hero-lead strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #182342 0%, #2546D4 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 14px 30px -12px rgba(37, 70, 212, 0.55);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 36px -12px rgba(37, 70, 212, 0.62);
+    filter: brightness(1.05);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline-strong);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(20, 27, 45, 0.26);
+    background: #FAF9F6;
+    transform: translateY(-1px);
+  }
+
+  /* Hero Visual Stage */
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    border-radius: 22px;
+    background: linear-gradient(155deg, #F8FAFF 0%, #F4F2EC 58%, #F2FBF8 100%);
+    border: 1px solid var(--hairline);
+    padding: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .arc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .arc-tag {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .arc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .arc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--hairline);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .arc-item:hover {
+    transform: translateX(-4px);
+    border-color: var(--item-border, var(--ch1-border));
+    box-shadow: 0 10px 22px -14px rgba(20, 27, 45, 0.22);
+  }
+
+  .arc-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    background: var(--item-soft);
+    color: var(--item-color);
+    border: 1px solid var(--item-border);
+  }
+
+  .arc-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .arc-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .arc-stds {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .arc-arrow {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .arc-item:hover .arc-arrow {
+    transform: translateX(-3px);
+    color: var(--item-color);
+  }
+
+  /* Metrics Ribbon */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .metric-card {
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 6px 18px -12px rgba(20, 27, 45, 0.1);
+  }
+
+  .metric-val {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .metric-val.accent {
+    color: var(--gold);
+  }
+
+  .metric-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  /* Section Header */
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: -14px;
+  }
+
+  .section-kicker {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .section-note {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  /* Chapters Grid */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .chapter-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+
+  .chapter-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--card-border);
+  }
+
+  .chapter-poster {
+    position: relative;
+    height: 158px;
+    padding: 18px 20px;
+    background: var(--poster-bg);
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .poster-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .poster-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ep-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--card-border);
+    color: var(--card-accent);
+    font-size: 12px;
+    font-weight: 800;
+    backdrop-filter: blur(8px);
+  }
+
+  .ep-scenes-pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(20, 27, 45, 0.06);
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .poster-watermark {
+    position: absolute;
+    left: 18px;
+    bottom: -14px;
+    font-size: 92px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--card-accent);
+    opacity: 0.1;
+    user-select: none;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .poster-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .std-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(20, 27, 45, 0.09);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    transition: all 0.18s ease;
+  }
+
+  .std-chip b {
+    color: var(--chip-color, var(--card-accent));
+    font-weight: 800;
+  }
+
+  .std-chip:hover {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+
+  .std-chip:hover b {
+    color: #93C5FD;
+  }
+
+  .chapter-body {
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .chapter-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .chapter-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+
+  .chapter-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: #F6F5F1;
+    border: 1px solid var(--hairline);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta-tag.speed {
+    background: var(--gold-soft);
+    border-color: var(--gold-border);
+    color: #8C4A08;
+    font-weight: 700;
+  }
+
+  /* Expandable Scene List */
+  .scene-details {
+    border-top: 1px solid var(--hairline);
+    padding-top: 12px;
+    margin-top: auto;
+  }
+
+  .scene-details summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    padding: 4px 2px;
+    user-select: none;
+    transition: color 0.18s ease;
+  }
+
+  .scene-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .scene-details summary:hover {
+    color: var(--card-accent);
+  }
+
+  .summary-chevron {
+    transition: transform 0.22s ease;
+    font-size: 12px;
+  }
+
+  .scene-details[open] .summary-chevron {
+    transform: rotate(180deg);
+  }
+
+  .scene-list {
+    margin: 10px 0 2px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  .scene-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.4;
+    background: #FAF9F6;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+  }
+
+  .scene-link:hover {
+    background: var(--card-soft);
+    border-color: var(--card-border);
+    color: var(--ink);
+  }
+
+  .scene-idx {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--card-accent);
+    font-variant-numeric: tabular-nums;
+    min-width: 18px;
+  }
+
+  .chapter-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: var(--card-accent);
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 12px 24px -12px var(--card-accent);
+    transition: filter 0.2s ease, transform 0.2s ease;
+    margin-top: 6px;
+  }
+
+  .chapter-cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .chapter-cta span.cta-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 14px;
+    transition: transform 0.2s ease;
+  }
+
+  .chapter-cta:hover span.cta-arrow {
+    transform: translateX(-3px);
+  }
+
+  /* Quick Standards Index */
+  .standards-panel {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xl);
+    padding: 24px 26px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .standards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .std-index-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 13px;
+    background: #FAF9F6;
+    border: 1px solid var(--hairline);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .std-index-pill:hover {
+    background: var(--pill-soft);
+    border-color: var(--pill-border);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -12px rgba(20, 27, 45, 0.25);
+  }
+
+  .std-num {
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--pill-color);
+  }
+
+  .std-ch-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--hairline);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--hairline);
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--ink-muted);
+    font-size: 13px;
+  }
+
+  .footer-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kbd-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--hairline);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 26px;
+    }
+    .chapters-grid {
+      grid-template-columns: 1fr;
+    }
+    .metrics-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .topbar-inner {
+      padding: 10px 14px;
+    }
+    .nav-pills {
+      display: none;
+    }
+    .page {
+      padding: 18px 14px 48px;
+      gap: 24px;
+    }
+    .hero {
+      padding: 22px 18px;
+      border-radius: 24px;
+    }
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .btn-primary, .btn-secondary {
+      width: 100%;
+    }
+    .standards-panel {
+      padding: 18px 16px;
+    }
+  }
+
+  /* ===== Study pages (additions on top of the site styles) ===== */
+  :root{ --page-accent:#2546D4; --page-soft:#EEF2FF; --page-border:rgba(37,70,212,.24); }
+  html{ -webkit-text-size-adjust:100%; scroll-padding-top:124px; }
+  .topbar{ padding-top:env(safe-area-inset-top); }
+  .page{ max-width:980px; padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
+  .s-hero{ position:relative; background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(252,251,248,.9)); box-shadow:var(--shadow-hero); border:1px solid var(--hairline); border-radius:var(--radius-2xl); padding:34px 36px 30px; overflow:hidden; display:flex; flex-direction:column; gap:16px; }
+  .s-hero .kicker-pill{ background:var(--page-soft); border-color:var(--page-border); color:var(--page-accent); }
+  .s-hero h1{ margin:0; font-size:clamp(29px,4.4vw,44px); font-weight:900; line-height:1.12; letter-spacing:-.03em; }
+  .s-hero p{ margin:0; font-size:16px; line-height:1.68; color:var(--ink-soft); max-width:62ch; }
+  .s-hero .hero-glow{ background:radial-gradient(circle,var(--page-border) 0%,transparent 68%); opacity:.6; }
+  .s-hero > *:not(.hero-glow){ position:relative; z-index:1; }
+  .s-stats{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:6px; }
+  .s-stat{ background:#fff; border:1px solid var(--hairline); border-radius:var(--radius-lg); padding:14px 16px; }
+  .s-stat b{ display:block; font-size:26px; font-weight:900; letter-spacing:-.03em; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--page-accent); }
+  .s-stat span{ font-size:12.5px; font-weight:600; color:var(--ink-muted); line-height:1.35; display:block; margin-top:4px; }
+  .toolbar{ position:sticky; top:calc(61px + env(safe-area-inset-top)); z-index:30; margin:0 -8px; padding:8px; border-radius:20px; background:rgba(246,245,241,.88); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); display:flex; flex-direction:column; gap:8px; }
+  .tool-row{ display:flex; gap:8px; align-items:center; }
+  .search{ flex:1; min-width:0; height:44px; border-radius:14px; border:1px solid var(--hairline-strong); background:#fff; padding:0 14px; font:500 16px 'Heebo',sans-serif; color:var(--ink); -webkit-appearance:none; appearance:none; }
+  .search:focus{ outline:none; border-color:var(--page-accent); box-shadow:0 0 0 3px var(--page-soft); }
+  .chips{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding:1px; }
+  .chips::-webkit-scrollbar{ display:none; }
+  .chip{ flex:none; min-height:38px; padding:0 14px; border-radius:999px; border:1px solid var(--hairline-strong); background:#fff; color:var(--ink-soft); font:700 13.5px 'Heebo',sans-serif; cursor:pointer; transition:background .18s,color .18s,border-color .18s; }
+  .chip[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:#fff; }
+  .chip.drill[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); }
+  .chip:focus-visible,.fold > summary:focus-visible,.dlink:focus-visible,.btn-reveal:focus-visible{ outline:3px solid var(--page-border); outline-offset:2px; }
+  .group{ display:flex; flex-direction:column; gap:12px; }
+  .group-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:0 4px; }
+  .group-head h2{ margin:0; font-size:clamp(21px,2.6vw,26px); font-weight:800; letter-spacing:-.02em; }
+  .group-head span{ font-size:13.5px; color:var(--ink-muted); font-weight:500; }
+  .fold{ background:var(--surface); border:1px solid var(--hairline); border-radius:22px; box-shadow:0 10px 26px -20px rgba(20,27,45,.22); overflow:hidden; }
+  .fold[open]{ border-color:var(--page-border); box-shadow:var(--shadow-card); }
+  .fold > summary{ list-style:none; cursor:pointer; padding:17px 20px; display:flex; align-items:center; gap:14px; user-select:none; -webkit-user-select:none; }
+  .fold > summary::-webkit-details-marker{ display:none; }
+  .fold-t{ flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; }
+  .fold-t h3{ margin:0; font-size:17.5px; font-weight:800; line-height:1.3; letter-spacing:-.01em; }
+  .fold-t p{ margin:0; font-size:14px; line-height:1.5; color:var(--ink-soft); }
+  .chev{ flex:none; width:30px; height:30px; border-radius:10px; background:#F6F5F1; border:1px solid var(--hairline); display:grid; place-items:center; transition:transform .22s; color:var(--ink-soft); }
+  .fold[open] > summary .chev{ transform:rotate(180deg); background:var(--page-soft); color:var(--page-accent); }
+  .fold-b{ padding:2px 20px 20px; display:flex; flex-direction:column; gap:16px; }
+  .freq{ display:inline-flex; align-items:center; gap:6px; align-self:flex-start; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background:#F6F5F1; border:1px solid var(--hairline); color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+  .freq.hi{ background:#FEF2F2; border-color:rgba(185,28,28,.22); color:#B91C1C; }
+  .freq.mid{ background:var(--gold-soft); border-color:var(--gold-border); color:#8C4A08; }
+  .freq.none{ color:var(--ink-muted); }
+  .pts{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+  .pts li{ display:grid; grid-template-columns:92px minmax(0,1fr); gap:14px; padding:11px 0; border-top:1px solid var(--hairline); font-size:15.5px; line-height:1.62; }
+  .pts li:first-child{ border-top:0; }
+  .sec{ font-size:12.5px; font-weight:800; color:var(--page-accent); padding-top:3px; line-height:1.4; font-variant-numeric:tabular-nums; }
+  .pts b, .cell b, .sol b{ font-weight:700; }
+  .box{ border-radius:16px; padding:13px 16px; font-size:14.5px; line-height:1.62; background:#FAF9F6; border:1px solid var(--hairline); color:var(--ink-soft); }
+  .box strong{ color:var(--ink); }
+  .box.ask{ background:var(--page-soft); border-color:var(--page-border); }
+  .box.warn{ background:var(--gold-soft); border-color:var(--gold-border); color:#6B3A08; }
+  .box.warn strong{ color:#6B3A08; }
+  .links{ display:flex; flex-wrap:wrap; gap:8px; }
+  .dlink{ display:inline-flex; align-items:center; gap:7px; min-height:40px; padding:0 14px; border-radius:13px; background:#fff; border:1px solid var(--hairline-strong); color:var(--ink); font-size:13.5px; font-weight:700; text-decoration:none; }
+  .dlink:hover{ border-color:var(--page-accent); color:var(--page-accent); }
+  .dlink svg{ flex:none; }
+  .drill-on .k{ background:var(--gold-soft); border-radius:7px; box-shadow:inset 0 0 0 1px var(--gold-border); color:transparent; cursor:pointer; padding:0 4px; }
+  .drill-on .k.shown{ color:#8C4A08; }
+  .empty{ display:none; text-align:center; padding:36px 16px; color:var(--ink-muted); font-weight:600; }
+  .hide{ display:none !important; }
+  @media (max-width:760px){
+    .page{ padding:16px 12px calc(56px + env(safe-area-inset-bottom)); gap:20px; }
+    .s-hero{ padding:22px 18px 18px; border-radius:24px; gap:13px; }
+    .s-hero p{ font-size:15.5px; }
+    .s-stats{ gap:8px; }
+    .s-stat{ padding:11px 12px; border-radius:15px; }
+    .s-stat b{ font-size:22px; } .s-stat span{ font-size:11.5px; }
+    .rate-badge{ display:none; }
+    .toolbar{ margin:0 -4px; padding:8px 4px; top:calc(57px + env(safe-area-inset-top)); }
+    .fold > summary{ padding:15px 16px; gap:10px; }
+    .fold-b{ padding:0 16px 16px; }
+    .pts li{ grid-template-columns:1fr; gap:2px; padding:11px 0; }
+    .sec{ padding-top:0; }
+  }
+  @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  @media print{ .topbar,.toolbar,.links{ display:none; } }
+
+  @media (min-width:1180px){
+    .topbar.study{ display:none; }
+    .toolbar{ top:8px; }
+    html{ scroll-padding-top:72px; }
+  }
+
+  :root{ --page-accent:#0F766E; --page-soft:#ECFDF5; --page-border:rgba(15,118,110,.24); }
+
+  .q{ background:var(--surface); border:1px solid var(--hairline); border-radius:26px; box-shadow:var(--shadow-card); padding:26px 30px; display:flex; flex-direction:column; gap:15px; }
+  .q > header{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--hairline); }
+  .q h2{ margin:0; font-size:clamp(21px,2.6vw,26px); font-weight:900; letter-spacing:-.02em; }
+  .pct{ font-size:14px; font-weight:800; color:var(--page-accent); background:var(--page-soft); border:1px solid var(--page-border); border-radius:999px; padding:5px 13px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .q p{ margin:0; font-size:16.5px; line-height:1.72; color:var(--ink); }
+  .ev{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:11px; }
+  .ev li,.rq{ display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px; font-size:16.5px; line-height:1.68; }
+  .num{ font-weight:800; color:var(--ink-muted); font-variant-numeric:tabular-nums; }
+  .need{ font-size:17px; font-weight:900; margin:6px 0 0; }
+  .reqs{ display:flex; flex-direction:column; gap:18px; }
+  .rq b.m{ font-weight:700; color:var(--ink-muted); font-size:14px; white-space:nowrap; }
+  .sol{ margin-top:10px; border:1px solid var(--page-border); border-radius:16px; background:#fff; overflow:hidden; }
+  .sol > summary,.srcs > summary{ list-style:none; cursor:pointer; min-height:46px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 16px; font-weight:800; font-size:14.5px; color:var(--page-accent); background:var(--page-soft); user-select:none; -webkit-user-select:none; }
+  .sol > summary::-webkit-details-marker,.srcs > summary::-webkit-details-marker{ display:none; }
+  .sol > summary svg,.srcs > summary svg{ transition:transform .2s; flex:none; }
+  .sol[open] > summary svg,.srcs[open] > summary svg{ transform:rotate(180deg); }
+  .sol .in{ padding:4px 16px 14px; display:flex; flex-direction:column; gap:10px; }
+  .sol .pts li{ grid-template-columns:128px minmax(0,1fr); }
+  .sol .b-hide,.sol[open] .b-show{ display:none; } .sol[open] .b-hide{ display:inline; }
+  .srcs{ border:1px solid var(--hairline); border-radius:16px; overflow:hidden; }
+  .srcs > summary{ background:#FAF9F6; color:var(--ink-soft); }
+  .srcs .links{ padding:14px 16px; }
+  .part{ display:flex; align-items:baseline; gap:12px; padding:6px 6px 0; }
+  .part h2{ margin:0; font-size:20px; font-weight:900; } .part span{ color:var(--ink-muted); font-size:14px; font-weight:600; }
+  .rules{ margin:0; padding:0 20px 0 0; font-size:15.5px; line-height:1.75; color:var(--ink-soft); }
+  a.chip{ display:inline-flex; align-items:center; text-decoration:none; }
+  .exams{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .exam{ text-decoration:none; color:var(--ink); background:var(--surface); border:1px solid var(--hairline); border-radius:24px; box-shadow:var(--shadow-card); padding:22px; display:flex; flex-direction:column; gap:8px; }
+  .exam:hover{ border-color:var(--page-accent); }
+  .exam:focus-visible,.sol > summary:focus-visible,.srcs > summary:focus-visible{ outline:3px solid var(--page-border); outline-offset:2px; }
+  .exam b{ font-size:21px; font-weight:900; } .exam span{ font-size:14.5px; line-height:1.55; color:var(--ink-soft); }
+  .exam i{ font-style:normal; font-weight:800; font-size:14.5px; color:var(--page-accent); margin-top:4px; }
+  .scroll{ overflow-x:auto; } table.cov{ width:100%; border-collapse:collapse; font-size:14.5px; } .cov th,.cov td{ text-align:right; padding:10px 8px; border-top:1px solid var(--hairline); vertical-align:top; line-height:1.5; } .cov th{ border-top:0; font-size:12.5px; color:var(--ink-muted); }
+  @media (max-width:760px){ .q{ padding:20px 16px; border-radius:22px; } .sol .pts li{ grid-template-columns:1fr; } .exams{ grid-template-columns:1fr; } .ev li,.rq{ grid-template-columns:22px minmax(0,1fr); gap:8px; } }
+  @media print{ .q{ box-shadow:none; } .srcs{ display:none; } }
+</style>
+</head>
+<body>
+  <header class="topbar study">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" aria-label="סרט הביקורת · דף הבית">
+        <span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 4 20 12 7 20 7 4" fill="#FFFFFF"/></svg></span>
+        <span class="brand-copy"><span class="brand-name">סרט הביקורת</span><span class="brand-sub">מבחן חיזוי 1</span></span>
+      </a>
+    </div>
+  </header>
+  <main class="page">
+
+<section class="s-hero"><div class="hero-glow"></div><div class="kicker-row"><span class="kicker-pill">מבחן חיזוי 1 מתוך 3</span></div>
+<h1>ביקורת חשבונות ובעיות ביקורת מיוחדות</h1><p>שישה מקרים מקוריים במבנה של מבחן המועצה. כותבים תשובה מלאה, ורק אז פותחים את הפתרון.</p>
+<div class="s-stats"><div class="s-stat"><b>4</b><span>שעות</span></div><div class="s-stat"><b>6</b><span>שאלות, 31 סעיפים</span></div><div class="s-stat"><b>100%</b><span>משקל כולל</span></div></div></section>
+<div class="box warn"><strong>זה לא מבחן רשמי.</strong> המקרים, השמות והמספרים הומצאו לתרגול. שאלות אמיתיות של המועצה לא מופיעות כאן, כדי שיישארו לסימולציה.</div>
+<section class="q"><header><h2>הוראות</h2></header><ul class="rules"><li>חלק א: שאלות 1 עד 3, שעתיים, 50%. חלק ב: שאלות 4 עד 6, שעתיים, 50%.</li><li>כתוב תשובות מנומקות ותמציתיות, ושים דגש על העיקר.</li><li>חסר לך נתון? ציין הנחה סבירה והמשך.</li><li>מותר להיעזר בספרי התקנים המותרים במבחן. חוקים ותקנות שלא נכנסים, ענה עליהם מהזיכרון.</li></ul></section>
+<div class="toolbar"><div class="chips"><a class="chip" href="#q1">שאלה 1</a><a class="chip" href="#q2">שאלה 2</a><a class="chip" href="#q3">שאלה 3</a><a class="chip" href="#q4">שאלה 4</a><a class="chip" href="#q5">שאלה 5</a><a class="chip" href="#q6">שאלה 6</a><button class="chip" id="all" type="button" aria-pressed="false">הצג את כל הפתרונות</button></div></div>
+<div class="part"><h2>חלק א</h2><span>שעתיים · 50%</span></div>
+<section class="q" id="q1"><header><h2>שאלה מס' 1</h2><span class="pct">24%</span></header>
+<p>הנך משמש כרואה החשבון המבקר של חברת מחסני הקוטב בע"מ (להלן: "החברה"), חברה ציבורית המפעילה מרכזי אחסון בקירור. אתה עומד לחתום על דוח רואה החשבון המבקר לשנה שהסתיימה ביום 31.12.2026. המהותיות לדוחות הכספיים בכללותם נקבעה ל-4 מיליון ש"ח.</p>
+<p>להלן שישה אירועים. האירועים בלתי תלויים זה בזה, אלא אם נאמר אחרת.</p>
+<ol class="ev">
+<li><span class="num">1.</span><span>בפברואר 2027 הודיעה רשות מקרקעין לחברה על כוונתה להפקיע את הקרקע שעליה עומד המרכז הראשי, המייצר כמחצית מהכנסות החברה. בביאור לדוחות הכספיים ניתן לכך גילוי מלא ונאות.</span></li>
+<li><span class="num">2.</span><span>על פי היתר הפעילות, החברה חייבת לפרק את מערכות האמוניה בתום השימוש בהן ולטהר את הקרקע. לפי הערכה שהוכנה לבקשתך, נדרשת הפרשה של 9 מיליון ש"ח. ההנהלה מסרבת לרשום אותה בטענה ש"זה יקרה רק בעוד עשור".</span></li>
+<li><span class="num">3.</span><span>נגד החברה הוגשה תביעה של לקוח על סחורה שהתקלקלה. ההנהלה אוסרת עליך לפנות לעורך הדין החיצוני של החברה, בנימוק של חיסיון. לא מצאת דרך אחרת להעריך את התביעה. ההשפעה האפשרית מהותית, אך מוגבלת לסעיף אחד.</span></li>
+<li><span class="num">4.</span><span>בדוח הדירקטוריון נכתב כי שיעור התפוסה הממוצע במחסנים היה 97%. בביאור לדוחות הכספיים, שביקרת, מופיע שיעור של 81%. החברה מסרבת לתקן את דוח הדירקטוריון.</span></li>
+<li><span class="num">5.</span><span>בסיום הביקורת נותרו שלוש הצגות מוטעות שלא תוקנו: פחת חסר של 1.5 מיליון ש"ח, הפרשה לחובות מסופקים חסרה של 1.4 מיליון ש"ח והכנסה שהוקדמה בסך 1.6 מיליון ש"ח. סמנכ"ל הכספים טוען: "כל אחת מהן קטנה מהמהותיות, אין על מה לדבר".</span></li>
+<li><span class="num">6.</span><span>קבעת כי הכרה בהכנסה מחוזי אחסון רב שנתיים היא עניין מפתח בביקורת. המנכ"ל מבקש להשמיט את התיאור מהדוח, מאחר שהמתחרים ילמדו ממנו על מבנה החוזים.</span></li>
+</ol>
+<p>לגבי כל אחד מהאירועים, בנפרד: ציין ונמק כיצד עליך לפעול ומהי ההשפעה, אם ישנה, על דוח רואה החשבון המבקר. אין צורך לנסח את הדוח.</p>
+<h3 class="need">נדרש:</h3><div class="reqs">
+<div class="rq"><span class="num">1.</span><div><span>אירוע 1</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">705 ס' 6</span><span>אין הצגה מוטעית ואין הגבלה, והגילוי נאות. לכן <b class="k">חוות הדעת נשארת בלתי מסויגת</b>.</span></li><li><span class="sec">706 ס' 8</span><span>העניין יסודי להבנת הדוחות וניתן לו גילוי נאות, ולכן מתאימה <b class="k">פסקת הדגש עניין</b>. אירוע משמעותי אחרי תאריך המאזן הוא דוגמה שמופיעה בסעיף א5.</span></li><li><span class="sec">706 ס' 8(ב)</span><span>בחברה ציבורית חל גם תקן 701. אם העניין נקבע כ<b class="k">עניין מפתח</b>, הוא יתואר שם ולא בהדגש עניין.</span></li><li><span class="sec">706 ס' 9</span><span>הפסקה בחלק נפרד, עם הכותרת "הדגש עניין", הפניה לביאור ואמירה שחוות הדעת אינה משתנה בגינה.</span></li><li><span class="sec">570 ס' 3</span><span>מאחר שמדובר במחצית מההכנסות, יש לבחון תחילה אם נוצרים <b class="k">ספקות בעסק החי</b>. אם כן, הטיפול לפי תקן 570 ולא בהדגש עניין רגיל.</span></li></ul><div class="box warn"><strong>טעות נפוצה:</strong> לתת הסתייגות על דבר שניתן לו גילוי מלא.</div></div></details></div></div>
+<div class="rq"><span class="num">2.</span><div><span>אירוע 2</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">705 ס' 6(א)</span><span>אי רישום הפרשה נדרשת הוא <b class="k">הצגה מוטעית</b>. 9 מיליון ש"ח גבוהים מהמהותיות.</span></li><li><span class="sec">450 ס' 12</span><span>לדווח בכתב, עם הגילוי, על ההצגה המוטעית המהותית ולהעלות את הצורך בתיקון. בחברה שחל עליה תקן 911 הדיווח הוא לגורמים שמדווחים להם על חולשה מהותית.</span></li><li><span class="sec">705 ס' 7(א)</span><span>ההשפעה מהותית אך אינה נרחבת, ולכן <b class="k">חוות דעת מסויגת</b>: "פרט להשפעות העניין" (סעיף 17).</span></li><li><span class="sec">705 ס' 20, 21</span><span>לפני כן תבוא פסקת "בסיס לחוות דעת מסויגת", שמתארת את העניין ו<b class="k">מכמתת</b> את ההשפעה, אם מעשי.</span></li><li><span class="sec">705 ס' 8</span><span>אם ההשפעה הייתה גם נרחבת, חוות הדעת הייתה שלילית.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">3.</span><div><span>אירוע 3</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">501 ס' 25</span><span>סירוב הנהלה לאפשר קשר עם עורך הדין הוא <b class="k">הגבלה על היקף הביקורת</b>.</span></li><li><span class="sec">705 ס' 11</span><span>לבקש מההנהלה להסיר את ההגבלה.</span></li><li><span class="sec">705 ס' 12</span><span>לא הוסרה: לתקשר עם המופקדים על ממשל תאגידי ולבדוק אם יש <b class="k">נהלים חלופיים</b>. לפי הנתונים אין.</span></li><li><span class="sec">705 ס' 13(א)</span><span>ההשפעה האפשרית מהותית אך אינה נרחבת: <b class="k">הסתייגות מחמת הגבלה</b>, בנוסח "פרט להשפעות האפשריות" (סעיף 17).</span></li><li><span class="sec">705 ס' 13(ב)</span><span>אילו הייתה גם נרחבת: לפרוש אם הדבר מעשי, ואם לא, <b class="k">להימנע</b>.</span></li></ul><div class="box warn"><strong>טעות נפוצה:</strong> מילה אחת מבדילה בין הנוסחים. הצגה מוטעית: "השפעות". הגבלה: "השפעות אפשריות".</div></div></details></div></div>
+<div class="rq"><span class="num">4.</span><div><span>אירוע 4</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">720 ס' 5, 7</span><span>דוח הדירקטוריון הוא <b class="k">מידע אחר</b>. קראת אותו ומצאת אי התאמה מהותית. קודם מבררים מה דורש תיקון. כאן הדוחות הכספיים נכונים והמידע האחר שגוי.</span></li><li><span class="sec">720 ס' 9</span><span>החברה מסרבת לתקן: <b class="k">הודעה בכתב ליו"ר הדירקטוריון</b>, ואם לא תוקן, דיווח בישיבת הדירקטוריון שמאשרת את הדוחות.</span></li><li><span class="sec">720 ס' 10</span><span>לפני החתימה מקבלים ייעוץ משפטי. <b class="k">אין מתייחסים לעניין בדוח רואה החשבון המבקר</b>.</span></li><li><span class="sec">720 ס' 8</span><span>אילו הדוחות הכספיים היו שגויים והחברה הייתה מסרבת לתקן, היינו מטפלים לפי תקן 705.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">5.</span><div><span>אירוע 5</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">450 ס' 11</span><span>מעריכים כל הצגה מוטעית <b class="k">לבדה ובמצטבר</b>. שלושתן מגדילות את הרווח: 1.5 + 1.4 + 1.6 = <b class="k">4.5 מיליון ש"ח</b>, מעל המהותיות.</span></li><li><span class="sec">450 ס' 8, 9</span><span>לבקש תיקון, ואם מסרבים, להבין את הסיבות ולהביא אותן בחשבון.</span></li><li><span class="sec">450 ס' 12</span><span>לדווח בכתב לגורמים המתאימים, לפרט מה תוקן ומה לא ומה ההשפעה על חוות הדעת.</span></li><li><span class="sec">450 ס' 14</span><span>הצהרה בכתב שהסכומים אינם מהותיים <b class="k">אינה מספיקה</b> כשהמבקר עצמו הסיק אחרת.</span></li><li><span class="sec">240 ס' 76(ב)</span><span>שלוש הטעויות מגדילות את הרווח, ושתיים מהן אומדנים. יש לשקול אם הן מעידות על <b class="k">הטיה של ההנהלה</b>.</span></li><li><span class="sec">705 ס' 7(א)</span><span>לא תוקן: חוות דעת מסויגת. די בתיקון שמוריד את המצטבר אל מתחת למהותיות, ואז בוחנים שוב את היתרה.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">6.</span><div><span>אירוע 6</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">701 ס' 14</span><span>המבקר <b class="k">חייב</b> לתאר כל עניין מפתח. הפטור היחיד הוא כשחוק או רגולציה <b class="k">אוסרים</b> גילוי. חשש ממתחרים אינו כזה.</span></li><li><span class="sec">701 ס' 13</span><span>אפשר לנסח בזהירות, אבל חובה לכלול: מהות העניין, מדוע הוא עניין מפתח, כיצד טופל בביקורת והפניה לביאור.</span></li><li><span class="sec">701 ס' א52, א56</span><span>אם יש ספק בשאלה המשפטית, מקבלים ייעוץ משפטי. אפשר לעודד את החברה להרחיב את הגילוי שלה.</span></li><li><span class="sec">701 ס' 17</span><span>לתקשר את עניין המפתח עם המופקדים על ממשל תאגידי.</span></li></ul></div></details></div></div>
+</div><details class="srcs"><summary><span>על מה הפתרון מבוסס (מגלה את הנושאים)</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="links"><a class="dlink" href="https://drive.google.com/file/d/1N0VaCuUXGZTRIq6qFMn3qZ1IaKKGRrH7/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 240</span></a><a class="dlink" href="chapter2.html?scene=0"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 240</span></a><a class="dlink" href="https://drive.google.com/file/d/1t2OoNIJnZbnfOIb24Ay6vigmS_RjqCon/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 450</span></a><a class="dlink" href="chapter3.html?scene=12"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 450</span></a><a class="dlink" href="https://drive.google.com/file/d/1FxFYg1u0gxwCSd0CNX_vxeD2pbDgkf9c/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 501</span></a><a class="dlink" href="chapter3.html?scene=1"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 501</span></a><a class="dlink" href="https://drive.google.com/file/d/1YR2a_qU-Fcid9bjyPrvO_jYTA6Dgf_m9/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 570</span></a><a class="dlink" href="chapter4.html?scene=13"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 570</span></a><a class="dlink" href="https://drive.google.com/file/d/1LvqcCraCuE1EEc9yprDBf7DCQFKBqYxB/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 701</span></a><a class="dlink" href="chapter6.html?scene=3"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 701</span></a><a class="dlink" href="https://drive.google.com/file/d/1lMFaJyowFC_fcnDMnJtCgmppGVPdcrcV/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 705</span></a><a class="dlink" href="chapter5.html?scene=9"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 705</span></a><a class="dlink" href="https://drive.google.com/file/d/1bW3N4diPI7AFqHJjrFhBDSXibYjAdWho/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 706</span></a><a class="dlink" href="chapter6.html?scene=1"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 706</span></a><a class="dlink" href="https://drive.google.com/file/d/1Wo4kn4hYCBzV_ix9rncRvFIgYzoCvXkD/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 720</span></a><a class="dlink" href="chapter6.html?scene=7"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 720</span></a></div></details></section><section class="q" id="q2"><header><h2>שאלה מס' 2</h2><span class="pct">16%</span></header>
+<p>אתה מבקר לראשונה את מועדוני פעימה בע"מ (להלן: "החברה"), חברה פרטית המפעילה רשת של 11 מכוני כושר. להלן נתונים ליום 31.12.2026 ולאחריו:</p>
+<ol class="ev">
+<li><span class="num">1.</span><span>גירעון בהון: 6 מיליון ש"ח. גירעון בהון החוזר: 14 מיליון ש"ח. הפסד לשנה: 9 מיליון ש"ח.</span></li>
+<li><span class="num">2.</span><span>הלוואה של 12 מיליון ש"ח עומדת לפירעון באוקטובר 2027. הבנק הודיע שטרם החליט אם יאריך אותה.</span></li>
+<li><span class="num">3.</span><span>ההנהלה הציגה תחזית תזרים ל-2027 שבבסיסה גידול של 30% במספר המנויים. בשלוש השנים האחרונות הגידול הממוצע היה 4%.</span></li>
+<li><span class="num">4.</span><span>החברה מנהלת משא ומתן למכירת שני סניפים.</span></li>
+<li><span class="num">5.</span><span>בעל המניות היחיד מסר מכתב שבו כתב: "בכוונתי לעמוד לצד החברה ולסייע לה ככל שאוכל".</span></li>
+</ol>
+<h3 class="need">נדרש:</h3><div class="reqs">
+<div class="rq"><span class="num">1.</span><div><span>אילו סימנים בנתונים מעוררים ספק לגבי המשך קיומה של החברה כעסק חי?</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">570 ס' 8.1.1</span><span>גירעון בהון של 6 מיליון ש"ח.</span></li><li><span class="sec">570 ס' 8.1.2</span><span>גירעון בהון החוזר של 14 מיליון ש"ח.</span></li><li><span class="sec">570 ס' 8.1.3</span><span>הלוואה של 12 מיליון ש"ח שמועד פירעונה קרוב, בלי הסכמה להארכה.</span></li><li><span class="sec">570 ס' 8.1.7</span><span>הפסדים תפעוליים כבדים. ההפסד הנתון הוא הפסד לשנה, ולכן מניחים שמקורו בפעילות.</span></li><li><span class="sec">570 ס' 8.1.4</span><span>מכירת סניפים. אם התמורה מיועדת לפירעון חובות, גם זה סימן.</span></li><li><span class="sec">570 ס' 4</span><span>התקופה הנבחנת היא <b class="k">עד שנה מתאריך המאזן</b>, ומועד הפירעון באוקטובר 2027 נמצא בתוכה.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">2.</span><div><span>אילו נהלים תבצע ביחס לתחזית התזרים ולתוכניות ההנהלה?</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">570 ס' 13.1</span><span>לנתח את התחזית ולדון בה עם ההנהלה. לבדוק את <b class="k">ההנחה של 30%</b> מול 4% בפועל, ולהריץ את התחזית גם בהנחה שמרנית.</span></li><li><span class="sec">570 ס' 13.3</span><span>להשוות את התחזית לנתונים בפועל אחרי תאריך המאזן: כמה מנויים נוספו ונטשו בינואר ובפברואר.</span></li><li><span class="sec">570 ס' 13.5</span><span>לקרוא את תנאי ההלוואה ולבדוק אם הופרו.</span></li><li><span class="sec">570 ס' 13.6, 13.7</span><span>לקרוא פרוטוקולים ולברר עם עורך הדין על תביעות.</span></li><li><span class="sec">570 ס' 13.8, 13.9</span><span>לבדוק את ההסכמים: מה הבנק התחייב, מה מצב המשא ומתן על הסניפים ומה המחיר.</span></li><li><span class="sec">570 ס' 13.11</span><span>לדון עם ההנהלה בסימנים ובתוכניות, ולקבל הצהרות בכתב לפי תקן 580 סעיף 11א.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">3.</span><div><span>האם מכתב בעל המניות מסיר את הספק? נמק.</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">570 ס' 9.5</span><span><b class="k">ערבות אישית</b> של הבעלים היא גורם ממתן אפשרי. המכתב כאן אינו ערבות. אין בו סכום, מועד או התחייבות.</span></li><li><span class="sec">570 ס' 13.8</span><span>בודקים שני דברים: האם ההתחייבות <b class="k">ניתנת לאכיפה</b>, והאם לבעלים יש <b class="k">יכולת כספית</b> לעמוד בה.</span></li><li><span class="sec">570 ס' 10</span><span>גורמים ממתנים נשקלים <b class="k">בזהירות</b>.</span></li><li><span class="sec">מסקנה</span><span>במצבו הנוכחי המכתב אינו מסיר את הספק. לבקש התחייבות משפטית בסכום מוגדר לתקופה של שנה לפחות מתאריך המאזן, וראיות ליכולת.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">4.</span><div><span>מה ההשפעה על דוח רואה החשבון המבקר בכל אחד מהמצבים: (א) נותר ספק משמעותי והגילוי נאות; (ב) נותר ספק משמעותי ואין גילוי נאות; (ג) ההנהלה מסרבת להצהיר בכתב לגבי הנחת העסק החי.</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">570 ס' 17, 18</span><span><b class="k">(א)</b> חוות דעת בלתי מסויגת, עם פסקה נפרדת בכותרת <b class="k">"ספקות משמעותיים בדבר העסק החי"</b> אחרי "בסיס לחוות הדעת". היא מפנה לביאור ומציינת שחוות הדעת אינה מסויגת.</span></li><li><span class="sec">570 ס' 17, 20</span><span><b class="k">(ב)</b> חוות דעת <b class="k">מסויגת או שלילית</b>, לפי מידת ההשפעה.</span></li><li><span class="sec">580 ס' 19, 20(ב)</span><span><b class="k">(ג)</b> לדון עם ההנהלה והדירקטוריון, לשקול מחדש את היושרה שלהם, ובהיעדר ההצהרה לפי סעיף 11א <b class="k">להימנע ממתן חוות דעת</b>.</span></li><li><span class="sec">570 ס' 20ב</span><span>בכל המצבים: לתקשר את העניין עם המופקדים על ממשל תאגידי.</span></li></ul><div class="box warn"><strong>טעות נפוצה:</strong> זו אינה פסקת הדגש עניין רגילה. יש לה כותרת ומיקום משלה.</div></div></details></div></div>
+</div><details class="srcs"><summary><span>על מה הפתרון מבוסס (מגלה את הנושאים)</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="links"><a class="dlink" href="https://drive.google.com/file/d/1YR2a_qU-Fcid9bjyPrvO_jYTA6Dgf_m9/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 570</span></a><a class="dlink" href="chapter4.html?scene=13"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 570</span></a><a class="dlink" href="https://drive.google.com/file/d/142bR1-fLdh_ZMcW81DEsVXdbu4YM3kzS/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 580</span></a><a class="dlink" href="chapter5.html?scene=1"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 580</span></a><a class="dlink" href="https://drive.google.com/file/d/1lMFaJyowFC_fcnDMnJtCgmppGVPdcrcV/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 705</span></a><a class="dlink" href="chapter5.html?scene=9"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 705</span></a></div></details></section><section class="q" id="q3"><header><h2>שאלה מס' 3</h2><span class="pct">10%</span></header>
+<p>ענה בקצרה על השאלות הבאות. נמק ובסס את תשובותיך.</p>
+<h3 class="need">נדרש:</h3><div class="reqs">
+<div class="rq"><span class="num">1.</span><div><span>מכתב ההתקשרות לביקורת נחתם בידי סמנכ"ל הכספים בלבד, והצוות כבר התחיל לעבוד. האם הדבר תקין?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">210 ס' 5</span><span>לא. המכתב ממוען לישות ולדירקטוריון באמצעות היו"ר והמנכ"ל. <b class="k">שניהם חותמים</b>, ובאישור הדירקטוריון.</span></li><li><span class="sec">210 ס' 4</span><span>הביקורת מתחילה <b class="k">רק אחרי</b> שהמכתב נחתם ואושר בכתב. יש לעצור ולהשלים חתימות.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">2.</span><div><span>לקוח שעבר למשרד אחר דורש את ניירות העבודה: "שילמתי עליהם, הם שלי". האם הוא צודק?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">230 ס' 17</span><span>לא. תיעוד הביקורת הוא בבעלותו ובקניינו של <b class="k">המבקר</b>, גם אם הלקוח שילם על הביקורת.</span></li><li><span class="sec">230 ס' א25</span><span>לחברה, לכל אורגן ולכל נושא משרה בה <b class="k">אין זכות לקבל</b> מסמכים שהם תיעוד ביקורת.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">3.</span><div><span>המהותיות לדוחות בכללותם היא 5 מיליון ש"ח. בביאור על שכר הדירקטורים נמצאה טעות של 700 אלף ש"ח. האם ניתן להתעלם ממנה?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">320 ס' 10</span><span>לא בהכרח. כשסביר שהצגה מוטעית <b class="k">נמוכה יותר</b> בגילוי מסוים תשפיע על החלטות המשתמשים, קובעים לו מהותיות נפרדת.</span></li><li><span class="sec">450 ס' 11</span><span>מעריכים גם את <b class="k">המהות</b> והנסיבות, לא רק את הסכום.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">4.</span><div><span>מתמחה מציע לבסס את ביקורת המלאי, שהוא יתרה מהותית, על השוואת ימי מלאי לשנה קודמת. האם די בכך?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">520 ס' 15(א)</span><span>לא. ככל שהיתרה מהותית יותר, נשענים פחות על נהלים אנליטיים. המלאי הוא הדוגמה של התקן ליתרה שבה <b class="k">אין להסתפק בהם</b>.</span></li><li><span class="sec">501 ס' 5</span><span>כשהמלאי מהותי נדרשת <b class="k">נוכחות בספירה</b>, אלא אם אינה מעשית.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">5.</span><div><span>בדוחות של שנת 2026 מוצגים מספרי השוואה לשנת 2025, שלא בוקרו מעולם. כיצד יתייחס לכך המבקר?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">710 ס' 14</span><span>יוסיף <b class="k">פסקת עניין אחר</b> שמציינת שמספרי ההשוואה לא בוקרו.</span></li><li><span class="sec">710 ס' 14</span><span>הציון הזה <b class="k">אינו פוטר</b> אותו מהשגת ראיות על יתרות הפתיחה, לפי תקן 510.</span></li></ul></div></details></div></div>
+</div><details class="srcs"><summary><span>על מה הפתרון מבוסס (מגלה את הנושאים)</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="links"><a class="dlink" href="https://drive.google.com/file/d/1sxOpo6KOCyoY-ZNP5Ar5uIaUX1kIlUI2/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 210</span></a><a class="dlink" href="chapter1.html?scene=0"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 210</span></a><a class="dlink" href="https://drive.google.com/file/d/1QFK3cCgLirqF75kzkRq_qnFcDII_FKb1/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 230</span></a><a class="dlink" href="chapter6.html?scene=12"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 230</span></a><a class="dlink" href="https://drive.google.com/file/d/12vPN-XNm4qHKaaDmnaRKvUsCIUH_Fotq/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 320</span></a><a class="dlink" href="chapter2.html?scene=3"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 320</span></a><a class="dlink" href="https://drive.google.com/file/d/1t2OoNIJnZbnfOIb24Ay6vigmS_RjqCon/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 450</span></a><a class="dlink" href="chapter3.html?scene=12"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 450</span></a><a class="dlink" href="https://drive.google.com/file/d/1FxFYg1u0gxwCSd0CNX_vxeD2pbDgkf9c/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 501</span></a><a class="dlink" href="chapter3.html?scene=1"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 501</span></a><a class="dlink" href="https://drive.google.com/file/d/17P6BjhfNsgT5P2bqI19plZeg-gqGwTsp/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 510</span></a><a class="dlink" href="https://drive.google.com/file/d/1lCR0549CfH50-YLp5b2ujL-uKaGwF_IX/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 520</span></a><a class="dlink" href="chapter3.html?scene=9"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 520</span></a><a class="dlink" href="https://drive.google.com/file/d/1zWtKFTMlCH9YLoM11Wvx_bhxA_373p7a/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 710</span></a><a class="dlink" href="chapter6.html?scene=5"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 710</span></a></div></details></section>
+<div class="part"><h2>חלק ב</h2><span>שעתיים · 50%</span></div>
+<section class="q" id="q4"><header><h2>שאלה מס' 4</h2><span class="pct">22%</span></header>
+<p>מטעי ארבל בע"מ (להלן: "החברה") היא חברה פרטית המגדלת אבוקדו. בדוחות הכספיים ליום 31.12.2026 נכלל פרי על העצים בשווי הוגן של 38 מיליון ש"ח, כשליש מהמאזן. המהותיות לביצוע היא 2.5 מיליון ש"ח והמהותיות לדוחות בכללותם 3 מיליון ש"ח. אלה פרטים נוספים:</p>
+<ol class="ev">
+<li><span class="num">1.</span><span>השווי נקבע בידי שמאי שהחברה שכרה. שכרו נקבע כאחוז מהשווי שיצא בהערכה.</span></li>
+<li><span class="num">2.</span><span>השמאי הניח מחיר גבוה ב-20% מהממוצע של שלוש השנים האחרונות, ויבול גבוה ב-15% מהיבול שהושג אי פעם. לא ניתן לכך הסבר.</span></li>
+<li><span class="num">3.</span><span>שטחי המטעים ומספר העצים נלקחו מגיליון אלקטרוני שמנהל המטע מעדכן לבדו.</span></li>
+<li><span class="num">4.</span><span>מענק המנכ"ל נגזר מהרווח הנקי.</span></li>
+<li><span class="num">5.</span><span>תקן 41 מטיל את השינוי בשווי ההוגן ישירות לרווח והפסד.</span></li>
+</ol>
+<h3 class="need">נדרש:</h3><div class="reqs">
+<div class="rq"><span class="num">1.</span><div><span>האם סעיף זה הוא סיכון משמעותי? פרט את גורמי הסיכון וציין מה נגזר מהקביעה לגבי עבודת הביקורת.</span> <b class="m">(6%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">315 ס' 108, 109</span><span>כן. המבקר קובע זאת ב<b class="k">שיקול דעת</b>, לפי אופי הסיכון, גודל ההשפעה והסבירות, ו<b class="k">בהתעלם מהבקרות</b> הקיימות.</span></li><li><span class="sec">315 ס' 112</span><span>אומדן שווי הוגן הוא עניין שיפוטי, עם אי ודאות גבוהה.</span></li><li><span class="sec">גורמי סיכון</span><span>יתרה גדולה פי 12 מהמהותיות. הנחות שאינן נתמכות בעבר. שמאי ששכרו תלוי בתוצאה. נתוני בסיס שבשליטת אדם אחד. מענק שיוצר <b class="k">תמריץ</b> להגדיל את הרווח.</span></li><li><span class="sec">240 ס' 12, 72</span><span>תמריץ והזדמנות הם שניים ממרכיבי משולש התרמית. נדרשת סקירה של אומדנים לאיתור <b class="k">הטיה</b>.</span></li><li><span class="sec">315 ס' 113</span><span>להבין ולהעריך את <b class="k">תכנון הבקרות</b> על האומדן ואם יושמו.</span></li><li><span class="sec">330 ס' 51</span><span>לבצע <b class="k">נהלים מבססים שמכוונים ספציפית</b> לסיכון. אם מסתמכים רק עליהם, הם חייבים לכלול בדיקות פרטים (סעיף 52).</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">2.</span><div><span>מה עליך לבדוק לגבי השמאי ועבודתו, ומה משמעות שיטת התשלום לו?</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">620 ס' 8</span><span><b class="k">כשירות</b>: רישיון או חברות בגוף מקצועי, ניסיון ומוניטין בהערכת מטעים.</span></li><li><span class="sec">620 ס' 9</span><span><b class="k">אובייקטיביות</b>: שכר שהוא אחוז מהשווי יוצר לו עניין ישיר בתוצאה גבוהה.</span></li><li><span class="sec">620 ס' 10</span><span>כשיש ספק באובייקטיביות: לדון עם ההנהלה, להרחיב נהלים או לפנות ל<b class="k">מומחה אחר</b>.</span></li><li><span class="sec">620 ס' 12</span><span>להעריך את עבודתו כראיה: נתוני המקור, ההנחות והשיטות, עקביות מול תקופות קודמות והתאמה להיכרות שלך עם העסק.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">3.</span><div><span>אילו נהלים תבצע לגבי ההנחות והנתונים שבבסיס ההערכה?</span> <b class="m">(6%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">545 ס' 39, 44</span><span>לזהות את <b class="k">ההנחות המשמעותיות</b>: אלה שהשווי רגיש להן או שקל להטות. כאן: מחיר, יבול ושיעור היוון.</span></li><li><span class="sec">545 ס' 40, 47</span><span>לבדוק אם ההנחות סבירות ועקביות עם השוק, עם <b class="k">ניסיון העבר</b> ועם התוכניות. פער של 20% ו-15% דורש הסבר וראיות.</span></li><li><span class="sec">545 ס' 42</span><span>לבדוק את המקור של כל הנחה ואת מהימנותו: מחירון שוק, חוזי מכירה חתומים, דוחות יבול.</span></li><li><span class="sec">545 ס' 45</span><span>לבקש או לבצע <b class="k">ניתוח רגישות</b> למחיר וליבול.</span></li><li><span class="sec">545 ס' 50, 500 ס' 11</span><span>לבדוק את <b class="k">הנתונים</b>: שלמות ודיוק של הגיליון. מדידת שטח, ספירת עצים מדגמית, השוואה לתצלום או לתעודות.</span></li><li><span class="sec">545 ס' 52, 53</span><span>לבנות <b class="k">אומדן עצמאי</b>, ולבדוק את המכירות בפועל אחרי תאריך המאזן.</span></li><li><span class="sec">545 ס' 63</span><span>לקבל הצהרות בכתב על סבירות ההנחות.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">4.</span><div><span>האומדן העצמאי שלך נע בין 29 ל-33 מיליון ש"ח. ההנהלה מסרבת לשנות את הסכום. מה המשמעות?</span> <b class="m">(3%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">540 ס' 27</span><span>הסכום של ההנהלה נמצא <b class="k">מחוץ לטווח הסביר</b>. הפער מהקצה הקרוב הוא לפחות 38 פחות 33, כלומר <b class="k">5 מיליון ש"ח</b>, מעל המהותיות.</span></li><li><span class="sec">540 ס' 27</span><span>מבקשים תיקון. סירוב הופך את ההפרש ל<b class="k">הצגה מוטעית</b>, שנבחנת יחד עם כל האחרות.</span></li><li><span class="sec">540 ס' 29, 705 ס' 7</span><span>ההשפעה מהותית: חוות דעת מסויגת. אם היא גם נרחבת, שלילית. כאן היתרה היא שליש מהמאזן, ולכן יש לנמק למה כן או לא.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">5.</span><div><span>בשנה שעברה נבדקה הבקרה על אישור ההערכות ונמצאה אפקטיבית. היא לא השתנתה. האם אפשר להסתמך על הבדיקה ההיא?</span> <b class="m">(3%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">330 ס' 44</span><span>לא. כשמתכננים להסתמך על בקרה שמטפלת ב<b class="k">סיכון משמעותי</b>, חייבים לבדוק אותה <b class="k">בתקופה השוטפת</b>.</span></li><li><span class="sec">330 ס' 41</span><span>הכלל שמאפשר לבדוק בקרה שלא השתנתה אחת לשלוש ביקורות <b class="k">אינו חל</b> על סיכון משמעותי.</span></li><li><span class="sec">330 ס' 49</span><span>בכל מקרה נדרשים נהלים מבססים ליתרה מהותית.</span></li></ul></div></details></div></div>
+</div><details class="srcs"><summary><span>על מה הפתרון מבוסס (מגלה את הנושאים)</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="links"><a class="dlink" href="https://drive.google.com/file/d/1N0VaCuUXGZTRIq6qFMn3qZ1IaKKGRrH7/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 240</span></a><a class="dlink" href="chapter2.html?scene=0"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 240</span></a><a class="dlink" href="https://drive.google.com/file/d/1fsCzqY03N7kMBe4g2AenOFTcozj1vHcz/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 315</span></a><a class="dlink" href="chapter1.html?scene=5"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 315</span></a><a class="dlink" href="https://drive.google.com/file/d/1GutMKU1Zrks0pdl9JUUaOCuGyJfr0fws/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 330</span></a><a class="dlink" href="chapter2.html?scene=5"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 330</span></a><a class="dlink" href="https://drive.google.com/file/d/10ECte4PVwm3iU1aJNw6LyBmBNhz_rjw9/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 500</span></a><a class="dlink" href="chapter2.html?scene=8"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 500</span></a><a class="dlink" href="https://drive.google.com/file/d/1EeBgoO22hBexfaQwu7kuPTkYhBozn8Gi/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 540</span></a><a class="dlink" href="chapter4.html?scene=5"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 540</span></a><a class="dlink" href="https://drive.google.com/file/d/1eHvOvtRxCgifzbyJXviv0KdWseVptw2Z/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 545</span></a><a class="dlink" href="https://drive.google.com/file/d/1e3cTbOhVTSFpAruAuPu_tqg4klNE6Ky4/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 620</span></a><a class="dlink" href="chapter5.html?scene=7"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 620</span></a><a class="dlink" href="https://drive.google.com/file/d/1lMFaJyowFC_fcnDMnJtCgmppGVPdcrcV/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 705</span></a><a class="dlink" href="chapter5.html?scene=9"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 705</span></a></div></details></section><section class="q" id="q5"><header><h2>שאלה מס' 5</h2><span class="pct">12%</span></header>
+<p>מכללת אופק בע"מ מעסיקה כ-1,400 מרצים לפי שעה. חישוב השכר מתבצע כולו אצל לשכת שירות חיצונית: המכללה מעבירה קובץ שעות חודשי, והלשכה מחשבת, מפיקה תלושים ומעבירה קובץ תשלום לבנק. השכר הוא ההוצאה הגדולה ביותר בדוחות. סמנכ"לית הכספים מסרה לך דוח של מבקר הלשכה, מסוג א', ליום 30.9.2026, ואמרה: "הדוח נקי, אז אין צורך לבדוק שכר".</p>
+<h3 class="need">נדרש:</h3><div class="reqs">
+<div class="rq"><span class="num">1.</span><div><span>כיצד תשיג הבנה של פעילות הלשכה ותעריך את הסיכון?</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">402 ס' 5</span><span>להבין את <b class="k">משמעות השירות</b>: סוג העסקאות, היקפן, מה עושה הלשכה ומה נשאר במכללה, תנאי החוזה ומהימנות הלשכה.</span></li><li><span class="sec">402 ס' 7</span><span>השירות משמעותי, ולכן חובה להבין גם את הלשכה ואת <b class="k">הבקרה הפנימית שלה</b>, במידה שמספיקה לזיהוי ולהערכה של הסיכונים.</span></li><li><span class="sec">402 ס' 9</span><span>הדוח של מבקר הלשכה יכול לסייע בהבנה. יש לבחון את <b class="k">כשירותו המקצועית</b>.</span></li><li><span class="sec">402 ס' 8</span><span>לא מספיק: לבקש, <b class="k">באמצעות המכללה</b>, שמבקר הלשכה יבצע נהלים או שיתאפשר ביקור בלשכה.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">2.</span><div><span>האם סמנכ"לית הכספים צודקת? כיצד אפשר להשיג ראיה לכך שהבקרות בלשכה פועלות?</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">402 ס' 12, 14</span><span>לא. דוח <b class="k">סוג א'</b> עוסק בתכנון ובביצוע של הבקרות. הוא <b class="k">אינו ראיה לאפקטיביות</b>.</span></li><li><span class="sec">402 ס' 10</span><span>יש שלוש דרכים: לבדוק את <b class="k">בקרות המכללה</b> על הלשכה, לקבל דוח <b class="k">סוג ב'</b>, או לבקר בלשכה ולבדוק בה בקרות.</span></li><li><span class="sec">402 ס' 15</span><span>גם בדוח סוג ב' בודקים: האם הבקרות רלוונטיות, <b class="k">איזו תקופה</b> נבדקה וכמה זמן עבר מאז.</span></li><li><span class="sec">330 ס' 49</span><span>השכר מהותי, ולכן נדרשים נהלים מבססים בכל מקרה.</span></li><li><span class="sec">402 ס' 18</span><span>בדוח המבקר של המכללה <b class="k">לא מזכירים</b> את הדוח של מבקר הלשכה.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">3.</span><div><span>הצע ארבע בקרות שהמכללה עצמה יכולה להפעיל על השכר, והסבר מה כל אחת מונעת או מגלה.</span> <b class="m">(4%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">בקרה 1</span><span>אישור ראש חוג לקובץ השעות לפני שליחה. <b class="k">מונעת</b> תשלום על שעות שלא ניתנו.</span></li><li><span class="sec">בקרה 2</span><span>סכומי ביקורת: השוואת מספר המרצים וסך השעות שנשלחו למה שהלשכה עיבדה. <b class="k">מגלה</b> שורות שאבדו או נוספו.</span></li><li><span class="sec">בקרה 3</span><span>דוח חריגים חודשי: מרצה חדש, שינוי בתעריף, שינוי בחשבון בנק. נבדק בידי מי <b class="k">שאינו מזין</b> נתונים. מגלה עובד פיקטיבי.</span></li><li><span class="sec">בקרה 4</span><span>התאמה בין סך הנטו, קובץ התשלום לבנק והרישום בהנהלת החשבונות. מגלה תשלום שגוי או כפול.</span></li><li><span class="sec">315 ס' 90</span><span>הבקרות נשענות על סוגי הפעולות שבתקן: הרשאות, סקירת ביצועים, עיבוד מידע והפרדת תפקידים.</span></li><li><span class="sec">402 ס' 10</span><span>אם יימצאו אפקטיביות, אפשר להסתמך עליהן בלי להיכנס ללשכה.</span></li></ul></div></details></div></div>
+</div><details class="srcs"><summary><span>על מה הפתרון מבוסס (מגלה את הנושאים)</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="links"><a class="dlink" href="https://drive.google.com/file/d/1fsCzqY03N7kMBe4g2AenOFTcozj1vHcz/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 315</span></a><a class="dlink" href="chapter1.html?scene=5"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 315</span></a><a class="dlink" href="https://drive.google.com/file/d/1GutMKU1Zrks0pdl9JUUaOCuGyJfr0fws/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 330</span></a><a class="dlink" href="chapter2.html?scene=5"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 330</span></a><a class="dlink" href="https://drive.google.com/file/d/1mqoJRFEL94NprVYX-iPsM1JICYw1hLmQ/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 402</span></a><a class="dlink" href="chapter8.html?scene=11"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 402</span></a></div></details></section><section class="q" id="q6"><header><h2>שאלה מס' 6</h2><span class="pct">16%</span></header>
+<p>ענה בקצרה על השאלות הבאות. נמק ובסס את תשובותיך.</p>
+<h3 class="need">נדרש:</h3><div class="reqs">
+<div class="rq"><span class="num">1.</span><div><span>במהלך הביקורת גילית שקופאי זוטר לקח 900 ש"ח מהקופה. הסכום זניח. האם לדווח?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">240 ס' 93, 94</span><span>כן. חשד לתרמית מדווח <b class="k">בהקדם</b> לדרג הניהולי המתאים, <b class="k">גם כשהעניין זניח</b>. לרוב, דרג אחד לפחות מעל המעורבים.</span></li><li><span class="sec">240 ס' 95</span><span>דיווח לדירקטוריון נדרש כשמעורבים הנהלה, עובדים בעלי תפקיד משמעותי בבקרה, או כשיש הצגה מוטעית מהותית. כאן לא.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">2.</span><div><span>צוות הביקורת בדק את כל החשבוניות מעל 100 אלף ש"ח, מצא שגיאה של 1%, והחיל את השיעור הזה על כל האוכלוסייה. מה דעתך?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">530 ס' 26, 27</span><span>זו <b class="k">בחירה סלקטיבית</b> של פריטים ולא דגימה. <b class="k">אין להשליך</b> את התוצאה על שאר האוכלוסייה.</span></li><li><span class="sec">530 ס' 27</span><span>יש לשקול אם שאר האוכלוסייה מהותית ומצריכה ראיות נוספות, למשל מדגם.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">3.</span><div><span>אחרי תאריך דוח המבקר, אך לפני הוצאת הדוחות, תוקן ביאור אחד בעקבות פשרה בתביעה. האם חובה להאריך את כל נוהלי האירועים המאוחרים עד היום?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">560 ס' 11</span><span>ברירת המחדל: כן, ונותנים דוח בתאריך חדש.</span></li><li><span class="sec">560 ס' 12</span><span>אם אין איסור בדין והתיקון ואישורו הוגבלו לאירוע, אפשר <b class="k">להגביל את הנהלים לתיקון בלבד</b>: תאריך נוסף בדוח שמוגבל לביאור, או דוח חדש עם פסקת הדגש עניין או עניין אחר.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">4.</span><div><span>המבקר הפנימי ספר מלאי בכל 20 הסניפים. האם אפשר לבטל את נוכחותך בספירות?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">610 ס' 10</span><span>לא לבטל. עבודת הביקורת הפנימית יכולה לשנות את האופי והעיתוי ול<b class="k">צמצם</b> את ההיקף, אך לא לבטל אותו.</span></li><li><span class="sec">610 ס' 4, 16</span><span>האחריות לחוות הדעת היא של המבקר החיצוני <b class="k">לבדו</b>. הוא מעריך את העבודה הספציפית ובודק חלק ממנה.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">5.</span><div><span>לקוח של המבוקרת השיב לבקשת אישור יתרה מכתובת דוא"ל פרטית. האם זו ראיה מספקת?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">505 ס' 34</span><span>לא לבדה. בתשובה אלקטרונית יש סיכון ל<b class="k">מהימנות המקור</b>. יש לאמת את הזהות והסמכות, למשל בטלפון למספר שהושג באופן עצמאי.</span></li><li><span class="sec">505 ס' 31</span><span>התשובה צריכה להגיע <b class="k">ישירות למבקר</b>. אם הספק נשאר, מבצעים נהלים חלופיים.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">6.</span><div><span>שותף ההתקשרות בחברה נסחרת חתם על הדוח ב-10 במרץ. סוקר בקרת האיכות סיים ב-12 במרץ. האם הדבר תקין?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">220 ס' 19</span><span>בחברה נסחרת נדרשת סקירת בקרת איכות של ההתקשרות.</span></li><li><span class="sec">220 ס' 19א(ג)</span><span>לא תקין. הדוח <b class="k">לא יישא תאריך ולא יינתן</b> לפני השלמת הסקירה.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">7.</span><div><span>במהלך השנה מצאת ליקוי משמעותי בבקרה. החברה תיקנה אותו לפני תאריך המאזן. האם עדיין צריך לדווח?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">265 ס' 9</span><span>כן. ליקויים משמעותיים מדווחים <b class="k">בכתב</b> למופקדים על ממשל תאגידי, <b class="k">גם אם תוקנו</b> במהלך הביקורת.</span></li></ul></div></details></div></div>
+<div class="rq"><span class="num">8.</span><div><span>בתיקיית התכתובות מצאת התראה של המשרד להגנת הסביבה, שמאיימת לשלול את היתר הפעילות. המנכ"ל אומר: "זה לא עניין לרואה חשבון". האם הוא צודק?</span> <b class="m">(2%)</b><details class="sol"><summary><span><span class="b-show">הצג פתרון</span><span class="b-hide">הסתר פתרון</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in"><ul class="pts"><li><span class="sec">250 ס' 6(ב), 15</span><span>לא. היתר שבלעדיו אי אפשר לפעול שייך לחוקים שהם <b class="k">יסודיים לפעילות</b>. בודקים אותם באמצעות בירור ועיון בתכתובת עם הרשויות.</span></li><li><span class="sec">250 ס' 19, 20</span><span>כשיש חשד: להבין את העניין ואת ההשפעה האפשרית (קנסות, הפרשה, <b class="k">עסק חי</b>), לדון עם ההנהלה והדירקטוריון, ובמידת הצורך לקבל ייעוץ משפטי.</span></li></ul></div></details></div></div>
+</div><details class="srcs"><summary><span>על מה הפתרון מבוסס (מגלה את הנושאים)</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="links"><a class="dlink" href="https://drive.google.com/file/d/1upws6nZBTBEHNdzw5yz4-LU0GrVmmRY8/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 220</span></a><a class="dlink" href="chapter7.html?scene=16"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 220</span></a><a class="dlink" href="https://drive.google.com/file/d/1N0VaCuUXGZTRIq6qFMn3qZ1IaKKGRrH7/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 240</span></a><a class="dlink" href="chapter2.html?scene=0"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 240</span></a><a class="dlink" href="https://drive.google.com/file/d/1dd-EzZjX9OSf_8lXstxeShrSGt0GeJA7/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 250</span></a><a class="dlink" href="chapter8.html?scene=1"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 250</span></a><a class="dlink" href="https://drive.google.com/file/d/1-Hjz4fAs58zK_Su_9LshCy3oYRvZs4nS/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 265</span></a><a class="dlink" href="chapter6.html?scene=11"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 265</span></a><a class="dlink" href="https://drive.google.com/file/d/1Pqn9yzlt6ZRJDAcbj9ccYfL3FOwse3SJ/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 505</span></a><a class="dlink" href="chapter3.html?scene=6"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 505</span></a><a class="dlink" href="https://drive.google.com/file/d/1_RO_OCPHVvIbanhCI6vcjvTh9cYth8S2/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 530</span></a><a class="dlink" href="chapter4.html?scene=1"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 530</span></a><a class="dlink" href="https://drive.google.com/file/d/1w4mLtgwfHtX2Azhz14zFDS8jk3v8IwUC/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 560</span></a><a class="dlink" href="chapter4.html?scene=11"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 560</span></a><a class="dlink" href="https://drive.google.com/file/d/1YR2a_qU-Fcid9bjyPrvO_jYTA6Dgf_m9/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 570</span></a><a class="dlink" href="chapter4.html?scene=13"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 570</span></a><a class="dlink" href="https://drive.google.com/file/d/1AiHMt1X9vO45b-WbcMnGPMH_zrS6xzoq/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>תקן 610</span></a><a class="dlink" href="chapter5.html?scene=5"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>בסרט: תקן 610</span></a></div></details></section>
+<div class="links"><a class="dlink" href="predict-2.html">למבחן חיזוי 2</a><a class="dlink" href="predict.html">לכל מבחני החיזוי</a></div>
+  </main>
+<script>
+
+(function(){
+  var bt=document.getElementById('all'); if(!bt) return;
+  bt.addEventListener('click',function(){
+    var on=bt.getAttribute('aria-pressed')!=='true'; bt.setAttribute('aria-pressed',on);
+    bt.textContent=on?'הסתר את כל הפתרונות':'הצג את כל הפתרונות';
+    document.querySelectorAll('.sol').forEach(function(d){ d.open=on; });
+  });
+})();
+
+</script>
+<script src="site-menu.js" defer></script>
+</body>
+</html>
