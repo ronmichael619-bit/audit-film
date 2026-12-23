@@ -3131,11 +3131,10 @@
 
   // Initial render (calmly ready on requested scene or Scene 1, Beat 1)
   const initScene = Math.max(0, Math.min(SCENES.length - 1, Number(new URLSearchParams(location.search).get('scene') || 0) || 0));
-  renderScene(initScene);
+  currentScene = initScene; renderScene(initScene);
   updateAudioUI();
   updatePlayUI();
 })();
 </script>
-<script src="site-menu.js" defer></script>
 </body>
 </html>
