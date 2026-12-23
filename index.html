@@ -1077,6 +1077,7 @@
             <span>התחל לצפות מפרק 1</span>
             <span aria-hidden="true">←</span>
           </a>
+          <a class="btn-secondary" id="resumeBtn" href="#chapters" style="display:none" hidden></a>
           <a class="btn-secondary" href="#chapters">
             <span>כל הפרקים והסצנות</span>
             <span aria-hidden="true">↓</span>
@@ -1923,6 +1924,21 @@
 
   </main>
 
+<script>
+// Offer to continue from the last scene watched on this device
+(function () {
+  try {
+    var c = parseInt(localStorage.getItem('auditFilm.last'), 10);
+    var n = parseInt(localStorage.getItem('auditFilm.scene.' + c), 10);
+    if (!(c >= 1 && c <= 8) || !(n > 0)) return;
+    var b = document.getElementById('resumeBtn');
+    b.href = 'chapter' + c + '.html?scene=' + n;
+    b.textContent = 'המשך מפרק ' + c + ', סצנה ' + (n + 1);
+    b.hidden = false;
+    b.style.display = '';
+  } catch (_) {}
+})();
+</script>
 <script src="site-menu.js" defer></script>
 </body>
 </html>

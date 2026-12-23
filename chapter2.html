@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FAF9F6">
 <title>סרט הביקורת · פרק 2: סיכונים ומענה (240 · 320 · 330 · 500)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -794,6 +794,10 @@
     color: var(--ink);
   }
 
+  /* Text size chosen with the size button; the text reflows, nothing is cut */
+  :root[data-text-size="1"] :is(.narration-text, .concept-box, .exam-body) { zoom: 1.18; }
+  :root[data-text-size="2"] :is(.narration-text, .concept-box, .exam-body) { zoom: 1.38; }
+
   .narration-status-row {
     display: flex;
     align-items: center;
@@ -1427,6 +1431,9 @@
           <button type="button" class="speed-pill" id="speedBtn" title="שנה קצב הקראה">
             <span>קצב:</span>
             <span id="speedLabel">1.25× זריז</span>
+          </button>
+          <button type="button" class="speed-pill" id="textSizeBtn" title="שנה גודל טקסט" aria-label="גודל טקסט: רגיל">
+            <span aria-hidden="true">א+</span>
           </button>
         </div>
       </div>
@@ -2315,6 +2322,16 @@
   let isSpeakingNow = false;
   let readingExamMode = false;
   let speedIndex = 3;              // Default: 1.25x
+
+  // Remember the last scene of this chapter and the chosen speed on this device
+  const saved = {
+    get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, String(v)); } catch (_) {} }
+  };
+  const SCENE_KEY = 'auditFilm.scene.2';
+  const SPEED_KEY = 'auditFilm.speed';
+  const savedSpeed = parseInt(saved.get(SPEED_KEY), 10);
+  if (savedSpeed >= 0 && savedSpeed < SPEEDS.length) speedIndex = savedSpeed;
   let speechSessionId = 0;
   let activeUtterance = null;
   let sentencePauseTimer = null;
@@ -2950,6 +2967,8 @@
     }
 
     currentScene = index;
+    saved.set(SCENE_KEY, index);
+    saved.set('auditFilm.last', 2);
     renderScene(currentScene);
 
     if (autoSpeakIfVoice && wasVoice) {
@@ -2995,6 +3014,7 @@
 
   speedBtn.addEventListener('click', () => {
     speedIndex = (speedIndex + 1) % SPEEDS.length;
+    saved.set(SPEED_KEY, speedIndex);
     speedLabel.textContent = SPEEDS[speedIndex].label;
     if (isSpeakingNow) {
       if (readingExamMode) {
@@ -3086,14 +3106,18 @@
   // Touch swipe navigation on mobile (RTL-friendly)
   let touchStartX = 0;
   let touchStartY = 0;
+  let multiTouch = false;
   document.getElementById('filmShell').addEventListener('touchstart', (e) => {
     if (!e.touches.length) return;
+    if (e.touches.length > 1) { multiTouch = true; return; }
+    multiTouch = false;
     touchStartX = e.touches[0].clientX;
     touchStartY = e.touches[0].clientY;
   }, { passive: true });
 
   document.getElementById('filmShell').addEventListener('touchend', (e) => {
     if (!e.changedTouches.length || mapBackdrop.classList.contains('open')) return;
+    if (multiTouch || (window.visualViewport && window.visualViewport.scale > 1.05)) return;
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = e.changedTouches[0].clientY - touchStartY;
     if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) {
@@ -3126,7 +3150,30 @@
   window.addEventListener('pagehide', () => stopSpeech(true));
   window.addEventListener('beforeunload', () => stopSpeech(true));
 
-  const initScene = Math.max(0, Math.min(SCENES.length - 1, Number(new URLSearchParams(location.search).get('scene') || 0) || 0));
+  // Text size: regular, large, extra large
+  const TEXT_SIZES = ['רגיל', 'גדול', 'גדול מאוד'];
+  const textSizeBtn = document.getElementById('textSizeBtn');
+  let textSize = parseInt(saved.get('auditFilm.textSize'), 10);
+  if (!(textSize >= 0 && textSize < TEXT_SIZES.length)) textSize = 0;
+  function applyTextSize() {
+    root.setAttribute('data-text-size', String(textSize));
+    textSizeBtn.setAttribute('aria-label', `גודל טקסט: ${TEXT_SIZES[textSize]}`);
+  }
+  textSizeBtn.addEventListener('click', () => {
+    textSize = (textSize + 1) % TEXT_SIZES.length;
+    saved.set('auditFilm.textSize', textSize);
+    applyTextSize();
+  });
+  applyTextSize();
+
+  // A ?scene= link wins; otherwise continue from the last scene watched here
+  const sceneParam = new URLSearchParams(location.search).get('scene');
+  const savedScene = parseInt(saved.get(SCENE_KEY), 10) || 0;
+  // A chapter that was watched to its end starts over
+  const startScene = sceneParam !== null ? sceneParam : (savedScene >= SCENES.length - 1 ? 0 : savedScene);
+  const initScene = Math.max(0, Math.min(SCENES.length - 1, parseInt(startScene, 10) || 0));
+  saved.set(SCENE_KEY, initScene);
+  if (sceneParam !== null || initScene > 0) saved.set('auditFilm.last', 2);
   currentScene = initScene; renderScene(initScene);
   updateAudioUI();
   updatePlayUI();
