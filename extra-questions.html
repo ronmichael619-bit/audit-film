@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="שאלות על הפרקים הקצרים">
+<meta name="description" content="שאלות קצרות מקוריות על הפרקים הקצרים, עם תשובה מוסתרת והפניה לסעיף">
+<link rel="apple-touch-icon" href="study-icon.png">
+<link rel="icon" href="study-icon.png">
+<title>שאלות על הפרקים הקצרים · סרט הביקורת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F5F1;
+    --bg-deep: #ECE9E1;
+    --surface: #FFFFFF;
+    --surface-glass: rgba(255, 255, 255, 0.82);
+    --ink: #141B2D;
+    --ink-soft: #455066;
+    --ink-muted: #727D94;
+    --hairline: rgba(20, 27, 45, 0.08);
+    --hairline-strong: rgba(20, 27, 45, 0.14);
+
+    /* Series standard palette (aligned with Chapters 1-8) */
+    --ch1: #2546D4;
+    --ch1-soft: #EEF2FF;
+    --ch1-border: rgba(37, 70, 212, 0.24);
+    --ch1-alt: #0F766E;
+    --ch1-plum: #5B3FD1;
+
+    --ch2: #B91C1C;
+    --ch2-soft: #FEF2F2;
+    --ch2-border: rgba(185, 28, 28, 0.22);
+    --ch2-sky: #0369A1;
+    --ch2-indigo: #4F46E5;
+
+    --ch3: #1E3A8A;
+    --ch3-soft: #EFF6FF;
+    --ch3-border: rgba(30, 58, 138, 0.24);
+
+    --ch4: #0F766E;
+    --ch4-soft: #ECFDF5;
+    --ch4-border: rgba(15, 118, 110, 0.24);
+
+    --ch5: #5B3FD1;
+    --ch5-soft: #F3F0FF;
+    --ch5-border: rgba(91, 63, 209, 0.24);
+
+    --ch6: #B45309;
+    --ch6-soft: #FFFBEB;
+    --ch6-border: rgba(180, 83, 9, 0.24);
+
+    --ch7: #0369A1;
+    --ch7-soft: #F0F9FF;
+    --ch7-border: rgba(3, 105, 161, 0.24);
+
+    --ch8: #9D174D;
+    --ch8-soft: #FDF2F8;
+    --ch8-border: rgba(157, 23, 77, 0.24);
+
+    --gold: #C86D17;
+    --gold-soft: #FFFBF2;
+    --gold-border: rgba(196, 122, 34, 0.28);
+
+    --radius-2xl: 30px;
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+
+    --shadow-hero: 0 28px 70px -24px rgba(20, 27, 45, 0.14), 0 4px 18px -6px rgba(20, 27, 45, 0.06);
+    --shadow-card: 0 18px 42px -20px rgba(20, 27, 45, 0.12), 0 2px 6px rgba(20, 27, 45, 0.04);
+    --shadow-hover: 0 28px 56px -22px rgba(20, 27, 45, 0.18), 0 4px 12px rgba(20, 27, 45, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(900px 560px at 88% -8%, rgba(37, 70, 212, 0.09), transparent 62%),
+      radial-gradient(760px 500px at 8% 18%, rgba(15, 118, 110, 0.08), transparent 60%),
+      radial-gradient(840px 520px at 50% 102%, rgba(91, 63, 209, 0.07), transparent 64%);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle architectural paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(rgba(20, 27, 45, 0.045) 0.75px, transparent 0.75px);
+    background-size: 24px 24px;
+    opacity: 0.45;
+  }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    background: rgba(246, 245, 241, 0.8);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1A2B6D 0%, #2546D4 55%, #0F766E 100%);
+    box-shadow: 0 8px 18px -6px rgba(37, 70, 212, 0.42);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  .brand-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .brand-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .rate-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    color: #8C4A08;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rate-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200, 109, 23, 0.18);
+  }
+
+  .nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--hairline-strong);
+  }
+
+  .nav-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .nav-pill:hover {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  /* Main Container */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 28px 20px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 251, 248, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-hero), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-2xl);
+    padding: 36px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid var(--hairline);
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: -180px;
+    left: -120px;
+    background: radial-gradient(circle, rgba(37, 70, 212, 0.12) 0%, rgba(15, 118, 110, 0.06) 45%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--ch1-soft);
+    border: 1px solid var(--ch1-border);
+    color: var(--ch1);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ch1);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(37, 70, 212, 0.4); }
+    50% { transform: scale(1.18); opacity: 0.85; box-shadow: 0 0 0 6px rgba(37, 70, 212, 0); }
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: clamp(32px, 4.4vw, 48px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .hero-title span {
+    display: block;
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 600;
+    margin-top: 8px;
+    background: linear-gradient(95deg, #2546D4 0%, #0F766E 55%, #5B3FD1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.015em;
+  }
+
+  .hero-lead {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.68;
+    color: var(--ink-soft);
+    max-width: 56ch;
+  }
+
+  .hero-lead strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #182342 0%, #2546D4 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 14px 30px -12px rgba(37, 70, 212, 0.55);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 36px -12px rgba(37, 70, 212, 0.62);
+    filter: brightness(1.05);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline-strong);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(20, 27, 45, 0.26);
+    background: #FAF9F6;
+    transform: translateY(-1px);
+  }
+
+  /* Hero Visual Stage */
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    border-radius: 22px;
+    background: linear-gradient(155deg, #F8FAFF 0%, #F4F2EC 58%, #F2FBF8 100%);
+    border: 1px solid var(--hairline);
+    padding: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .arc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .arc-tag {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .arc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .arc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--hairline);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .arc-item:hover {
+    transform: translateX(-4px);
+    border-color: var(--item-border, var(--ch1-border));
+    box-shadow: 0 10px 22px -14px rgba(20, 27, 45, 0.22);
+  }
+
+  .arc-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    background: var(--item-soft);
+    color: var(--item-color);
+    border: 1px solid var(--item-border);
+  }
+
+  .arc-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .arc-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .arc-stds {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .arc-arrow {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .arc-item:hover .arc-arrow {
+    transform: translateX(-3px);
+    color: var(--item-color);
+  }
+
+  /* Metrics Ribbon */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .metric-card {
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 6px 18px -12px rgba(20, 27, 45, 0.1);
+  }
+
+  .metric-val {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .metric-val.accent {
+    color: var(--gold);
+  }
+
+  .metric-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  /* Section Header */
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: -14px;
+  }
+
+  .section-kicker {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .section-note {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  /* Chapters Grid */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .chapter-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+
+  .chapter-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--card-border);
+  }
+
+  .chapter-poster {
+    position: relative;
+    height: 158px;
+    padding: 18px 20px;
+    background: var(--poster-bg);
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .poster-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .poster-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ep-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--card-border);
+    color: var(--card-accent);
+    font-size: 12px;
+    font-weight: 800;
+    backdrop-filter: blur(8px);
+  }
+
+  .ep-scenes-pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(20, 27, 45, 0.06);
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .poster-watermark {
+    position: absolute;
+    left: 18px;
+    bottom: -14px;
+    font-size: 92px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--card-accent);
+    opacity: 0.1;
+    user-select: none;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .poster-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .std-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(20, 27, 45, 0.09);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    transition: all 0.18s ease;
+  }
+
+  .std-chip b {
+    color: var(--chip-color, var(--card-accent));
+    font-weight: 800;
+  }
+
+  .std-chip:hover {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+
+  .std-chip:hover b {
+    color: #93C5FD;
+  }
+
+  .chapter-body {
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .chapter-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .chapter-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+
+  .chapter-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: #F6F5F1;
+    border: 1px solid var(--hairline);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta-tag.speed {
+    background: var(--gold-soft);
+    border-color: var(--gold-border);
+    color: #8C4A08;
+    font-weight: 700;
+  }
+
+  /* Expandable Scene List */
+  .scene-details {
+    border-top: 1px solid var(--hairline);
+    padding-top: 12px;
+    margin-top: auto;
+  }
+
+  .scene-details summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    padding: 4px 2px;
+    user-select: none;
+    transition: color 0.18s ease;
+  }
+
+  .scene-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .scene-details summary:hover {
+    color: var(--card-accent);
+  }
+
+  .summary-chevron {
+    transition: transform 0.22s ease;
+    font-size: 12px;
+  }
+
+  .scene-details[open] .summary-chevron {
+    transform: rotate(180deg);
+  }
+
+  .scene-list {
+    margin: 10px 0 2px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  .scene-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.4;
+    background: #FAF9F6;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+  }
+
+  .scene-link:hover {
+    background: var(--card-soft);
+    border-color: var(--card-border);
+    color: var(--ink);
+  }
+
+  .scene-idx {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--card-accent);
+    font-variant-numeric: tabular-nums;
+    min-width: 18px;
+  }
+
+  .chapter-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: var(--card-accent);
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 12px 24px -12px var(--card-accent);
+    transition: filter 0.2s ease, transform 0.2s ease;
+    margin-top: 6px;
+  }
+
+  .chapter-cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .chapter-cta span.cta-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 14px;
+    transition: transform 0.2s ease;
+  }
+
+  .chapter-cta:hover span.cta-arrow {
+    transform: translateX(-3px);
+  }
+
+  /* Quick Standards Index */
+  .standards-panel {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xl);
+    padding: 24px 26px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .standards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .std-index-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 13px;
+    background: #FAF9F6;
+    border: 1px solid var(--hairline);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .std-index-pill:hover {
+    background: var(--pill-soft);
+    border-color: var(--pill-border);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -12px rgba(20, 27, 45, 0.25);
+  }
+
+  .std-num {
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--pill-color);
+  }
+
+  .std-ch-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--hairline);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--hairline);
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--ink-muted);
+    font-size: 13px;
+  }
+
+  .footer-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kbd-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--hairline);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 26px;
+    }
+    .chapters-grid {
+      grid-template-columns: 1fr;
+    }
+    .metrics-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .topbar-inner {
+      padding: 10px 14px;
+    }
+    .nav-pills {
+      display: none;
+    }
+    .page {
+      padding: 18px 14px 48px;
+      gap: 24px;
+    }
+    .hero {
+      padding: 22px 18px;
+      border-radius: 24px;
+    }
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .btn-primary, .btn-secondary {
+      width: 100%;
+    }
+    .standards-panel {
+      padding: 18px 16px;
+    }
+  }
+
+  /* ===== Study pages (additions on top of the site styles) ===== */
+  :root{ --page-accent:#2546D4; --page-soft:#EEF2FF; --page-border:rgba(37,70,212,.24); }
+  html{ -webkit-text-size-adjust:100%; scroll-padding-top:124px; }
+  .topbar{ padding-top:env(safe-area-inset-top); }
+  .page{ max-width:980px; padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
+  .s-hero{ position:relative; background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(252,251,248,.9)); box-shadow:var(--shadow-hero); border:1px solid var(--hairline); border-radius:var(--radius-2xl); padding:34px 36px 30px; overflow:hidden; display:flex; flex-direction:column; gap:16px; }
+  .s-hero .kicker-pill{ background:var(--page-soft); border-color:var(--page-border); color:var(--page-accent); }
+  .s-hero h1{ margin:0; font-size:clamp(29px,4.4vw,44px); font-weight:900; line-height:1.12; letter-spacing:-.03em; }
+  .s-hero p{ margin:0; font-size:16px; line-height:1.68; color:var(--ink-soft); max-width:62ch; }
+  .s-hero .hero-glow{ background:radial-gradient(circle,var(--page-border) 0%,transparent 68%); opacity:.6; }
+  .s-hero > *:not(.hero-glow){ position:relative; z-index:1; }
+  .s-stats{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:6px; }
+  .s-stat{ background:#fff; border:1px solid var(--hairline); border-radius:var(--radius-lg); padding:14px 16px; }
+  .s-stat b{ display:block; font-size:26px; font-weight:900; letter-spacing:-.03em; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--page-accent); }
+  .s-stat span{ font-size:12.5px; font-weight:600; color:var(--ink-muted); line-height:1.35; display:block; margin-top:4px; }
+  .toolbar{ position:sticky; top:calc(61px + env(safe-area-inset-top)); z-index:30; margin:0 -8px; padding:8px; border-radius:20px; background:rgba(246,245,241,.88); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); display:flex; flex-direction:column; gap:8px; }
+  .tool-row{ display:flex; gap:8px; align-items:center; }
+  .search{ flex:1; min-width:0; height:44px; border-radius:14px; border:1px solid var(--hairline-strong); background:#fff; padding:0 14px; font:500 16px 'Heebo',sans-serif; color:var(--ink); -webkit-appearance:none; appearance:none; }
+  .search:focus{ outline:none; border-color:var(--page-accent); box-shadow:0 0 0 3px var(--page-soft); }
+  .chips{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding:1px; }
+  .chips::-webkit-scrollbar{ display:none; }
+  .chip{ flex:none; min-height:38px; padding:0 14px; border-radius:999px; border:1px solid var(--hairline-strong); background:#fff; color:var(--ink-soft); font:700 13.5px 'Heebo',sans-serif; cursor:pointer; transition:background .18s,color .18s,border-color .18s; }
+  .chip[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:#fff; }
+  .chip.drill[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); }
+  .chip:focus-visible,.fold > summary:focus-visible,.dlink:focus-visible,.btn-reveal:focus-visible{ outline:3px solid var(--page-border); outline-offset:2px; }
+  .group{ display:flex; flex-direction:column; gap:12px; }
+  .group-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:0 4px; }
+  .group-head h2{ margin:0; font-size:clamp(21px,2.6vw,26px); font-weight:800; letter-spacing:-.02em; }
+  .group-head span{ font-size:13.5px; color:var(--ink-muted); font-weight:500; }
+  .fold{ background:var(--surface); border:1px solid var(--hairline); border-radius:22px; box-shadow:0 10px 26px -20px rgba(20,27,45,.22); overflow:hidden; }
+  .fold[open]{ border-color:var(--page-border); box-shadow:var(--shadow-card); }
+  .fold > summary{ list-style:none; cursor:pointer; padding:17px 20px; display:flex; align-items:center; gap:14px; user-select:none; -webkit-user-select:none; }
+  .fold > summary::-webkit-details-marker{ display:none; }
+  .fold-t{ flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; }
+  .fold-t h3{ margin:0; font-size:17.5px; font-weight:800; line-height:1.3; letter-spacing:-.01em; }
+  .fold-t p{ margin:0; font-size:14px; line-height:1.5; color:var(--ink-soft); }
+  .chev{ flex:none; width:30px; height:30px; border-radius:10px; background:#F6F5F1; border:1px solid var(--hairline); display:grid; place-items:center; transition:transform .22s; color:var(--ink-soft); }
+  .fold[open] > summary .chev{ transform:rotate(180deg); background:var(--page-soft); color:var(--page-accent); }
+  .fold-b{ padding:2px 20px 20px; display:flex; flex-direction:column; gap:16px; }
+  .freq{ display:inline-flex; align-items:center; gap:6px; align-self:flex-start; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background:#F6F5F1; border:1px solid var(--hairline); color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+  .freq.hi{ background:#FEF2F2; border-color:rgba(185,28,28,.22); color:#B91C1C; }
+  .freq.mid{ background:var(--gold-soft); border-color:var(--gold-border); color:#8C4A08; }
+  .freq.none{ color:var(--ink-muted); }
+  .pts{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+  .pts li{ display:grid; grid-template-columns:92px minmax(0,1fr); gap:14px; padding:11px 0; border-top:1px solid var(--hairline); font-size:15.5px; line-height:1.62; }
+  .pts li:first-child{ border-top:0; }
+  .sec{ font-size:12.5px; font-weight:800; color:var(--page-accent); padding-top:3px; line-height:1.4; font-variant-numeric:tabular-nums; }
+  .pts b, .cell b, .sol b{ font-weight:700; }
+  .box{ border-radius:16px; padding:13px 16px; font-size:14.5px; line-height:1.62; background:#FAF9F6; border:1px solid var(--hairline); color:var(--ink-soft); }
+  .box strong{ color:var(--ink); }
+  .box.ask{ background:var(--page-soft); border-color:var(--page-border); }
+  .box.warn{ background:var(--gold-soft); border-color:var(--gold-border); color:#6B3A08; }
+  .box.warn strong{ color:#6B3A08; }
+  .links{ display:flex; flex-wrap:wrap; gap:8px; }
+  .dlink{ display:inline-flex; align-items:center; gap:7px; min-height:40px; padding:0 14px; border-radius:13px; background:#fff; border:1px solid var(--hairline-strong); color:var(--ink); font-size:13.5px; font-weight:700; text-decoration:none; }
+  .dlink:hover{ border-color:var(--page-accent); color:var(--page-accent); }
+  .dlink svg{ flex:none; }
+  .drill-on .k{ background:var(--gold-soft); border-radius:7px; box-shadow:inset 0 0 0 1px var(--gold-border); color:transparent; cursor:pointer; padding:0 4px; }
+  .drill-on .k.shown{ color:#8C4A08; }
+  .empty{ display:none; text-align:center; padding:36px 16px; color:var(--ink-muted); font-weight:600; }
+  .hide{ display:none !important; }
+  @media (max-width:760px){
+    .page{ padding:16px 12px calc(56px + env(safe-area-inset-bottom)); gap:20px; }
+    .s-hero{ padding:22px 18px 18px; border-radius:24px; gap:13px; }
+    .s-hero p{ font-size:15.5px; }
+    .s-stats{ gap:8px; }
+    .s-stat{ padding:11px 12px; border-radius:15px; }
+    .s-stat b{ font-size:22px; } .s-stat span{ font-size:11.5px; }
+    .rate-badge{ display:none; }
+    .toolbar{ margin:0 -4px; padding:8px 4px; top:calc(57px + env(safe-area-inset-top)); }
+    .fold > summary{ padding:15px 16px; gap:10px; }
+    .fold-b{ padding:0 16px 16px; }
+    .pts li{ grid-template-columns:1fr; gap:2px; padding:11px 0; }
+    .sec{ padding-top:0; }
+  }
+  @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  @media print{ .topbar,.toolbar,.links{ display:none; } }
+
+  @media (min-width:1180px){
+    .topbar.study{ display:none; }
+    .toolbar{ top:8px; }
+    html{ scroll-padding-top:72px; }
+  }
+
+  :root{ --page-accent:#B45309; --page-soft:#FFFBEB; --page-border:rgba(180,83,9,.24); }
+.qs{list-style:none;counter-reset:q;margin:0;padding:0}.qs>li{counter-increment:q;padding:16px 0;border-top:1px solid rgba(20,27,45,.08)}.qs>li:first-child{border-top:0;padding-top:4px}
+.qq{margin:0 0 10px;font-weight:600;line-height:1.6;color:var(--ink)}.qq::before{content:counter(q) ". ";color:#B45309}
+.ans>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#FFFBEB;border:1px solid rgba(180,83,9,.24);color:#B45309;font-weight:600;font-size:.92rem}.ans>summary::-webkit-details-marker{display:none}.ans>summary:focus-visible{outline:3px solid rgba(180,83,9,.45);outline-offset:2px}
+.ab{margin-top:10px;padding:12px 14px;border-radius:14px;background:#FFFBEB}.ab p{margin:0;line-height:1.7;color:var(--ink-soft)}.ab p+p{margin-top:10px}.ab b{color:var(--ink)}.ab .sec{display:inline-block;margin-inline-end:6px;font-size:.8rem;font-weight:700;color:#B45309}
+.note-q{margin:14px 2px;color:var(--ink-soft);font-size:.92rem;line-height:1.6}.note-q a{color:#B45309;font-weight:600}</style>
+</head>
+<body>
+  <header class="topbar study">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" aria-label="סרט הביקורת · דף הבית">
+        <span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 4 20 12 7 20 7 4" fill="#FFFFFF"/></svg></span>
+        <span class="brand-copy"><span class="brand-name">סרט הביקורת</span><span class="brand-sub">שאלות על הפרקים הקצרים</span></span>
+      </a>
+    </div>
+  </header>
+  <main class="page">
+<header class="s-hero"><div class="hero-glow"></div><div class="kicker-row"><span class="kicker-pill">תרגול קצר</span></div><h1>שאלות על הפרקים הקצרים</h1><p>קודם עונים בראש, ואז לוחצים ורואים תשובה עם הסעיף.</p>
+<div class="s-stats"><div class="s-stat"><b>77</b><span>שאלות</span></div><div class="s-stat"><b>17</b><span>נושאים</span></div></div></header>
+<div class="toolbar"><div class="tool-row"><input id="q" class="search" type="search" placeholder="חיפוש: נושא, סעיף או מילה" aria-label="חיפוש"></div><div class="chips" role="group" aria-label="סינון"><button class="chip" data-f="all" aria-pressed="true">הכל</button><button class="chip" data-f="a" aria-pressed="false">לא בספר</button><button class="chip" data-f="b" aria-pressed="false">לא בסרט</button></div></div>
+<p class="note-q">השאלות מקוריות, לפי נוסח החוקים והתקנים. הן לא שאלות של המועצה. <a href="extra.html">חזרה לפרקים</a></p><section class="group"><div class="group-head"><h2>לא נמצא בספר</h2><span>11 נושאים</span></div><details class="fold" data-item data-tags="a" id="s01"><summary><span class="fold-t"><h3>מינוי וסיום כהונה</h3><span class="freq none">פרק 1 · 5 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">חברה הוקמה בפברואר, ועוד לא הייתה לה אסיפה שנתית. מי ממנה את רואה החשבון הראשון ועד מתי הוא מכהן?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 155</span> <b>הדירקטוריון</b> רשאי למנות אותו ולקבוע את שכרו, עד סוף האסיפה השנתית הראשונה.</p></div></details></li><li><p class="qq">המנכ"ל כועס על רואה החשבון ומודיע לו: "אתה מפוטר". האם ההודעה מסיימת את הכהונה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 162(א), 164(א)</span> לא. <b>האסיפה הכללית</b> היא שרשאית לסיים אותה, אחרי שניתנה לרואה החשבון הזדמנות סבירה להציג את עמדתו.</p></div></details></li><li><p class="qq">מה השלב הנוסף בסיום כהונה של רואה חשבון בחברה ציבורית?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 162(ב)</span> לאסיפה מובאת <b>עמדת ועדת הביקורת</b>, אחרי שנתנה לרואה החשבון הזדמנות סבירה להשמיע את דבריו.</p></div></details></li><li><p class="qq">הדירקטוריון גילה שלשותף המבקר יש מניות בחברה. מה הסדר הנכון של הצעדים?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 163</span> קודם <b>מודיעים לו בלי דיחוי להפסיק את התלות</b>. אם היא לא נפסקה, מכנסים תוך זמן סביר אסיפה מיוחדת.</p></div></details></li><li><p class="qq">רואה חשבון התפטר כי ההנהלה הסתירה ממנו מידע. עם מי עליו לדבר, ומה קורה עם המידע?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 164(ב), (ג)</span> אלה נסיבות שיש בהן עניין לבעלי המניות. הוא מודיע <b>לדירקטוריון</b>, והדירקטוריון מביא את הנימוקים לידיעת בעלי המניות.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch1"><span>לפרק 1</span></a></div></div></details><details class="fold" data-item data-tags="a" id="s02"><summary><span class="fold-t"><h3>שכר, מסמכים ואחריות</h3><span class="freq none">פרק 2 · 5 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">שכר הביקורת נקבע ל-80,000 ש"ח, ועוד 20,000 ש"ח אם הבנק יאשר את ההלוואה. מותר?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 166(א)</span> לא. אסור לקשור את השכר ל<b>תוצאות הביקורת</b> או להתנות אותו בתנאים שמגבילים אותה.</p></div></details></li><li><p class="qq">מי קובע את שכר הביקורת, ומי קובע את השכר על ייעוץ מס?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 165, 167</span> שכר ביקורת: <b>האסיפה הכללית</b>, או הדירקטוריון אם הוסמך. שירותים אחרים: <b>הדירקטוריון</b>, אלא אם נקבע אחרת בתקנון.</p></div></details></li><li><p class="qq">בהסכם נכתב: "החברה תשפה את רואה החשבון על כל תביעה בגין רשלנותו". מה הבעיה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 166(ב)</span> החברה לא רשאית <b>לשפות</b> אותו, במישרין או בעקיפין, על הפרת אחריותו המקצועית.</p></div></details></li><li><p class="qq">סמנכ"ל הכספים אומר שהמסמכים יהיו זמינים רק בסוף השנה. מה התשובה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 168(א)</span> רואה החשבון רשאי לעיין במסמכים שדרושים לו <b>בכל עת</b> ולקבל עליהם הסברים.</p></div></details></li><li><p class="qq">בביקורת התגלה ליקוי מהותי בבקרה החשבונאית. מה הצעד הראשון לפי החוק?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 169</span> לדווח <b>ליו"ר הדירקטוריון</b>, והוא מכנס את הדירקטוריון בלי דיחוי.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch2"><span>לפרק 2</span></a></div></div></details><details class="fold" data-item data-tags="a" id="s03"><summary><span class="fold-t"><h3>ממשל תאגידי</h3><span class="freq none">פרק 3 · 5 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">יו"ר הדירקטוריון מבקש להצטרף לוועדת הביקורת. אפשר?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 115</span> לא. <b>יו"ר הדירקטוריון</b> לא יכול להיות חבר בה.</p></div></details></li><li><p class="qq">בחברה ציבורית שיש בה בעל שליטה יש 5 חברים בוועדת הביקורת. מה חייב להתקיים בהרכב?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 115</span> לפחות 3 חברים, <b>כל הדירקטורים החיצוניים</b> בפנים, רוב של בלתי תלויים, והיו"ר הוא דירקטור חיצוני.</p></div></details></li><li><p class="qq">הדירקטוריון החליט שהמנכ"ל יאשר לבדו את הדוחות. מה דעתך?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 92</span> האחריות לעריכת הדוחות ולאישורם היא של <b>הדירקטוריון</b>, והוא לא רשאי לאצול אותה למנכ"ל.</p></div></details></li><li><p class="qq">מנה את 5 הנושאים שהוועדה לבחינת הדוחות הכספיים דנה בהם.</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">תקנות אישור הדוחות תקנה 2</span> <b>אומדנים והערכות, בקרות פנימיות, שלמות ונאותות הגילוי, מדיניות חשבונאית ועניינים מהותיים, הערכות שווי</b>.</p></div></details></li><li><p class="qq">מה התפקיד של ועדת הביקורת לגבי רואה החשבון המבקר?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 117(5)</span> לבחון את <b>היקף עבודתו ושכרו</b>, ולהמליץ למי שקובע את השכר.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch3"><span>לפרק 3</span></a></div></div></details><details class="fold" data-item data-tags="a" id="s04"><summary><span class="fold-t"><h3>המבקר הפנימי</h3><span class="freq none">פרק 4 · 5 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">משרד רואי החשבון שמבקר חברה ציבורית הציע לשמש גם המבקר הפנימי שלה. מותר?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 146(ב)</span> לא. <b>רואה החשבון המבקר, או מי מטעמו</b>, לא יכהן כמבקר פנימי.</p></div></details></li><li><p class="qq">שאלה על חברה ציבורית: האם המבקר הפנימי בודק "חיסכון ויעילות" מכוח החוק?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 147, 151</span> בחברה הולכים לפי ס' 151: <b>שמירה על החוק ונוהל עסקים תקין</b>. הסעיף על חיסכון ויעילות בחוק הביקורת הפנימית לא הוחל על חברות.</p></div></details></li><li><p class="qq">למי מגיש המבקר הפנימי של חברה ציבורית את הדוח שלו?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק החברות סעיף 152</span> <b>ליו"ר הדירקטוריון, למנכ"ל וליו"ר ועדת הביקורת</b>.</p></div></details></li><li><p class="qq">המבקר הפנימי של משרד ממשלתי חושד שהממונה עליו מעורב בעבירה פלילית. למי הוא פונה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק הביקורת הפנימית סעיף 11(ב)</span> ישירות <b>למבקר המדינה</b>. אם הממונה לא מעורב, מדווחים לממונה בלי דיחוי.</p></div></details></li><li><p class="qq">מה ההבדל בין סיום כהונת המבקר הפנימי במשרד ממשלתי ובגוף ציבורי אחר?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק הביקורת הפנימית סעיף 12</span> במשרד ממשלתי צריך <b>אישור של נציב שירות המדינה</b>. בגוף אחר צריך <b>רוב של שני שלישים</b> מחברי הדירקטוריון, אחרי שהמבקר נשמע.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch4"><span>לפרק 4</span></a></div></div></details><details class="fold" data-item data-tags="a" id="s05"><summary><span class="fold-t"><h3>משמעת והחלפת רואה חשבון</h3><span class="freq none">פרק 5 · 5 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">רואה חשבון הורשע בפלילים. האם אפשר לפתוח נגדו גם הליך משמעתי על אותו מעשה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק רואי חשבון סעיף 12כט</span> כן. הליך פלילי <b>לא מונע</b> הליך משמעתי, וגם להפך.</p></div></details></li><li><p class="qq">מה אמצעי המשמעת, ומה מהם יכול להיות על תנאי?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק רואי חשבון סעיף 12יט, 12כ</span> התראה, נזיפה, קנס, התליה עד 5 שנים, ביטול הרישיון. רק <b>קנס או התליה</b> יכולים להיות על תנאי.</p></div></details></li><li><p class="qq">חברה חדשה פנתה אליך. רואה החשבון הקודם לא ענה לפנייה שלך. כמה מחכים ומה עושים?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">תקנות ההתנהגות תקנה 1א(12)</span> אם לא ענה תוך <b>21 ימים</b>, מחליטים לפי המידע שיש אם קיימת מניעה.</p></div></details></li><li><p class="qq">האם צריך את ההסכמה של רואה החשבון הקודם כדי לקבל את הלקוח?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">תקנות ההתנהגות תקנה 1א(12)</span> לא. צריך <b>להודיע לו, לוודא שקיבל, לברר ולהחליט</b> שאין מניעה.</p></div></details></li><li><p class="qq">רואה חשבון לא בטוח אם שירות מסוים ייצור ניגוד עניינים. איזה כלי נותן לו החוק?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק רואי חשבון סעיף 11א</span> <b>חוות דעת מקדימה</b> מהמועצה. מי שפעל לפיה לא עבר עבירת משמעת, אלא אם הפעולה לא הייתה סבירה.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch5"><span>לפרק 5</span></a></div></div></details><details class="fold" data-item data-tags="a" id="s06"><summary><span class="fold-t"><h3>אחריות אזרחית ופלילית</h3><span class="freq none">פרק 6 · 4 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">בנק נתן הלוואה על סמך דוחות מבוקרים שהתבררו כשגויים. מה ארבעת השלבים בניתוח התביעה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">פקודת הנזיקין סעיף 35, 36</span> <b>חובת זהירות, הפרה, נזק, קשר סיבתי</b>. בחובה שואלים אם אפשר היה לצפות שהבנק יסתמך על הדוחות.</p></div></details></li><li><p class="qq">מה מבדיל בין רשלנות לתרמית?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">פקודת הנזיקין סעיף 35, 56</span> ברשלנות <b>לא נזהרו</b>. בתרמית הציגו עובדה כוזבת <b>ביודעין, בלי אמונה באמיתותה או מתוך אדישות</b>, בכוונה שהאחר יפעל לפיה.</p></div></details></li><li><p class="qq">יועץ הכין דוח מס כשהוא יודע שחסרה בו הכנסה. הוא טוען: "רק הקלדתי". מה מצבו?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">פקודת מס הכנסה סעיף 224</span> מי שסייע ביודעין לערוך דוח לא נכון, רואים אותו <b>כאילו עשה זאת בעצמו</b>.</p></div></details></li><li><p class="qq">רואה חשבון שנדרש לפי דין לתת תעודה חתם ביודעין על פרט מהותי כוזב. באיזה סעיף מדובר?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק העונשין סעיף 281</span> <b>תעודה כוזבת</b>, עד 5 שנות מאסר.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch6"><span>לפרק 6</span></a></div></div></details><details class="fold" data-item data-tags="a" id="s07"><summary><span class="fold-t"><h3>ניירות ערך</h3><span class="freq none">פרק 7 · 5 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">משקיע קנה מניות בבורסה חודשיים אחרי ההנפקה, והתגלה פרט מטעה בתשקיף. האם רק מי שקנה בהנפקה מוגן?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק ניירות ערך סעיף 31(א)(1)</span> לא. האחריות היא גם כלפי מי <b>שקנה או מכר במסחר בבורסה</b>.</p></div></details></li><li><p class="qq">באיזה תנאי רואה החשבון אחראי לדוח שלו שנכלל בתשקיף?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק ניירות ערך סעיף 32</span> כשהדוח נכלל או נזכר בתשקיף <b>בהסכמתו המוקדמת</b>.</p></div></details></li><li><p class="qq">רואה חשבון טוען: "האמנתי בתום לב שהדוחות נכונים". האם זה מספיק להגנה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק ניירות ערך סעיף 33(1)</span> לא. צריך גם <b>לנקוט את כל האמצעים הנאותים</b> וגם להאמין בתום לב.</p></div></details></li><li><p class="qq">מה המשמעות של אחריות "יחד ולחוד"?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק ניירות ערך סעיף 34</span> הנפגע יכול לדרוש את <b>כל הסכום מאחד האחראים</b>, והם מתחשבנים ביניהם.</p></div></details></li><li><p class="qq">תוך כמה זמן אפשר לבטל את הקנייה במקום לתבוע פיצוי?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">חוק ניירות ערך סעיף 35</span> תוך <b>זמן סביר</b> מהגילוי, ולא יותר משנתיים מהקנייה.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch7"><span>לפרק 7</span></a></div></div></details><details class="fold" data-item data-tags="a" id="s08"><summary><span class="fold-t"><h3>דוחות ציבוריים ובקרה פנימית</h3><span class="freq none">פרק 8 · 5 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">בחברה ציבורית נמצאו 40 בקרות טובות וחולשה מהותית אחת. מה המסקנה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">תקנה 9ב(ב)(1)</span> הבקרה הפנימית <b>לא אפקטיבית</b>. חולשה מהותית אחת מספיקה.</p></div></details></li><li><p class="qq">ההנהלה רוצה לכתוב: "הבקרה אפקטיבית, בכפוף לשיפור תהליך המלאי". מותר?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">החלטה 199-9 סעיף 10</span> לא. אין מסקנה <b>בכפוף ל</b>. המסקנה היא אפקטיבית או לא.</p></div></details></li><li><p class="qq">לא נמצאה אף טעות בדוחות. האם עדיין אפשר שיש חולשה מהותית?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">החלטה 199-9 סעיף 9.1</span> כן. שואלים אם קיימת <b>אפשרות סבירה</b> שטעות מהותית לא תימנע או לא תתגלה, ולא רק אם קרתה.</p></div></details></li><li><p class="qq">חולשה מהותית שדווחה בשנה שעברה עדיין לא תוקנה. מה התוצאה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">תקנה 9ב(ב)(2)</span> רואים את הדוחות <b>כאילו לא נערכו כדין</b>, אלא אם ניתן פטור.</p></div></details></li><li><p class="qq">כמה שנות השוואה מציגים בתאגיד מדווח?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">תקנות הדוחות השנתיים תקנה 7</span> במאזן <b>שנה קודמת אחת</b>. ברווח והפסד, בהון ובתזרים <b>שנתיים קודמות</b>.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch8"><span>לפרק 8</span></a></div></div></details><details class="fold" data-item data-tags="a" id="s09"><summary><span class="fold-t"><h3>טעות מהותית לפי 99-4</h3><span class="freq none">פרק 9 · 5 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">הרווח הנקי שמיוחס לבעלים הוא 2,000,000 ש"ח. הטעות היא 130,000 ש"ח. מה המסקנה הכמותית?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">החלטה 99-4 סעיף 2</span> 6.5 אחוזים, מעל <b>5 אחוזים</b>, ולכן יש חזקה שהטעות מהותית. אפשר לסתור אותה רק במצבים שסעיף 5 מכיר בהם, ובנימוק.</p></div></details></li><li><p class="qq">טעות של 1 אחוז מהרווח הסתירה ירידה בהכנסות והציגה אותן כצומחות. האם אפשר לעצור במבחן הכמותי?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">החלטה 99-4 סעיף 3</span> לא. בודקים גם את <b>הטבע של הטעות</b>, והשפעה מהותית על ההכנסות או על המגמה יוצרת חזקה שהטעות מהותית.</p></div></details></li><li><p class="qq">ההכנסות נופחו ב-10 אחוזים, וגם ההוצאות באותו סכום. הרווח לא השתנה. האם אפשר לקזז?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">החלטה 99-4 סעיף 4</span> לא. טעות שמהותית בפני עצמה <b>לא נעלמת בגלל טעות מקזזת</b>.</p></div></details></li><li><p class="qq">נמצאה טעות ברבעון השני. מול אילו תקופות בודקים אותה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">החלטה 99-4 סעיף 2</span> שתי תקופות: <b>הרבעון שבו קרתה הטעות, והתקופה המצטברת</b> מתחילת השנה ועד סוף אותו רבעון. מספיק שהיא עוברת את הסף באחת מהן.</p></div></details></li><li><p class="qq">בדוחות של השנה הקודמת נמצאה טעות מהותית, ומאז עוד לא פורסמו דוחות נוספים. מה החברה צריכה לפרסם?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">עמדה 105-24, חלק ב</span> <b>דוח מיידי</b>, וגם <b>דוחות מתוקנים</b> על כל חלקיהם ועם חתימות חדשות. בדוח הדירקטוריון מסבירים את התיקון.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch9"><span>לפרק 9</span></a></div></div></details><details class="fold" data-item data-tags="a" id="s10"><summary><span class="fold-t"><h3>מערכות מידע: סיכונים ובקרות</h3><span class="freq none">פרק 10 · 4 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">לעובד במחלקת המחשוב יש הרשאה לשנות גם את פרטי הבנק של הספקים. איזה סיכון זה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">315 סעיף 60</span> <b>הרשאות מעבר לדרוש לתפקיד</b> ושינוי לא מורשה בקובצי אב. זה פוגע בהפרדת תפקידים.</p></div></details></li><li><p class="qq">המערכת חוסמת הזמנה בלי מספר לקוח. בקרה כללית או בקרת יישום? מונעת או מגלה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">315 סעיף 95</span> <b>בקרת יישום מונעת</b>: היא עוצרת את הטעות לפני שנרשמה.</p></div></details></li><li><p class="qq">נהלים לאישור שינויים בתוכנה. לאיזה סוג בקרה הם שייכים?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">315 סעיף 94</span> <b>בקרות כלליות</b> על מערכות המידע.</p></div></details></li><li><p class="qq">חברה מבצעת עסקה אחת גדולה וחריגה בשנה. איזו בקרה מתאימה יותר?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">315 סעיף 61</span> <b>ידנית</b>, כי צריך שיקול דעת בעסקאות גדולות, חריגות או חד פעמיות.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch10"><span>לפרק 10</span></a></div></div></details><details class="fold" data-item data-tags="a" id="s11"><summary><span class="fold-t"><h3>מערכות מידע: הביקורת</h3><span class="freq none">פרק 11 · 5 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">חברה מוכרת מיליון כרטיסים באתר, בלי שום מסמך נייר. המבקר רוצה להסתפק בנהלים מבססים. מה הקושי?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">330 סעיף 25</span> כשהראיות קיימות רק באופן אלקטרוני, נהלים מבססים לבדם לא מספיקים, ו<b>חייבים לבדוק בקרות</b>.</p></div></details></li><li><p class="qq">דגמת 50 חובות מתוך דוח גיול שהפיקה המערכת. מה היה צריך לעשות קודם?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">תקן 500</span> להשיג ראיות שהדוח <b>מדויק ושלם</b>, כי זה מידע שהישות הפיקה.</p></div></details></li><li><p class="qq">לשכת השירות מסרה דוח מסוג 1. האם אפשר להסתמך עליו לכך שהבקרות עבדו כל השנה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">תקן 402</span> לא. סוג 1 עוסק <b>בתכנון וביישום</b>. לאפקטיביות התפעולית צריך סוג 2, או לבדוק בעצמכם.</p></div></details></li><li><p class="qq">בקרה אוטומטית נבדקה לפני שנתיים ולא השתנתה. היא מטפלת בסיכון משמעותי. אפשר להסתמך על הבדיקה ההיא?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">330 סעיף 41, 44</span> לא. בקרה על <b>סיכון משמעותי</b> בודקים בתקופה הנוכחית.</p></div></details></li><li><p class="qq">באמצע השנה עברה החברה למערכת הנהלת חשבונות חדשה. מה השאלה המרכזית?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">315 סעיף 60, 94</span> האם <b>כל היתרות עברו ובסכום הנכון</b>. משווים בין המערכות ובודקים את אישור המעבר. החיבור לסעיפים הוא שלנו, התקן לא עוסק במעבר מערכת בשמו.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch11"><span>לפרק 11</span></a></div></div></details></section><section class="group"><div class="group-head"><h2>נמצא בספר, לא בסרט</h2><span>6 נושאים</span></div><details class="fold" data-item data-tags="b" id="s12"><summary><span class="fold-t"><h3>תקן 510: ביקורת ראשונה</h3><span class="freq none">פרק 12 · 4 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">המבקר הקודם נתן חוות דעת בנוסח אחיד, ואין סימן לבעיה. כמה עבודה נדרשת על יתרות הפתיחה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">510 סעיף 7, 9</span> אפשר לראות את דרישת הטעויות כמתקיימת. עדיין בודקים <b>שהיתרות הועברו נכון ושהמדיניות עקבית</b>.</p></div></details></li><li><p class="qq">לא נכחת בספירת המלאי בתחילת השנה. אילו נהלים יכולים לעזור?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">510 סעיף 11</span> ספירה השנה <b>וחישוב לאחור</b>, בדיקת המחיר, הרווח הגולמי והחיתוך.</p></div></details></li><li><p class="qq">מה ההבדל בין חוסר ראיות ליתרת פתיחה לבין טעות שנמצאה בה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">510 סעיף 13, 14</span> חוסר ראיות: <b>הסתייגות או הימנעות</b>. טעות שלא טופלה: <b>הסתייגות או חוות דעת שלילית</b>.</p></div></details></li><li><p class="qq">חוות הדעת אשתקד הסתייגה בגלל המלאי. השנה ההשפעה כבר לא מהותית. האם להסתייג שוב?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">510 סעיף 16</span> לא בהכרח. בודקים אם העניין <b>עדיין רלוונטי ומהותי</b> לדוחות השנה.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch12"><span>לפרק 12</span></a></div></div></details><details class="fold" data-item data-tags="b" id="s13"><summary><span class="fold-t"><h3>תקן 545: שווי הוגן</h3><span class="freq none">פרק 13 · 4 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">החברה מחזיקה מניה סחירה. מה הראיה הטובה ביותר לשווי שלה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">545 סעיף 35</span> <b>מחיר מצוטט בשוק פעיל</b>.</p></div></details></li><li><p class="qq">בניין שהוצג ב-30 מיליון ש"ח נמכר בינואר ב-24 מיליון. האם אפשר להתעלם כי זה קרה אחרי תאריך המאזן?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">545 סעיף 53-55</span> לא. מכירה סמוך אחרי תאריך המאזן יכולה להיות <b>ראיה לשווי</b> בתאריך המאזן, ובודקים את הפער.</p></div></details></li><li><p class="qq">ההנהלה אומרת שתחזיק בנכס עשר שנים. במה בודקים את זה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">545 סעיף 22, 23</span> בכוונה <b>וגם ביכולת</b>: מה עשתה בעבר, תוכניות כתובות, תקציבים ופרוטוקולים.</p></div></details></li><li><p class="qq">האם המבקר נותן חוות דעת על שיעור ההיוון?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">545 סעיף 43</span> לא. הוא בודק אם ההנחות נותנות <b>בסיס סביר</b> למדידה.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch13"><span>לפרק 13</span></a></div></div></details><details class="fold" data-item data-tags="b" id="s14"><summary><span class="fold-t"><h3>תקן 920: הסכמה</h3><span class="freq none">פרק 14 · 4 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">החברה מבקשת הסכמה מהיום למחר ולא שלחה פרוטוקולים. מה עושים?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">920 סעיף 22</span> <b>לא נותנים הסכמה</b> בלי זמן, מידע ונהלים מספיקים, ומודיעים לדירקטוריון ולהנהלה בכתב.</p></div></details></li><li><p class="qq">בדוח האירועים חסרה תביעה מהותית. מה הסדר?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">920 סעיף 18</span> <b>מודיעים לדירקטוריון בכתב</b>. אם לא תוקן, לא נותנים הסכמה.</p></div></details></li><li><p class="qq">התגלתה טעות מהותית בדוחות. החברה מציעה לתאר אותה בדוח האירועים ולא לתקן. מה תענה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">920 סעיף 17</span> גילוי בדוח האירועים <b>לא מחליף תיקון</b> של הדוחות. בלי תיקון לא נותנים הסכמה.</p></div></details></li><li><p class="qq">הדירקטוריון יאשר את מסמך ההצעה ביום חמישי. האם אפשר לתארך את ההסכמה ליום רביעי?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">920 סעיף 28</span> לא. התאריך לא מוקדם <b>מאישור הדירקטוריון ומסיום הנהלים</b>.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch14"><span>לפרק 14</span></a></div></div></details><details class="fold" data-item data-tags="b" id="s15"><summary><span class="fold-t"><h3>תקן 3000: דוחות מיוחדים</h3><span class="freq none">פרק 15 · 3 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">רשות שלחה טופס שבו רואה החשבון "מאשר שכל הנתונים נכונים". מה עושים?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">3000 סעיף 13</span> מדברים עם <b>הלקוח</b>, ובהסכמתו עם הרשות, על נוסח שמתאים לתקן.</p></div></details></li><li><p class="qq">הביקורת השנתית לא הסתיימה, והבנק דורש דוח מיוחד על המחזור. אפשר?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">3000 סעיף 12</span> כן, אם השתכנעת במה שאתה כותב עליו. אם סיום הביקורת <b>עלול לשנות את התוצאה</b>, נמנעים.</p></div></details></li><li><p class="qq">הלקוח מציע שתחתום בתחתית הטופס שלו. מה הבעיה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">3000 סעיף 14</span> לא מדווחים <b>בגוף הדיווח של הלקוח</b>. מצרפים דוח מיוחד נפרד.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch15"><span>לפרק 15</span></a></div></div></details><details class="fold" data-item data-tags="b" id="s16"><summary><span class="fold-t"><h3>תקן בקרת איכות 1</h3><span class="freq none">פרק 16 · 5 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">משרד של רואת חשבון אחת טוען שהתקן מיועד רק למשרדים גדולים. נכון?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">בקרת איכות 1 סעיף 4</span> לא. הוא חל על <b>כל משרד</b>, והנהלים מותאמים לגודל.</p></div></details></li><li><p class="qq">מה חייבים לקבל מהעובדים לפחות פעם בשנה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">בקרת איכות 1 סעיף 18</span> <b>הצהרה בכתב</b> שהם עומדים בנהלים של אי תלות.</p></div></details></li><li><p class="qq">דוח הביקורת תוארך ל-10 במרץ, וסקירת בקרת האיכות הסתיימה ב-14 במרץ. מה הבעיה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">בקרת איכות 1 סעיף 26</span> אסור לתארך את הדוח <b>לפני שהסקירה הסתיימה</b>.</p></div></details></li><li><p class="qq">השותף והסוקר לא מסכימים על הפרשה. השותף רוצה לחתום ולהמשיך לדון. מה הדין?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">בקרת איכות 1 סעיף 33</span> <b>לא מוציאים את הדוח</b> עד שהמחלוקת נפתרת.</p></div></details></li><li><p class="qq">מנה את 6 הרכיבים של מערכת בקרת האיכות.</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">בקרת איכות 1 סעיף 12</span> <b>ראשי המשרד, קבלת לקוחות, אתיקה, משאבי אנוש, ביצוע העבודה, ניטור</b>.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch16"><span>לפרק 16</span></a></div></div></details><details class="fold" data-item data-tags="b" id="s17"><summary><span class="fold-t"><h3>מיסים</h3><span class="freq none">פרק 17 · 4 שאלות</span></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="fold-b"><ol class="qs"><li><p class="qq">גילית שהלקוח לא דיווח על הכנסה בדוח שכבר הוגש, והוא מסרב לתקן. האם אתה מדווח לרשות המס?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">תדריך המיסים סעיף 12</span> לא, בלי הסכמת הלקוח אתה לא רשאי. <b>לא ממשיכים לטפל בדוח</b>, ושוקלים את הקשר עם הלקוח.</p></div></details></li><li><p class="qq">הטעות נמצאה בדוח התאמה שחיווית עליו דעה. מה עוד נדרש?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">תדריך המיסים סעיף 12</span> <b>לחזור בך מחוות הדעת</b> ולהודיע ללקוח ולכל מי שידוע לך שקיבל אותה.</p></div></details></li><li><p class="qq">יש ספק אם הוצאה מסוימת מותרת. האם מותר לנכות אותה?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">תדריך המיסים סעיף 5</span> כן, אם יש לעמדה <b>בסיס סביר</b>, וביושר ובתום לב. אסור להבטיח ללקוח שהיא תתקבל (ס' 6).</p></div></details></li><li><p class="qq">מה ההבדל בין דוח התאמה מבוקר לדוח מס שהוכן בלי ביקורת?</p><details class="ans"><summary>הצג תשובה</summary><div class="ab"><p><span class="sec">תדריך המיסים סעיף 8, 10</span> במבוקר, אומדנים צריכים להיות <b>סבירים ולקבל גילוי</b>. בלא מבוקר אפשר בדרך כלל להסתמך על <b>מה שהלקוח מסר</b>, אם זה לא נראה בלתי סביר.</p></div></details></li></ol><div class="links"><a class="dlink" href="extra.html#ch17"><span>לפרק 17</span></a></div></div></details></section><div class="empty" id="empty">לא נמצאו שאלות. נסה מילה אחרת.</div>
+  </main>
+
+<script>
+
+(function(){
+  var q=document.getElementById('q'), folds=[].slice.call(document.querySelectorAll('.fold[data-item]')), empty=document.getElementById('empty'), f='all';
+  function norm(s){ return s.replace(/["'\u05f3\u05f4]/g,'').toLowerCase(); }
+  folds.forEach(function(d){ d._t=norm(d.textContent); });
+  function run(){
+    var w=norm(q.value.trim()).split(/\s+/).filter(Boolean), n=0;
+    folds.forEach(function(d){
+      var ok=(f==='all'||(' '+d.dataset.tags+' ').indexOf(' '+f+' ')>-1)&&w.every(function(x){return d._t.indexOf(x)>-1;});
+      d.classList.toggle('hide',!ok); if(ok)n++;
+    });
+    document.querySelectorAll('.group').forEach(function(g){ g.classList.toggle('hide',!g.querySelector('.fold[data-item]:not(.hide)')); });
+    empty.style.display=n?'none':'block';
+  }
+  q.addEventListener('input',run);
+  document.querySelectorAll('.chip[data-f]').forEach(function(c){ c.addEventListener('click',function(){
+    f=c.dataset.f; document.querySelectorAll('.chip[data-f]').forEach(function(o){o.setAttribute('aria-pressed',o===c);}); run();
+  });});
+  var drill=document.getElementById('drill');
+  if(drill) drill.addEventListener('click',function(){
+    var on=document.body.classList.toggle('drill-on'); drill.setAttribute('aria-pressed',on);
+    document.querySelectorAll('.k.shown').forEach(function(k){k.classList.remove('shown');});
+  });
+  document.addEventListener('click',function(e){ var k=e.target.closest('.k'); if(k&&document.body.classList.contains('drill-on')) k.classList.toggle('shown'); });
+  function openHash(){ var t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1))); if(t&&t.tagName==='DETAILS'){ t.open=true; t.scrollIntoView(); } }
+  addEventListener('hashchange',openHash); openHash();
+})();
+
+(function(){function o(){var d=/^#s\d+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(d){d.open=true;d.scrollIntoView();}}addEventListener('hashchange',o);o();})();
+</script>
+<script src="site-menu.js" defer></script>
+</body>
+</html>

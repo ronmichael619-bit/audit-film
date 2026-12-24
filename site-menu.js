@@ -31,10 +31,12 @@
       { href: 'chapter8.html', n: 8, label: 'חוק ורגולציה, לשכת שירות וסיכום', note: '250 · 402' }
     ] },
     { href: 'listen.html', icon: 'ear', color: '#9D174D', label: 'פודקאסט', note: 'הפרקים להאזנה, גם במסך כבוי' },
+    { href: 'extra.html', icon: 'ear', color: '#0369A1', label: 'פרקים קצרים', note: 'מה שלא בספר או בסרט, גם לקריאה' },
     { href: 'not-in-exam.html', icon: 'book', color: '#1D4ED8', label: 'מה לא נכנס למבחן', note: 'דגשים מהחוקים והעמדות' },
     { href: 'independence.html', icon: 'scale', color: '#5B3FD1', label: 'אי תלות', note: 'ציבורית מול פרטית' },
     { title: 'מתרגלים' },
     { href: 'questions.html', icon: 'ask', color: '#B45309', label: 'שאלות לפי תקן', note: 'קצרות, עם תשובה מוסתרת', ready: true },
+    { href: 'extra-questions.html', icon: 'ask', color: '#0369A1', label: 'שאלות על הפרקים הקצרים', note: '77 שאלות, עם תשובה מוסתרת' },
     { href: 'predict.html', icon: 'exam', color: '#0F766E', label: 'מבחני חיזוי', note: 'מקוריים, בנוסח המועצה', match: /^predict/, ready: true }
   ];
 

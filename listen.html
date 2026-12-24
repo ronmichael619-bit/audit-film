@@ -88,6 +88,7 @@
   .scenes span:first-child { flex: 1; } .scenes span:last-child { flex: none; color: var(--ink-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
   .scenes [aria-current] { background: color-mix(in srgb, var(--k) 12%, #fff); font-weight: 700; }
   .scenes button:disabled { color: var(--ink-muted); cursor: default; }
+  .xlink { display: block; margin-top: 18px; padding: 15px 18px; border-radius: 20px; background: #F0F9FF; border: 1px solid rgba(3,105,161,.22); color: #075985; text-decoration: none; } .xlink b { display: block; } .xlink small { font-size: 14px; }
   .note { margin: 14px 6px 0; font-size: 14px; color: var(--ink-soft); }
   @media (hover: hover) { button.row:hover, .scenes button:not(:disabled):hover, .more > :hover { background: #F6F5F1; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -115,6 +116,7 @@
   <section>
     <h2>הפרקים</h2>
     <ol class="list" id="list"></ol>
+    <a class="xlink" href="extra.html"><b>פרקים קצרים</b><small>17 פרקים על מה שלא נמצא בספר או בסרט</small></a>
     <p class="note">הקול ממוחשב. בסוף פרק מתחיל הפרק המוקלט הבא, והנגן זוכר איפה עצרת.</p>
   </section>
 </main>
