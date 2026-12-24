@@ -12,6 +12,7 @@
     scale: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/>',
     ask: '<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.9-1.1 1.7M12 16.4v.1"/>',
     ear: '<path d="M4 15v-2a8 8 0 0 1 16 0v2"/><path d="M4 14.5h2.5v5H5a1 1 0 0 1-1-1zM20 14.5h-2.5v5H19a1 1 0 0 0 1-1z"/>',
+    folder: '<path d="M4 18V6.5a1 1 0 0 1 1-1h4.5l2 2.5H19a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>',
     exam: '<path d="M8 4h8M7 5H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1"/><path d="M8.5 13l2.4 2.4 4.6-5"/>'
   };
 
@@ -34,6 +35,7 @@
     ] },
     { href: 'not-in-exam.html', icon: 'book', color: '#1D4ED8', label: 'מה לא נכנס למבחן', note: 'דגשים מהחוקים והעמדות' },
     { href: 'independence.html', icon: 'scale', color: '#5B3FD1', label: 'אי תלות', note: 'ציבורית מול פרטית' },
+    { href: 'https://drive.google.com/drive/folders/1qMd_7BSy0tmJreKt2d4_obG8oP8XZPaV', icon: 'folder', color: '#15803D', label: 'מאגר מידע', note: 'חומרי הביקורת בגוגל דרייב', ext: true },
     { title: 'מתרגלים' },
     { href: 'questions.html', icon: 'ask', color: '#B45309', label: 'שאלות לפי תקן', note: 'קצרות, עם תשובה מוסתרת', ready: true },
     { href: 'extra-questions.html', icon: 'ask', color: '#0369A1', label: 'שאלות על הפרקים הקצרים', note: '77 שאלות, עם תשובה מוסתרת' },
@@ -86,7 +88,7 @@
   function item(i, color) {
     var c = i.color || color, lead = i.n ? '<span class="sm-num">' + i.n + '</span>' : '<span class="sm-ic">' + svg(ICON[i.icon], 19) + '</span>';
     if (i.ready === false) return '<div class="sm-item sm-off" style="--c:' + c + ';--s:' + c + '1A">' + lead + text(i) + '<span class="sm-soon">בקרוב</span></div>';
-    return '<a class="sm-item" style="--c:' + c + ';--s:' + c + '1A" href="' + i.href + '"' + (isHere(i) ? ' aria-current="page"' : '') + '>' + lead + text(i) + '</a>';
+    return '<a class="sm-item" style="--c:' + c + ';--s:' + c + '1A" href="' + i.href + '"' + (isHere(i) ? ' aria-current="page"' : '') + (i.ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + lead + text(i) + '</a>';
   }
   function row(i) {
     if (i.title) return '<div class="sm-title">' + i.title + '</div>';
