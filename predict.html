@@ -1017,6 +1017,22 @@
       padding: 18px 16px;
     }
   }
+  /* Podcast first */
+  .pod-first { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:14px; }
+  .pod-main { position:relative; display:flex; align-items:center; gap:20px; padding:26px 28px; border-radius:28px; background:#2546D4; color:#fff; text-decoration:none; overflow:hidden; box-shadow:0 18px 40px -18px rgba(37,70,212,.6); }
+  .pod-play { flex:none; display:grid; place-items:center; width:68px; height:68px; border-radius:50%; background:#fff; color:#2546D4; }
+  .pod-copy { flex:1; min-width:0; }
+  .pod-title { margin:0; font-size:27px; line-height:1.2; font-weight:800; letter-spacing:-.01em; color:#fff; }
+  .pod-note { display:block; margin-top:6px; font-size:15.5px; line-height:1.5; color:rgba(255,255,255,.92); }
+  .pod-wave { display:block; width:100%; height:34px; margin-top:14px; color:rgba(255,255,255,.42); }
+  .pod-short { display:flex; align-items:center; gap:14px; padding:20px 22px; border-radius:28px; background:#fff; border:1px solid rgba(20,27,45,.1); color:#141B2D; text-decoration:none; }
+  .pod-short .pod-ic { flex:none; display:grid; place-items:center; width:60px; height:60px; border-radius:50%; background:#0369A1; color:#fff; }
+  .pod-t2 { margin:0; font-size:19px; line-height:1.25; font-weight:800; }
+  .pod-short small { display:block; margin-top:3px; font-size:14.5px; line-height:1.45; color:#5B6478; }
+  .pod-main:active, .pod-short:active { transform:scale(.985); }
+  .pod-main:focus-visible, .pod-short:focus-visible { outline:3px solid #141B2D; outline-offset:3px; }
+  @media (max-width: 980px) { .pod-first { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width: 600px) { .pod-first { gap:12px; } .pod-main { padding:22px 20px; gap:16px; } .pod-play { width:60px; height:60px; } .pod-title { font-size:23px; } }
 
   /* ===== Study pages (additions on top of the site styles) ===== */
   :root{ --page-accent:#2546D4; --page-soft:#EEF2FF; --page-border:rgba(37,70,212,.24); }
@@ -1148,6 +1164,13 @@
   .pbtn:focus-visible{ outline:3px solid var(--page-border); outline-offset:2px; }
   .pnote{ font-size:14px !important; color:var(--ink-soft) !important; } .pnote:empty{ display:none; }
   @media (max-width:560px){ .pv{ grid-template-columns:1fr; } .pbtn{ flex:1; } }
+  .x-t{ overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--hairline); border-radius:14px; background:#fff; }
+  .x-t table{ width:100%; border-collapse:collapse; font-size:14.5px; line-height:1.5; font-variant-numeric:tabular-nums; }
+  .x-t th,.x-t td{ text-align:right; vertical-align:top; padding:9px 12px; border-top:1px solid var(--hairline); min-width:74px; } .x-t th:first-child,.x-t td:first-child{ min-width:112px; }
+  .x-t tr:first-child th{ border-top:0; } .x-t th{ background:#FAF9F6; font-size:13px; font-weight:800; color:var(--ink-soft); }
+  .x-t td.n{ direction:ltr; text-align:right; white-space:nowrap; }
+  .x-h{ margin:8px 0 0; font-size:15px; font-weight:900; }
+  .q p.x-w{ font-size:15.5px; line-height:1.75; padding:0 13px; border-right:3px solid var(--page-border); }
   #paper{ display:none; }
 </style>
 </head>
@@ -1164,13 +1187,13 @@
 
 <section class="s-hero"><div class="hero-glow"></div><div class="kicker-row"><span class="kicker-pill">תרגול לקראת 10.1.2027</span></div>
 <h1>מבחני חיזוי</h1><p>שלושה מבחנים מלאים ומקוריים, במבנה, במשקלים ובסגנון של מבחן המועצה. כל פתרון נשאר מוסתר עד שלוחצים.</p>
-<div class="s-stats"><div class="s-stat"><b>3</b><span>מבחנים מלאים</span></div><div class="s-stat"><b>18</b><span>שאלות</span></div><div class="s-stat"><b>93</b><span>סעיפים עם פתרון</span></div></div></section>
+<div class="s-stats"><div class="s-stat"><b>3</b><span>מבחנים מלאים</span></div><div class="s-stat"><b>18</b><span>שאלות</span></div><div class="s-stat"><b>90</b><span>סעיפים עם פתרון</span></div></div></section>
 <div class="box warn"><strong>זה לא מבחן רשמי.</strong> המקרים, השמות והמספרים הומצאו לתרגול. שאלות אמיתיות של המועצה לא מופיעות כאן, כדי שיישארו לסימולציה.</div>
-<div class="exams"><a class="exam" href="predict-1.html"><b>מבחן 1</b><span>4 שעות, 6 שאלות, 31 סעיפים</span><i>להתחיל</i></a><a class="exam" href="predict-2.html"><b>מבחן 2</b><span>4 שעות, 6 שאלות, 31 סעיפים</span><i>להתחיל</i></a><a class="exam" href="predict-3.html"><b>מבחן 3</b><span>4 שעות, 6 שאלות, 31 סעיפים</span><i>להתחיל</i></a></div>
+<div class="exams"><a class="exam" href="predict-1.html"><b>מבחן 1</b><span>4 שעות, 6 שאלות, 30 סעיפים</span><i>להתחיל</i></a><a class="exam" href="predict-2.html"><b>מבחן 2</b><span>4 שעות, 6 שאלות, 28 סעיפים</span><i>להתחיל</i></a><a class="exam" href="predict-3.html"><b>מבחן 3</b><span>4 שעות, 6 שאלות, 32 סעיפים</span><i>להתחיל</i></a></div>
 <section class="q paper-card"><header><h2>קובצי PDF</h2></header><div class="pv"><div><b>מבחן 1</b></div><div class="acts"><a class="pbtn" href="pdf/predict-1.pdf" download="מבחן חיזוי 1.pdf" data-name="מבחן חיזוי 1">מבחן בלבד</a><a class="pbtn line" href="pdf/predict-1-solutions.pdf" download="מבחן חיזוי 1 עם פתרונות.pdf" data-name="מבחן חיזוי 1 עם פתרונות">עם פתרונות</a></div></div><div class="pv"><div><b>מבחן 2</b></div><div class="acts"><a class="pbtn" href="pdf/predict-2.pdf" download="מבחן חיזוי 2.pdf" data-name="מבחן חיזוי 2">מבחן בלבד</a><a class="pbtn line" href="pdf/predict-2-solutions.pdf" download="מבחן חיזוי 2 עם פתרונות.pdf" data-name="מבחן חיזוי 2 עם פתרונות">עם פתרונות</a></div></div><div class="pv"><div><b>מבחן 3</b></div><div class="acts"><a class="pbtn" href="pdf/predict-3.pdf" download="מבחן חיזוי 3.pdf" data-name="מבחן חיזוי 3">מבחן בלבד</a><a class="pbtn line" href="pdf/predict-3-solutions.pdf" download="מבחן חיזוי 3 עם פתרונות.pdf" data-name="מבחן חיזוי 3 עם פתרונות">עם פתרונות</a></div></div><p class="pnote" id="pnote" role="status"></p></section>
 <section class="q"><header><h2>איך מתרגלים</h2></header><ul class="rules"><li>שעון על שעתיים לכל חלק. בלי לפתוח פתרונות באמצע.</li><li>בכל סעיף כותבים: מה הכלל, מאיזה סעיף, ומה זה אומר במקרה הזה.</li><li>בודקים מול הפתרון ומסמנים מה חסר. נקודה שלא כתבת חשובה יותר מנקודה שכתבת יפה.</li><li>הפתרון הוא תשובה אפשרית שנבנתה מהתקנים ומהחוקים. נימוק אחר שמבוסס היטב יכול להיות נכון.</li></ul></section>
 <section class="q"><header><h2>על מה החיזוי מבוסס</h2></header><p>הנושאים נבחרו לפי רשימת הדגשים של המועצה ולפי ספירה של נושאים ב-12 מבחנים קודמים. נושאים שחוזרים הרבה קיבלו יותר מקום: מערכות מידע, אי תלות, דוח המבקר, הערכת סיכונים וחוק החברות. זו הערכה בלבד, ואי אפשר לדעת מה יהיה במבחן.</p>
-<details class="srcs"><summary><span>מפת הכיסוי (מגלה על מה כל שאלה)</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="scroll" style="padding:6px 14px 12px"><table class="cov"><thead><tr><th>נושא</th><th>מבחן 1</th><th>מבחן 2</th><th>מבחן 3</th></tr></thead><tbody><tr><td><b>הדוח ושינויים מהנוסח</b></td><td>שאלה 1, 2, 3, 4</td><td>שאלה 3, 6</td><td>שאלה 1, 3, 4, 6</td></tr><tr><td><b>ענייני מפתח</b></td><td>שאלה 1</td><td>אין</td><td>שאלה 3</td></tr><tr><td><b>עסק חי</b></td><td>שאלה 1, 2, 6</td><td>אין</td><td>שאלה 6</td></tr><tr><td><b>אומדנים ושווי הוגן</b></td><td>שאלה 4</td><td>אין</td><td>שאלה 3</td></tr><tr><td><b>הצגות מוטעות ומהותיות</b></td><td>שאלה 1, 3</td><td>שאלה 2, 3</td><td>שאלה 1, 5, 6</td></tr><tr><td><b>הערכת סיכונים ומענה</b></td><td>שאלה 4, 5</td><td>שאלה 5</td><td>שאלה 1, 3, 5</td></tr><tr><td><b>תרמית ועמידה בחוק</b></td><td>שאלה 1, 4, 6</td><td>שאלה 3</td><td>שאלה 3, 4</td></tr><tr><td><b>ראיות: מלאי, אישורים, מדגם</b></td><td>שאלה 1, 3, 4, 6</td><td>שאלה 2, 5</td><td>שאלה 3, 5</td></tr><tr><td><b>הסתמכות על אחרים</b></td><td>שאלה 4, 5, 6</td><td>שאלה 6</td><td>שאלה 1, 4</td></tr><tr><td><b>בקרה פנימית</b></td><td>שאלה 6</td><td>שאלה 5</td><td>שאלה 1</td></tr><tr><td><b>דוחות מיוחדים</b></td><td>אין</td><td>אין</td><td>שאלה 2</td></tr><tr><td><b>סקירת ביניים</b></td><td>אין</td><td>שאלה 4</td><td>אין</td></tr><tr><td><b>אי תלות</b></td><td>אין</td><td>שאלה 1</td><td>אין</td></tr><tr><td><b>חוק החברות, נזיקין ותקנות</b></td><td>אין</td><td>שאלה 1, 3, 6</td><td>שאלה 1, 4, 6</td></tr><tr><td><b>ניהול הביקורת, איכות ותיעוד</b></td><td>שאלה 3, 6</td><td>שאלה 3, 6</td><td>שאלה 5, 6</td></tr><tr><td><b>אירועים, צדדים קשורים, הצהרות, פתיחה</b></td><td>שאלה 2, 3, 6</td><td>שאלה 3, 6</td><td>שאלה 4, 6</td></tr><tr><td><b>הנפקה והסכמה</b></td><td>אין</td><td>אין</td><td>שאלה 6</td></tr></tbody></table></div></details></section>
+<details class="srcs"><summary><span>מפת הכיסוי (מגלה על מה כל שאלה)</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="scroll" style="padding:6px 14px 12px"><table class="cov"><thead><tr><th>נושא</th><th>מבחן 1</th><th>מבחן 2</th><th>מבחן 3</th></tr></thead><tbody><tr><td><b>הדוח ושינויים מהנוסח</b></td><td>שאלה 1, 2, 3, 4</td><td>שאלה 2, 3, 6</td><td>שאלה 1, 3, 4, 6</td></tr><tr><td><b>ענייני מפתח</b></td><td>שאלה 1</td><td>אין</td><td>שאלה 3</td></tr><tr><td><b>עסק חי</b></td><td>שאלה 1, 2, 6</td><td>אין</td><td>שאלה 6</td></tr><tr><td><b>אומדנים ושווי הוגן</b></td><td>שאלה 4</td><td>אין</td><td>שאלה 3</td></tr><tr><td><b>הצגות מוטעות ומהותיות</b></td><td>שאלה 1, 3</td><td>שאלה 2, 3, 5</td><td>שאלה 1, 5, 6</td></tr><tr><td><b>הערכת סיכונים ומענה</b></td><td>שאלה 4, 5</td><td>שאלה 5</td><td>שאלה 1, 3, 5</td></tr><tr><td><b>תרמית ועמידה בחוק</b></td><td>שאלה 1, 4, 5, 6</td><td>שאלה 3, 5</td><td>שאלה 3, 4, 5</td></tr><tr><td><b>ראיות: מלאי, אישורים, מדגם</b></td><td>שאלה 1, 3, 4, 6</td><td>שאלה 2, 5, 6</td><td>שאלה 3, 5</td></tr><tr><td><b>הסתמכות על אחרים</b></td><td>שאלה 4, 5, 6</td><td>שאלה 6</td><td>שאלה 1, 4</td></tr><tr><td><b>בקרה פנימית</b></td><td>שאלה 4, 6</td><td>שאלה 5</td><td>שאלה 1, 5</td></tr><tr><td><b>דוחות מיוחדים</b></td><td>אין</td><td>אין</td><td>שאלה 2</td></tr><tr><td><b>סקירת ביניים</b></td><td>אין</td><td>שאלה 4</td><td>אין</td></tr><tr><td><b>אי תלות</b></td><td>אין</td><td>שאלה 1</td><td>אין</td></tr><tr><td><b>חוק החברות, נזיקין ותקנות</b></td><td>אין</td><td>שאלה 1, 3, 6</td><td>שאלה 1, 4, 6</td></tr><tr><td><b>ניהול הביקורת, איכות ותיעוד</b></td><td>שאלה 3, 6</td><td>שאלה 1, 3, 6</td><td>שאלה 5, 6</td></tr><tr><td><b>אירועים, צדדים קשורים, הצהרות, פתיחה</b></td><td>שאלה 1, 2, 3, 6</td><td>שאלה 3, 6</td><td>שאלה 4, 6</td></tr><tr><td><b>הנפקה והסכמה</b></td><td>אין</td><td>אין</td><td>שאלה 6</td></tr></tbody></table></div></details></section>
   </main>
 
 <script>
