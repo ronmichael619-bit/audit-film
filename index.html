@@ -1011,6 +1011,22 @@
       padding: 18px 16px;
     }
   }
+  /* Podcast first */
+  .pod-first { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:14px; }
+  .pod-main { position:relative; display:flex; align-items:center; gap:20px; padding:26px 28px; border-radius:28px; background:#2546D4; color:#fff; text-decoration:none; overflow:hidden; box-shadow:0 18px 40px -18px rgba(37,70,212,.6); }
+  .pod-play { flex:none; display:grid; place-items:center; width:68px; height:68px; border-radius:50%; background:#fff; color:#2546D4; }
+  .pod-copy { flex:1; min-width:0; }
+  .pod-title { margin:0; font-size:27px; line-height:1.2; font-weight:800; letter-spacing:-.01em; color:#fff; }
+  .pod-note { display:block; margin-top:6px; font-size:15.5px; line-height:1.5; color:rgba(255,255,255,.92); }
+  .pod-wave { display:block; width:100%; height:34px; margin-top:14px; color:rgba(255,255,255,.42); }
+  .pod-short { display:flex; align-items:center; gap:14px; padding:20px 22px; border-radius:28px; background:#fff; border:1px solid rgba(20,27,45,.1); color:#141B2D; text-decoration:none; }
+  .pod-short .pod-ic { flex:none; display:grid; place-items:center; width:60px; height:60px; border-radius:50%; background:#0369A1; color:#fff; }
+  .pod-t2 { margin:0; font-size:19px; line-height:1.25; font-weight:800; }
+  .pod-short small { display:block; margin-top:3px; font-size:14.5px; line-height:1.45; color:#5B6478; }
+  .pod-main:active, .pod-short:active { transform:scale(.985); }
+  .pod-main:focus-visible, .pod-short:focus-visible { outline:3px solid #141B2D; outline-offset:3px; }
+  @media (max-width: 980px) { .pod-first { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width: 600px) { .pod-first { gap:12px; } .pod-main { padding:22px 20px; gap:16px; } .pod-play { width:60px; height:60px; } .pod-title { font-size:23px; } }
 </style>
 </head>
 <body>
@@ -1050,6 +1066,22 @@
   </header>
 
   <main class="page">
+
+    <!-- Podcast first -->
+    <section class="pod-first" aria-label="האזנה">
+      <a class="pod-main" href="listen.html">
+        <span class="pod-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span>
+        <span class="pod-copy">
+          <h2 class="pod-title">פודקאסט - כל התקנים</h2>
+          <span class="pod-note">8 פרקים להאזנה, בקול נשי או בקול של רון</span>
+          <svg class="pod-wave" viewBox="0 0 301 34" preserveAspectRatio="none" fill="currentColor" aria-hidden="true"><rect x="0" y="12" width="4" height="10" rx="2"/><rect x="9" y="10" width="4" height="14" rx="2"/><rect x="18" y="14" width="4" height="6" rx="2"/><rect x="27" y="2" width="4" height="30" rx="2"/><rect x="36" y="8" width="4" height="18" rx="2"/><rect x="45" y="8" width="4" height="18" rx="2"/><rect x="54" y="12" width="4" height="10" rx="2"/><rect x="63" y="14" width="4" height="6" rx="2"/><rect x="72" y="14" width="4" height="6" rx="2"/><rect x="81" y="14" width="4" height="6" rx="2"/><rect x="90" y="8" width="4" height="18" rx="2"/><rect x="99" y="5" width="4" height="24" rx="2"/><rect x="108" y="10" width="4" height="14" rx="2"/><rect x="117" y="14" width="4" height="6" rx="2"/><rect x="126" y="12" width="4" height="10" rx="2"/><rect x="135" y="5" width="4" height="24" rx="2"/><rect x="144" y="5" width="4" height="24" rx="2"/><rect x="153" y="10" width="4" height="14" rx="2"/><rect x="162" y="10" width="4" height="14" rx="2"/><rect x="171" y="12" width="4" height="10" rx="2"/><rect x="180" y="14" width="4" height="6" rx="2"/><rect x="189" y="10" width="4" height="14" rx="2"/><rect x="198" y="12" width="4" height="10" rx="2"/><rect x="207" y="14" width="4" height="6" rx="2"/><rect x="216" y="2" width="4" height="30" rx="2"/><rect x="225" y="10" width="4" height="14" rx="2"/><rect x="234" y="10" width="4" height="14" rx="2"/><rect x="243" y="12" width="4" height="10" rx="2"/><rect x="252" y="12" width="4" height="10" rx="2"/><rect x="261" y="10" width="4" height="14" rx="2"/><rect x="270" y="10" width="4" height="14" rx="2"/><rect x="279" y="2" width="4" height="30" rx="2"/><rect x="288" y="2" width="4" height="30" rx="2"/><rect x="297" y="10" width="4" height="14" rx="2"/></svg>
+        </span>
+      </a>
+      <a class="pod-short" href="extra.html">
+        <span class="pod-ic" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span>
+        <span><h2 class="pod-t2">פודקאסט - תקנים שלא איתנו במבחן</h2><small>17 פרקים קצרים. 1 עד 11: מה שלא נמצא בספר המבחן. 12 עד 17: מה שלא נמצא בסרטים.</small></span>
+      </a>
+    </section>
 
     <!-- Editorial Hero -->
     <section class="hero" aria-label="פתיחת הסדרה">

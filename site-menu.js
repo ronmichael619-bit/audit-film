@@ -20,6 +20,8 @@
   var MENU = [
     { href: 'index.html', icon: 'home', color: '#141B2D', label: 'דף הבית' },
     { title: 'לומדים' },
+    { href: 'listen.html', icon: 'ear', color: '#9D174D', label: 'פודקאסט - כל התקנים', note: 'הפרקים להאזנה, גם במסך כבוי' },
+    { href: 'extra.html', icon: 'ear', color: '#0369A1', label: 'פודקאסט - תקנים שלא איתנו במבחן', note: '1 עד 11: לא בספר המבחן. 12 עד 17: לא בסרטים' },
     { icon: 'film', color: '#2546D4', label: 'סרטים', note: '8 פרקים עם קריינות', id: 'films', children: [
       { href: 'chapter1.html', n: 1, label: 'התקשרות, תכנון והערכת סיכונים', note: '210 · 300 · 315' },
       { href: 'chapter2.html', n: 2, label: 'סיכונים ומענה', note: '240 · 320 · 330 · 500' },
@@ -30,8 +32,6 @@
       { href: 'chapter7.html', n: 7, label: 'סקירה, בקרה פנימית, אתיקה ואיכות', note: '2410 · 910 · 911 · 200 · 220' },
       { href: 'chapter8.html', n: 8, label: 'חוק ורגולציה, לשכת שירות וסיכום', note: '250 · 402' }
     ] },
-    { href: 'listen.html', icon: 'ear', color: '#9D174D', label: 'פודקאסט', note: 'הפרקים להאזנה, גם במסך כבוי' },
-    { href: 'extra.html', icon: 'ear', color: '#0369A1', label: 'פרקים קצרים', note: 'מה שלא בספר או בסרט, גם לקריאה' },
     { href: 'not-in-exam.html', icon: 'book', color: '#1D4ED8', label: 'מה לא נכנס למבחן', note: 'דגשים מהחוקים והעמדות' },
     { href: 'independence.html', icon: 'scale', color: '#5B3FD1', label: 'אי תלות', note: 'ציבורית מול פרטית' },
     { title: 'מתרגלים' },
