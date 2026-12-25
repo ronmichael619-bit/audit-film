@@ -14,7 +14,7 @@
     ear: '<path d="M4 15v-2a8 8 0 0 1 16 0v2"/><path d="M4 14.5h2.5v5H5a1 1 0 0 1-1-1zM20 14.5h-2.5v5H19a1 1 0 0 0 1-1z"/>',
     folder: '<path d="M4 18V6.5a1 1 0 0 1 1-1h4.5l2 2.5H19a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>',
     chat: '<path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4.5 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8.5 9h7M8.5 12.2h4.5"/>',
-    axis: '<path d="M12 3v18"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/>',
+    axis: '<path d="M18 3v18M12.5 6.5H4M12.5 12H6.5M12.5 17.5H4"/><path d="M18 6.5v.01M18 12v.01M18 17.5v.01" stroke-width="5"/>',
     exam: '<path d="M8 4h8M7 5H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1"/><path d="M8.5 13l2.4 2.4 4.6-5"/>'
   };
 
