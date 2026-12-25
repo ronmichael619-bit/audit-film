@@ -14,9 +14,10 @@
   .page[data-w="2"] > .player { grid-row: 1 / span 2; }
   .page[data-w="2"] > .player ~ section { grid-column: 2; }
   .page[data-w="3"] { max-width: 1560px; padding-inline: 24px; gap: 24px; grid-template-columns: minmax(320px, 4fr) minmax(0, 6fr) minmax(300px, 4fr); }
+  .page[data-w="2"] > .player, .page[data-w="3"] > .player { top: var(--tr-top, 92px); }
   .page[data-w="1"] > .player { position: static; }
   .tr { --k: var(--c); background: var(--surface); border: 1px solid var(--hairline); border-radius: 24px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; overflow: hidden; position: relative; }
-  .page[data-w="3"] > .tr { position: sticky; top: 92px; height: calc(100vh - 116px); min-height: 420px; }
+  .page[data-w="3"] > .tr { position: sticky; top: var(--tr-top, 92px); height: calc(100vh - var(--tr-top, 92px) - 24px); min-height: 420px; }
   .page[data-w="2"] > .tr { height: min(56vh, 560px); min-height: 340px; }
   .tr-head { flex: none; display: flex; align-items: center; gap: 12px; padding: 14px 20px 12px; border-bottom: 1px solid var(--hairline); }
   .tr-head > div { flex: 1; } .tr-head h2 { margin: 0; font-size: 18px; } .tr-head small { display: block; font-size: 14px; color: var(--ink-muted); }
@@ -64,7 +65,9 @@
   const isOpen = () => box.classList.contains('open'), shown = () => page.dataset.w !== '1' || isOpen();
 
   /* הרוחב הפנוי תלוי גם בתפריט הצד, ולכן נמדד בעמוד עצמו */
+  const top = document.querySelector('.topbar');
   const fit = () => {
+    if (top) page.style.setProperty('--tr-top', top.offsetHeight + 32 + 'px');
     const s = getComputedStyle(document.body), w = document.body.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), k = w >= 1080 ? '3' : w >= 800 ? '2' : '1';
     if (page.dataset.w === k) return;
     page.dataset.w = k; if (k !== '1') close(); toCurrent(true);
