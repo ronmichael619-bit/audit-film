@@ -1,0 +1,4224 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he" mode="ios" data-look="prism">
+<head>
+<meta charset="utf-8">
+<title>ציר הזמן של הביקורת · סרט הביקורת</title>
+<meta name="ron-ui" content="0.5.0">
+<link data-ron-fonts rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300..700&family=Sora:wght@200..600&display=swap">
+<meta name="description" content="כל תקני הביקורת על ציר זמן אחד, לפי שלבי הביקורת. לוחצים על תקן ורואים מה עושים ובאיזה סעיף">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ציר הביקורת">
+<link rel="apple-touch-icon" href="study-icon.png">
+<link rel="icon" href="study-icon.png">
+<!-- Ionic: the iOS shell (header, large title, tab bar, toasts). Pinned version. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@9.0.14/css/ionic.bundle.css">
+<script>window.Ionic = { config: { mode: 'ios' } };</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@9.0.14/dist/ionic/ionic.esm.js"></script>
+<!-- ron-ui: run `python3 ron-ui/ronui.py <this file>` to put the current version here. -->
+<style data-ron-ui="0.5.0">
+/* ron-ui v0.5.0 · Ron design system: tokens + finance components.
+   https://github.com/ronmichael619-bit/ron-ui · design code only, never data.
+   Load after Ionic's ionic.bundle.css. Fix a component here and every app gets the fix. */
+
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:light dark;
+  --ron-bg:light-dark(#F2F2F7,#000000);
+  --ron-card:light-dark(#FFFFFF,#1C1C1E);
+  --ron-ink:light-dark(#000000,#FFFFFF);
+  --ron-ink-2:light-dark(rgba(60,60,67,.62),rgba(235,235,245,.62));
+  --ron-ink-3:light-dark(rgba(60,60,67,.28),rgba(235,235,245,.28));
+  --ron-line:light-dark(rgba(60,60,67,.16),rgba(84,84,88,.55));
+  --ron-track:light-dark(rgba(120,120,128,.16),rgba(120,120,128,.32));
+  --ron-accent:light-dark(#0066D6,#0A84FF);
+  --ron-accent-soft:light-dark(rgba(0,102,214,.22),rgba(10,132,255,.32));
+  --ron-gain:light-dark(#1A7431,#30D158);
+  --ron-gain-bg:light-dark(rgba(52,199,89,.14),rgba(48,209,88,.18));
+  --ron-loss:light-dark(#C4161C,#FF6961);
+  --ron-loss-bg:light-dark(rgba(255,59,48,.10),rgba(255,69,58,.18));
+  --ron-est:light-dark(#B25000,#FF9F0A);
+  --ron-r:14px;
+  --ron-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Hebrew","Segoe UI",system-ui,"Heebo",Arial,sans-serif;
+
+  /* Ionic reads these, so the shell follows the same tokens */
+  --ion-font-family:var(--ron-font);
+  --ion-background-color:var(--ron-bg);
+  --ion-text-color:var(--ron-ink);
+  --ion-color-primary:var(--ron-accent);
+  --ion-toolbar-background:var(--ron-bg);
+  --ion-toolbar-border-color:var(--ron-line);
+  --ion-tab-bar-background:light-dark(rgba(249,249,249,.94),rgba(22,22,22,.94));
+  --ion-tab-bar-border-color:var(--ron-line);
+  --ion-tab-bar-color:light-dark(#8A8A8E,#8D8D93);
+  --ion-tab-bar-color-selected:var(--ron-accent);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+
+/* ---------- Page ---------- */
+ion-tab-button svg.ron-icon{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ron-page{max-width:720px;margin-inline:auto;padding:0 16px calc(32px + env(safe-area-inset-bottom,0px));font:17px/1.45 var(--ron-font);color:var(--ron-ink)}
+.ron-num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.ron-sub{margin:0 0 2px;font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.ron-fresh{margin:0 0 16px;font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.ron-h{margin:30px 4px 10px;font-size:22px;line-height:27px;font-weight:700;letter-spacing:-.01em}
+.ron-card{background:var(--ron-card);border-radius:var(--ron-r);padding:16px}
+.ron-gain{color:var(--ron-gain)}.ron-loss{color:var(--ron-loss)}.ron-accent{color:var(--ron-accent)}
+
+/* Source marks: word + colour, never colour alone */
+.ron-src{font-size:13px;font-weight:500;white-space:nowrap;margin-inline-start:4px}
+.ron-src-fact{color:var(--ron-ink-2)}
+.ron-src-guidance{color:var(--ron-accent)}
+.ron-src-estimate{color:var(--ron-est)}
+
+/* ---------- Hero: one number, its verdict, its context ---------- */
+ron-hero{display:block}
+.rh-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.rh-label{font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.rh-value{font-size:52px;line-height:56px;font-weight:700;letter-spacing:-.035em}
+.rh-delta{flex:none;text-align:center;border-radius:10px;padding:6px 10px 5px}
+.rh-delta b{display:block;font-size:20px;line-height:24px;font-weight:700}
+.rh-delta > span{display:block;font-size:13px;line-height:16px;font-weight:500;color:var(--ron-ink-2)}
+.rh-delta.up{background:var(--ron-gain-bg);color:var(--ron-gain)}
+.rh-delta.down{background:var(--ron-loss-bg);color:var(--ron-loss)}
+.rh-caption{margin:10px 0 0;font-size:15px;line-height:21px;color:var(--ron-ink-2)}
+
+/* ---------- Range: scenarios on one scale, price as a pointer ---------- */
+ron-range{display:block;margin-top:22px}
+.rr{position:relative;height:74px}
+.rr-track{position:absolute;inset-inline:0;top:34px;height:6px;border-radius:3px;background:var(--ron-track)}
+.rr-neg{position:absolute;top:0;bottom:0;left:0;border-radius:3px 0 0 3px;background:var(--ron-loss-bg)}
+.rr-span{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--ron-accent-soft)}
+.rr-zero{position:absolute;top:-4px;width:1px;height:14px;background:var(--ron-ink-3)}
+.rr-dot{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ron-card);border:2px solid var(--ron-ink-2)}
+.rr-dot.base{width:18px;height:18px;margin-left:-9px;top:-6px;background:var(--ron-accent);border-color:var(--ron-card);box-shadow:0 0 0 1px var(--ron-accent)}
+.rr-mark{position:absolute;top:0;width:2px;height:46px;margin-left:-1px;background:var(--ron-ink)}
+.rr-mark > span{position:absolute;bottom:100%;transform:translateX(-50%);margin-bottom:-2px;white-space:nowrap;font-size:13px;font-weight:600;line-height:16px}
+.rr-lab{position:absolute;top:54px;font-size:13px;line-height:16px;color:var(--ron-ink-2);white-space:nowrap;transform:translateX(-50%)}
+.rr-lab.start{transform:none}.rr-lab.end{transform:translateX(-100%)}
+.rr-lab.base{color:var(--ron-accent);font-weight:600}
+
+/* ---------- Stats: the scenario values, aligned under the range ---------- */
+ron-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px;border-top:.5px solid var(--ron-line)}
+.rs{padding:12px 0 0}
+.rs+.rs{border-inline-start:.5px solid var(--ron-line);padding-inline-start:12px}
+.rs-label{font-size:13px;line-height:16px;color:var(--ron-ink-2)}
+.rs-value{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.01em}
+.rs-note{font-size:13px;line-height:17px;color:var(--ron-ink-2)}
+.rs.base .rs-value{color:var(--ron-accent)}
+
+/* ---------- Split: how much of the value is signed ---------- */
+ron-split{display:block}
+.sp-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;direction:rtl}
+.sp-bar i{display:block;height:100%}
+.sp-a{background:var(--ron-accent)}
+.sp-b{background:repeating-linear-gradient(135deg,var(--ron-accent-soft) 0 5px,transparent 5px 9px),var(--ron-accent-soft)}
+.sp-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.sp-legend .k{font-size:13px;line-height:17px;color:var(--ron-ink-2)}
+.sp-legend .v{font-size:28px;line-height:32px;font-weight:700;letter-spacing:-.02em}
+.sp-legend .s{font-size:13px;line-height:17px;color:var(--ron-ink-2)}
+.sp-legend div:last-child{text-align:end}
+.sp-caption{margin:12px 0 0;font-size:15px;line-height:21px}
+
+/* ---------- Bridge: from projects to value per share ---------- */
+ron-bridge{display:block;margin-top:6px}
+.br-row{padding:12px 0 10px;border-bottom:.5px solid var(--ron-line)}
+.br-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.br-label{font-size:16px;line-height:21px}
+.br-meta{font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.br-val{flex:none;font-size:17px;font-weight:600}
+.br-track{position:relative;height:6px;margin-top:8px;direction:ltr}
+.br-track i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--ron-accent)}
+.br-track i.neg{background:var(--ron-loss)}
+.br-track i.tot{background:var(--ron-ink)}
+.br-row.total{border-bottom:0}
+.br-row.total .br-label{font-weight:700}
+.br-row.total .br-val{font-size:20px;font-weight:700}
+.br-per{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px;padding:12px;border-radius:10px;background:var(--ron-bg)}
+.br-per .k{font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.br-per .v{flex:none;font-size:22px;font-weight:700;color:var(--ron-accent)}
+.br-unit{margin:0 0 2px;font-size:13px;color:var(--ron-ink-2)}
+
+/* ---------- Rows: a short list with one figure per row ---------- */
+ron-rows{display:block;background:var(--ron-card);border-radius:var(--ron-r);padding:0 16px}
+.rw{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:14px 0}
+.rw+.rw{border-top:.5px solid var(--ron-line)}
+.rw-title{font-size:17px;line-height:22px;font-weight:600}
+.rw-detail{margin-top:2px;font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.rw-fig{flex:none;max-width:44%;text-align:end}
+.rw-value{font-size:17px;line-height:22px;font-weight:700}
+.rw-unit{font-size:13px;line-height:17px;color:var(--ron-ink-2)}
+
+/* ---------- Note: the conclusion first, the reasoning folded ---------- */
+ron-note{display:block;background:var(--ron-card);border-radius:var(--ron-r);padding:16px}
+ron-note p{margin:0;font-size:17px;line-height:25px}
+ron-note details{margin-top:10px}
+ron-note summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:17px;color:var(--ron-accent)}
+ron-note summary::-webkit-details-marker{display:none}
+ron-note details[open] summary{margin-bottom:4px}
+ron-note details p{font-size:15px;line-height:22px;color:var(--ron-ink-2)}
+ron-note details p+p{margin-top:10px}
+ron-note summary:focus-visible{outline:2px solid var(--ron-accent);outline-offset:2px;border-radius:6px}
+
+/* ---------- Table: exact figures side by side; the first column stays put ---------- */
+ron-table{display:block;background:var(--ron-card);border-radius:var(--ron-r);overflow:hidden}
+.tb-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tb{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;line-height:20px}
+.tb th,.tb td{padding:11px 10px;text-align:start;vertical-align:top;border-bottom:.5px solid var(--ron-line)}
+.tb tr:last-child td{border-bottom:0}
+.tb thead th{font-size:13px;line-height:16px;font-weight:500;color:var(--ron-ink-2);vertical-align:bottom}
+.tb .n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tb th:first-child,.tb td:first-child{position:sticky;inset-inline-start:0;background:var(--ron-card);padding-inline-start:16px;min-width:112px}
+.tb th:last-child,.tb td:last-child{padding-inline-end:16px}
+.tb.narrow th:first-child,.tb.narrow td:first-child{min-width:0}
+.tb.wide td{min-width:158px}
+.tb.wide th:first-child,.tb.wide td:first-child{min-width:96px;max-width:96px;font-weight:600;box-shadow:inset .5px 0 0 var(--ron-line)}
+.tb tr.total td{font-weight:700}
+.tb-sub{display:block;font-size:13px;line-height:17px;font-weight:400;color:var(--ron-ink-2)}
+.tb-note{margin:0;padding:10px 16px 14px;font-size:13px;line-height:18px;color:var(--ron-ink-2);border-top:.5px solid var(--ron-line)}
+
+/* ---------- Details: one line per item, its figures folded underneath ---------- */
+ron-details{display:block;background:var(--ron-card);border-radius:var(--ron-r);padding:0 16px}
+.dt+.dt{border-top:.5px solid var(--ron-line)}
+.dt summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:13px 0;min-height:44px}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:focus-visible{outline:2px solid var(--ron-accent);outline-offset:2px;border-radius:6px}
+.dt-title{font-size:17px;line-height:22px;font-weight:600}
+.dt-meta{margin-top:2px;font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.dt-fig{flex:none;display:flex;align-items:flex-start;gap:8px;text-align:end}
+.dt-val{font-size:17px;line-height:22px;font-weight:700}
+.dt-per{font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.dt-chev{width:8px;height:8px;margin-top:6px;border:solid var(--ron-ink-3);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.dt[open] .dt-chev{transform:rotate(-135deg);margin-top:10px}
+.dt-facts{margin:0 0 14px;padding:4px 12px;border-radius:10px;background:var(--ron-bg);font-size:15px;line-height:20px}
+.dt-facts > div{display:flex;justify-content:space-between;gap:12px;padding:8px 0}
+.dt-facts > div+div{border-top:.5px solid var(--ron-line)}
+.dt-facts dt{color:var(--ron-ink-2)}
+.dt-facts dd{margin:0;flex:none;max-width:60%;text-align:end;font-weight:600}
+.dt-text{margin:0 0 14px;font-size:15px;line-height:21px;color:var(--ron-ink-2)}
+
+/* ---------- Swing: how far each assumption moves the value, around the base ---------- */
+ron-swing{display:block}
+.sw-axis,.sw-row{direction:rtl}
+.sw-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.sw-key span{display:inline-flex;align-items:center;gap:6px}
+.sw-key i{display:inline-block;width:2px;height:14px;background:var(--ron-ink)}
+.sw-key i.b{width:8px;height:8px;border-radius:50%;background:var(--ron-accent)}
+.sw-row{padding:12px 0 10px;border-bottom:.5px solid var(--ron-line)}
+.sw-row:last-child{border-bottom:0;padding-bottom:0}
+.sw-label{font-size:16px;line-height:21px;font-weight:600}
+.sw-detail{font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.sw-line{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:8px;margin-top:6px;direction:ltr;font-size:15px;font-weight:600}
+.sw-line > :last-child{text-align:right}
+.sw-track{position:relative;height:8px;border-radius:4px;background:var(--ron-track)}
+.sw-bar{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--ron-accent)}
+.sw-mark{position:absolute;top:-4px;width:2px;height:16px;margin-left:-1px;background:var(--ron-ink)}
+.sw-base{position:absolute;top:-1px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ron-accent);border:2px solid var(--ron-card)}
+
+/* ---------- Matrix: two assumptions against each other; above the price = green and bold ---------- */
+ron-matrix{display:block}
+.mx{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:15px;line-height:20px}
+.mx caption{caption-side:top;text-align:start;padding:0 0 8px;font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.mx th{font-size:13px;font-weight:500;color:var(--ron-ink-2);padding:6px 2px}
+.mx td{padding:9px 2px;text-align:center;border-radius:6px;background:var(--ron-bg);color:var(--ron-ink-2)}
+.mx td.up{background:var(--ron-gain-bg);color:var(--ron-gain);font-weight:700}
+.mx td.base{box-shadow:inset 0 0 0 2px var(--ron-accent)}
+.mx-note{margin:8px 0 0;font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+
+/* ---------- Procedures: what to do per item, with a recall switch that hides the answers ---------- */
+ron-procedures{display:block}
+.pr-switch{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 16px;border-radius:var(--ron-r);background:var(--ron-card);cursor:pointer}
+.pr-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.pr-switch i{position:relative;flex:none;width:51px;height:31px;border-radius:16px;background:var(--ron-track);transition:background .2s}
+.pr-switch i::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.pr-switch input:checked+i{background:var(--ron-accent)}
+.pr-switch input:checked+i::after{inset-inline-start:22px}
+.pr-switch input:focus-visible+i{outline:2px solid var(--ron-accent);outline-offset:2px}
+.pr-group{margin:24px 4px 8px;font-size:15px;line-height:20px;font-weight:600;color:var(--ron-ink-2)}
+.pr-list{background:var(--ron-card);border-radius:var(--ron-r);padding:0 16px}
+.pr+.pr{border-top:.5px solid var(--ron-line)}
+.pr summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:13px 0;min-height:44px}
+.pr summary::-webkit-details-marker{display:none}
+.pr summary:focus-visible,.pr-show:focus-visible{outline:2px solid var(--ron-accent);outline-offset:2px;border-radius:6px}
+.pr[open] .dt-chev{transform:rotate(-135deg);margin-top:10px}
+.pr-label{font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.pr-steps{margin:4px 0 14px;padding-inline-start:22px;font-size:16px;line-height:23px}
+.pr-steps li+li{margin-top:6px}
+.pr-row{padding:12px 0;border-top:.5px solid var(--ron-line)}
+.pr-key{font-size:16px;line-height:21px;font-weight:700}
+.pr-risk{font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.pr-answer p{margin:6px 0 0;font-size:16px;line-height:23px}
+.pr-ref{margin-top:4px;font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.pr-ref.book{color:var(--ron-accent);font-weight:500}
+.pr-ref.none{color:var(--ron-est)}
+.pr-show{display:none;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:16px;color:var(--ron-accent);cursor:pointer}
+.recall .pr-row:not(.open) .pr-answer,.recall .pr-steps,.recall .pr-label,.recall .pr-note{display:none}
+.recall .pr-row:not(.open) .pr-show{display:block}
+.pr-note{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--ron-bg);font-size:15px;line-height:21px}
+
+/* ---------- Timeline: a process on one line; every item opens to its own line ---------- */
+ron-timeline{display:block}
+.tm-find{display:block;width:100%;min-height:46px;margin:0 0 10px;padding:0 16px;border:1px solid var(--ron-line);border-radius:var(--ron-r);background:var(--ron-card);color:var(--ron-ink);font:400 17px/22px var(--ron-font)}
+.tm-find::placeholder{color:var(--ron-ink-2);opacity:1}
+.tm-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.tm-filters button{min-height:44px;padding:0 11px;border:1px solid var(--ron-line);border-radius:22px;background:var(--ron-card);color:var(--ron-ink);font:500 15px/20px var(--ron-font);cursor:pointer}
+.tm-filters [aria-pressed=true]{background:var(--ron-accent);border-color:var(--ron-accent);color:#fff}
+.tm-find:focus-visible,.tm-filters button:focus-visible,.tm summary:focus-visible{outline:2px solid var(--ron-accent);outline-offset:2px}
+.tm-empty{margin:20px 4px;font-size:17px}
+.tm-stage{position:relative;padding:0 0 26px;padding-inline-start:26px}
+.tm-stage::before{content:"";position:absolute;top:8px;bottom:-8px;inset-inline-start:6px;width:2px;background:var(--ron-ink-3)}
+.tm-stage:last-child::before{bottom:26px}
+.tm-stage::after{content:"";position:absolute;top:6px;inset-inline-start:0;width:14px;height:14px;border-radius:50%;background:var(--ron-accent)}
+.tm-stage h3{margin:0;font-size:20px;line-height:26px;font-weight:600}
+.tm-note{margin:2px 0 0;font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.tm-list{margin-top:10px;padding:0 14px;border-radius:var(--ron-r);background:var(--ron-card)}
+.tm+.tm{border-top:.5px solid var(--ron-line)}
+.tm summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr) 10px;gap:10px;align-items:start;padding:13px 0;min-height:44px}
+.tm summary::-webkit-details-marker{display:none}
+.tm[open]{padding-bottom:6px}
+.tm-no{font-size:17px;line-height:22px;font-weight:600}
+.tm[open] .dt-chev{transform:rotate(-135deg);margin-top:10px}
+.tm-one{margin:0 0 14px;font-size:17px;line-height:24px;font-weight:600}
+.tm-steps,.tm-always ul{margin:0;padding:0;list-style:none}
+.tm-steps li{position:relative;padding:0 0 14px;padding-inline-start:22px}
+.tm-steps li::before{content:"";position:absolute;top:6px;inset-inline-start:0;width:10px;height:10px;border-radius:50%;background:var(--ron-card);border:2px solid var(--ron-ink-2)}
+.tm-steps li:not(:last-child)::after{content:"";position:absolute;top:18px;bottom:-4px;inset-inline-start:4px;width:2px;background:var(--ron-line)}
+.tm-steps li.t-risk::before{border-color:var(--ron-loss);background:var(--ron-loss)}
+.tm-steps li.t-good::before{border-color:var(--ron-gain);background:var(--ron-gain)}
+.tm-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;line-height:22px}
+.tm-line b{font-weight:600}
+.tm-ref{flex:none;max-width:40%;font-size:14px;line-height:20px;color:var(--ron-ink-2)}
+.tm li p{margin:1px 0 0;font-size:15px;line-height:21px;color:var(--ron-ink-2)}
+.tm-steps li.t-risk p{color:var(--ron-loss)}.tm-steps li.t-good p{color:var(--ron-gain)}
+.tm-steps.tree li p{font-size:16px;line-height:22px;font-weight:700;color:var(--ron-ink)}
+.tm-steps.tree li.t-risk p{color:var(--ron-loss)}.tm-steps.tree li.t-good p{color:var(--ron-gain)}
+.tm-steps.tree li:not(:last-child)::after{display:none}
+.tm-always{margin:0 0 12px;padding:12px 0 2px;border-top:.5px solid var(--ron-line)}
+.tm-always h4{margin:0 0 8px;font-size:15px;line-height:20px;font-weight:600;color:var(--ron-ink-2)}
+.tm-always li{padding-bottom:10px}
+
+/* ---------- Links: the source register ---------- */
+ron-links{display:block;background:var(--ron-card);border-radius:var(--ron-r);padding:0 16px}
+.lk{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:11px 0;color:inherit;text-decoration:none}
+.lk+.lk{border-top:.5px solid var(--ron-line)}
+.lk-title{font-size:16px;line-height:21px;color:var(--ron-accent)}
+.lk-date{flex:none;font-size:13px;color:var(--ron-ink-2)}
+
+/* ---------- Sources ---------- */
+ron-sources{display:block;margin:18px 4px 0;font-size:13px;line-height:19px;color:var(--ron-ink-2)}
+.so-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.so-legend > span{display:inline-flex;align-items:center;gap:6px}
+.so-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* ---------- Prism: scenarios as rays; and Columns: one bar per period (both need the prism look) ---------- */
+ron-prism,ron-columns{display:block}
+.px-seg{display:flex;border-bottom:1px solid var(--ron-line)}
+.px-seg button{flex:1 1 0;min-height:46px;padding:0 4px;border:0;background:none;color:var(--ron-ink);font:500 16px/20px var(--ron-font);cursor:pointer}
+.px-seg [aria-pressed=true]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ron-accent)}
+.px-seg button:focus-visible,.co button:focus-visible{outline:2px solid var(--ron-accent);outline-offset:2px;border-radius:6px}
+.px-scene{display:block;width:calc(100% + 32px);max-width:none;margin:0 -16px;overflow:visible}
+.px-scene text{font-family:var(--ron-num-font,var(--ron-font));fill:var(--ron-ink);direction:ltr}
+.px-scene .px-price{font-size:15px}.px-scene .px-val{font-size:14px;font-weight:600}
+.px-scene .px-plab{font-family:var(--ron-font);font-size:13px;fill:var(--ron-ink-2);direction:rtl}
+.px-edge{stroke:var(--ron-ink);stroke-opacity:.6;stroke-width:1.2;stroke-linejoin:round}
+.px-card{margin-top:-10px}
+.px-k{font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.px-big{font-size:56px;line-height:64px;font-weight:700;letter-spacing:-.04em}
+.px-cap{margin:4px 0 0;font-size:15px;line-height:22px}
+.co{display:flex;align-items:flex-end;gap:7px;height:166px}
+.co button{flex:1 1 0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;padding:0;border:0;background:none;color:var(--ron-ink-2);font:500 13px/16px var(--ron-num-font,var(--ron-font));cursor:pointer}
+.co i{display:block;width:100%;max-width:22px;min-height:2px;border-radius:3px 3px 0 0;background:var(--ron-accent-soft)}
+.co .co-v{visibility:hidden;font-weight:600;color:var(--ron-ink)}
+.co [aria-pressed=true] .co-v{visibility:visible}
+.co [aria-pressed=true] i{background:var(--ron-accent)}
+.co-read{margin:12px 0 0;font-size:15px;line-height:21px}
+
+/* ==================== The prism look: <html data-look="prism"> ====================
+   Black and white glass. Colour appears only where it means something:
+   red = a risk or a negative figure, green = a positive one.
+   A page without data-look keeps the look above, unchanged. Stays bright in dark mode, on purpose. */
+:root[data-look=prism]{
+  color-scheme:light;
+  --ron-p1:#000000;--ron-p2:#17191E;--ron-p3:#8F97A3;--ron-p4:#E6E9ED;--ron-p4b:#D3D8DE;
+  --ron-bg:#F4F5F8;--ron-card:#FFFFFF;
+  --ron-ink:#14142B;--ron-ink-2:#55566E;--ron-ink-3:rgba(20,20,43,.34);
+  --ron-line:rgba(30,30,60,.12);--ron-track:rgba(30,30,60,.1);
+  --ron-accent:#17191E;--ron-accent-soft:#D3D8DE;
+  --ron-gain:#00704F;--ron-gain-bg:rgba(0,140,95,.11);
+  --ron-loss:#C2154A;--ron-loss-bg:rgba(214,22,80,.09);
+  --ron-est:#55566E;--ron-r:18px;
+  --ron-font:"Assistant",-apple-system,BlinkMacSystemFont,"SF Hebrew","Segoe UI",system-ui,sans-serif;
+  --ron-num-font:"Sora","Assistant",-apple-system,system-ui,sans-serif;
+  --ron-glass:linear-gradient(165deg,rgba(255,255,255,.93),rgba(255,255,255,.7));
+  --ron-edge:linear-gradient(125deg,var(--ron-p3),var(--ron-p4) 22%,var(--ron-p2) 42%,var(--ron-p4) 58%,#fff 70%,var(--ron-p3));
+  --ron-shadow:0 18px 40px -22px rgba(30,30,70,.4),0 2px 6px rgba(30,30,70,.05);
+  --ion-background-color:#FFFFFF;--ion-toolbar-background:rgba(255,255,255,.92);--ion-toolbar-border-color:transparent;
+  --ion-tab-bar-background:transparent;--ion-tab-bar-border-color:transparent;
+  --ion-tab-bar-color:var(--ron-ink);--ion-tab-bar-color-selected:#FFFFFF;
+}
+[data-look=prism] .ron-num{font-family:var(--ron-num-font);letter-spacing:-.03em}
+
+/* light bands behind the glass */
+[data-look=prism] .ron-page{position:relative;isolation:isolate;padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+[data-look=prism] .ron-page::before{content:"";position:absolute;z-index:-1;inset-block:-20px 0;left:calc(50% - 50vw);width:100vw;pointer-events:none;
+  --b:transparent calc(50% - 50px),color-mix(in srgb,var(--ron-p3) 34%,transparent) calc(50% - 36px),color-mix(in srgb,var(--ron-p4) 60%,transparent) calc(50% - 10px),color-mix(in srgb,var(--ron-p3) 14%,transparent) calc(50% + 12px),color-mix(in srgb,var(--ron-p2) 22%,transparent) calc(50% + 36px),transparent calc(50% + 50px);
+  background:linear-gradient(162deg,var(--b)) 0 0/100% 1040px repeat-y,linear-gradient(194deg,var(--b)) 0 520px/100% 1040px repeat-y;
+  -webkit-mask:linear-gradient(transparent 60px,#000 260px,#000 calc(100% - 240px),transparent);mask:linear-gradient(transparent 60px,#000 260px,#000 calc(100% - 240px),transparent)}
+
+/* type */
+[data-look=prism] ion-title[size=large]{font-size:36px;font-weight:300;letter-spacing:-.01em}
+[data-look=prism] .ron-h{font-size:25px;line-height:30px;font-weight:400;letter-spacing:0}
+[data-look=prism] :is(.rh-value,.px-big){font-size:60px;line-height:68px;font-weight:200;letter-spacing:-.06em}
+[data-look=prism] :is(.rh-value,.px-big) .ron-num{letter-spacing:inherit}
+[data-look=prism] :is(.rs-value,.br-val,.br-row.total .br-val,.br-per .v,.rw-value,.dt-val,.rh-delta b){font-weight:500}
+[data-look=prism] .sp-legend .v{font-size:32px;line-height:38px;font-weight:300}
+[data-look=prism] .ron-src-guidance{color:var(--ron-ink)}
+[data-look=prism] .so-legend i{display:none}
+[data-look=prism] .lk-title{text-decoration:underline;text-decoration-color:var(--ron-ink-3);text-underline-offset:4px}
+[data-look=prism] ron-note summary{gap:8px;font-weight:600}
+[data-look=prism] ron-note summary::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid var(--ron-ink-3);border-width:0 2px 2px 0;transform:rotate(45deg)}
+[data-look=prism] ron-note details[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
+
+/* glass: a milky pane with a lit edge */
+[data-look=prism] :is(.ron-card,ron-rows,ron-note,ron-table,ron-details,ron-links,.pr-list,.tm-list,.pr-switch,.ron-glass){position:relative;background:var(--ron-glass);box-shadow:var(--ron-shadow)}
+[data-look=prism] :is(.ron-card,ron-note,.ron-glass){-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6)}
+[data-look=prism] :is(.ron-card,ron-rows,ron-note,ron-table,ron-details,ron-links,.pr-list,.tm-list,.pr-switch,.ron-glass,ion-tab-bar,.rw.t-risk,.rw.t-good)::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1.5px;background:var(--ron-edge);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+[data-look=prism] .ron-card{padding:18px}
+[data-look=prism] :is(.br-per,.dt-facts,.pr-note,.mx td){background:rgba(23,25,30,.045)}
+[data-look=prism] .pr-risk,[data-look=prism] .pr-note.t-risk b{color:var(--ron-loss)}
+[data-look=prism] .pr-note.t-risk{background:var(--ron-loss-bg)}
+[data-look=prism] .pr-note.t-good{background:var(--ron-gain-bg)}[data-look=prism] .pr-note.t-good b{color:var(--ron-gain)}
+[data-look=prism] .pr-show{font-weight:600;text-decoration:underline;text-decoration-color:var(--ron-ink-3);text-underline-offset:4px}
+[data-look=prism] .mx td.up{background:var(--ron-gain-bg)}
+[data-look=prism] ron-table{background:var(--ron-card)}
+
+/* a list or table already inside a card shares that card's pane */
+[data-look=prism] .ron-card :is(ron-rows,ron-table,ron-details,ron-links,ron-note){background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-look=prism] .ron-card :is(ron-rows,ron-table,ron-details,ron-links,ron-note)::before{display:none}
+[data-look=prism] .ron-card:has(>:is(ron-rows,ron-table,ron-details,ron-links):only-child){padding:0}
+[data-look=prism] .ron-card>ron-table{background:var(--ron-card)}
+
+/* marks */
+[data-look=prism] .sp-bar{height:12px;border-radius:3px}
+[data-look=prism] .sp-a{background:linear-gradient(270deg,var(--ron-p1),var(--ron-p2) 50%,var(--ron-p3))}
+[data-look=prism] .sp-b{background:var(--ron-p4b)}
+[data-look=prism] .co [aria-pressed=true] i{background:linear-gradient(var(--ron-p2),var(--ron-p1))}
+[data-look=prism] .co .risk i{background:color-mix(in srgb,var(--ron-loss) 28%,#fff)}[data-look=prism] .co .risk[aria-pressed=true] i{background:var(--ron-loss)}
+[data-look=prism] .co .good i{background:color-mix(in srgb,var(--ron-gain) 28%,#fff)}[data-look=prism] .co .good[aria-pressed=true] i{background:var(--ron-gain)}
+[data-look=prism] .sw-bar{background:linear-gradient(90deg,var(--ron-loss) var(--b,0%),var(--ron-gain) var(--b,0%))}
+[data-look=prism] .sw-base{background:var(--ron-ink)}
+[data-look=prism] .rs.base .rs-value,[data-look=prism] .br-per .v{color:var(--ron-ink)}
+
+/* red and green: only for what is a risk or a gain */
+[data-look=prism] .v-risk{color:var(--ron-loss)}[data-look=prism] .v-good{color:var(--ron-gain)}
+[data-look=prism] :is(.t-risk,.t-good){--ron-tone:var(--ron-loss);--ron-edge:linear-gradient(125deg,color-mix(in srgb,var(--ron-tone) 55%,#fff),color-mix(in srgb,var(--ron-tone) 14%,#fff) 24%,var(--ron-tone) 44%,color-mix(in srgb,var(--ron-tone) 14%,#fff) 60%,#fff 72%,color-mix(in srgb,var(--ron-tone) 55%,#fff))}
+[data-look=prism] .t-good{--ron-tone:var(--ron-gain)}
+[data-look=prism] :is(.ron-card,.ron-glass,ron-note).t-risk,[data-look=prism] .rw.t-risk{background:linear-gradient(300deg,#FBE3EA,rgba(255,255,255,.96) 60%)}
+[data-look=prism] :is(.ron-card,.ron-glass,ron-note).t-good,[data-look=prism] .rw.t-good{background:linear-gradient(300deg,#DDF1E9,rgba(255,255,255,.96) 60%)}
+[data-look=prism] ron-rows:has(.t-risk,.t-good){padding:0;background:none;box-shadow:none;border-radius:0;display:grid;gap:12px}
+[data-look=prism] ron-rows:has(.t-risk,.t-good)::before{display:none}
+[data-look=prism] ron-rows:has(.t-risk,.t-good) .rw{position:relative;padding:16px 18px;border:0;border-radius:var(--ron-r);box-shadow:var(--ron-shadow)}
+[data-look=prism] ron-rows:has(.t-risk,.t-good) .rw:not(.t-risk,.t-good){background:var(--ron-glass)}
+[data-look=prism] ron-note:has(>.t-risk){background:linear-gradient(300deg,#FBE3EA,rgba(255,255,255,.96) 60%)}
+[data-look=prism] ron-note:has(>.t-good){background:linear-gradient(300deg,#DDF1E9,rgba(255,255,255,.96) 60%)}
+[data-look=prism] .tb tr.t-risk td:first-child{color:var(--ron-loss);font-weight:600}
+[data-look=prism] .tb tr.t-good td:first-child{color:var(--ron-gain);font-weight:600}
+[data-look=prism] :is(.rw,.tb tr).t-risk .rw-value{color:var(--ron-loss)}[data-look=prism] .rw.t-good .rw-value{color:var(--ron-gain)}
+
+/* the tab bar floats as a glass dock */
+[data-look=prism] ion-footer{position:absolute;inset-inline:0;bottom:0;background:none;box-shadow:none;pointer-events:none}
+[data-look=prism] ion-footer::before{display:none}
+[data-look=prism] ion-tab-bar{position:relative;pointer-events:auto;width:min(440px,calc(100% - 32px));height:64px;margin:0 auto max(14px,env(safe-area-inset-bottom,0px));padding:5px;border:0;border-radius:20px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 16px 36px -12px rgba(30,30,70,.45);contain:none}
+[data-look=prism] ion-tab-button{height:54px;border-radius:15px;font:500 13px/16px var(--ron-font);--background:transparent;--background-focused:transparent}
+[data-look=prism] ion-tab-button ion-label{font:inherit;margin:2px 0 0}
+[data-look=prism] ion-tab-button.tab-selected{background:var(--ron-accent);font-weight:700}
+[data-look=prism] ion-tab-button svg.ron-icon{width:23px;height:23px}
+[data-look=prism] ion-tab-button:focus-visible{outline:2px solid var(--ron-accent);outline-offset:2px}
+</style>
+<script data-ron-ui="0.5.0">
+/* ron-ui v0.5.0 · finance components for Ron's apps.
+   https://github.com/ronmichael619-bit/ron-ui · design code only, never data.
+   A page holds layout only: <ron-hero data-bind="hero"></ron-hero> etc.
+   Its numbers sit in <script type="application/json" id="ron-data"> at the end of the page.
+   On load, ron-ui reads that block and hands each component its slice (data-bind="path").
+   Text from data is escaped; [[...]] marks an LTR run (number, ticker, term). */
+(function () {
+  const MINUS = '−';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rich = s => esc(s == null ? '' : s).replace(/\[\[(.+?)\]\]/g, '<span class="ron-num">$1</span>');
+  const num = (s, c) => '<span class="ron-num' + (c ? ' ' + c : '') + '">' + s + '</span>';
+  const usd = (v, d = 2) => (v < 0 ? MINUS : '') + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const signed = v => (v > 0 ? '+' : v < 0 ? MINUS : '') + Math.abs(v).toLocaleString('en-US');
+  const pct = (v, d = 1) => (v > 0 ? '+' : v < 0 ? MINUS : '') + Math.abs(v).toFixed(d) + '%';
+  const SRC = { fact: 'עובדה', guidance: 'הנחיה', estimate: 'הערכה' };
+  const src = k => (k && SRC[k] ? '<span class="ron-src ron-src-' + k + '">' + SRC[k] + '</span>' : '');
+  /* what a figure means: 'risk' (red) or 'good' (green). Set it in the data as tone; a signed figure sets it by itself */
+  const tone = (t, v) => (t === 'risk' || t === 'good' ? t : t ? '' : /^\s*(\[\[)?[\u2212-]/.test(v || '') ? 'risk' : /^\s*(\[\[)?\+/.test(v || '') ? 'good' : '');
+  const get = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+
+  const R = {};
+
+  R['ron-hero'] = d => {
+    const mos = (d.value - d.price) / d.value * 100;
+    return '<div class="rh-top"><div><div class="rh-label">' + rich(d.label) + '</div>' +
+      '<div class="rh-value">' + num(usd(d.value)) + '</div></div>' +
+      '<div class="rh-delta ' + (mos >= 0 ? 'up' : 'down') + '"><b>' + num(pct(mos)) + '</b><span>' + rich(d.delta_label) + '</span></div></div>' +
+      '<p class="rh-caption">' + rich(d.caption) + '</p>';
+  };
+
+  R['ron-range'] = d => {
+    const vals = d.points.map(p => p.value).concat(d.marker.value);
+    const neg = Math.min(...vals) < 0;
+    if (neg) vals.push(0);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo) * 0.04; lo -= pad; hi += pad;
+    const x = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + '%';
+    const pts = d.points;
+    const first = pts[0].value, last = pts[pts.length - 1].value;
+    let h = '<div class="rr" dir="ltr" role="img" aria-label="' + esc(pts.map(p => p.label + ' ' + usd(p.value)).join(', ') + ', ' + d.marker.label + ' ' + usd(d.marker.value)) + '">';
+    h += '<div class="rr-track">';
+    if (neg) h += '<div class="rr-neg" style="width:' + x(0) + '"></div>';
+    h += '<div class="rr-span" style="left:' + x(first) + ';width:calc(' + x(last) + ' - ' + x(first) + ')"></div>';
+    if (neg) h += '<div class="rr-zero" style="left:' + x(0) + '"></div>';
+    pts.forEach(p => { h += '<i class="rr-dot ' + esc(p.key) + '" style="left:' + x(p.value) + '"></i>'; });
+    h += '</div>';
+    h += '<div class="rr-mark" style="left:' + x(d.marker.value) + '"><span dir="rtl">' + esc(d.marker.label) + ' ' + num(usd(d.marker.value)) + '</span></div>';
+    pts.forEach(p => {
+      const pos = (p.value - lo) / (hi - lo) * 100;
+      const cls = pos < 8 ? 'start' : pos > 92 ? 'end' : '';
+      h += '<span class="rr-lab ' + cls + ' ' + esc(p.key) + '" style="left:' + x(p.value) + '">' + esc(p.label) + '</span>';
+    });
+    return h + '</div>';
+  };
+
+  R['ron-stats'] = list => list.map(s =>
+    '<div class="rs ' + esc(s.key || '') + '"><div class="rs-label">' + rich(s.label) + '</div>' +
+    '<div class="rs-value">' + num(usd(s.value), s.value < 0 ? 'ron-loss' : '') + '</div>' +
+    '<div class="rs-note">' + rich(s.note) + '</div></div>').join('');
+
+  R['ron-split'] = d => {
+    const t = d.a.value + d.b.value, pa = d.a.value / t * 100, pb = 100 - pa;
+    return '<div class="sp-bar" role="img" aria-label="' + esc(d.a.label + ' ' + Math.round(pa) + '%, ' + d.b.label + ' ' + Math.round(pb) + '%') + '">' +
+      '<i class="sp-a" style="width:' + pa.toFixed(2) + '%"></i><i class="sp-b" style="width:' + pb.toFixed(2) + '%"></i></div>' +
+      '<div class="sp-legend">' +
+      '<div><div class="k">' + rich(d.a.label) + '</div><div class="v">' + num(Math.round(pa) + '%') + '</div><div class="s">' + num(d.a.value.toLocaleString('en-US')) + ' ' + src(d.a.src) + '</div></div>' +
+      '<div><div class="k">' + rich(d.b.label) + '</div><div class="v">' + num(Math.round(pb) + '%') + '</div><div class="s">' + num(d.b.value.toLocaleString('en-US')) + ' ' + src(d.b.src) + '</div></div>' +
+      '</div><p class="sp-caption">' + rich(d.caption) + '</p>';
+  };
+
+  R['ron-bridge'] = d => {
+    let run = 0, top = 0;
+    const rows = d.steps.map(s => { const a = run; run += s.value; top = Math.max(top, a, run); return { s, a, b: run }; });
+    const total = run, per = total / d.shares;
+    const w = v => (v / top * 100).toFixed(2) + '%';
+    let h = '<p class="br-unit">' + rich(d.unit) + '</p>';
+    rows.forEach(({ s, a, b }) => {
+      const meta = [s.note ? rich(s.note) : '', src(s.src)].filter(Boolean).join(' ');
+      h += '<div class="br-row"><div class="br-head"><div><div class="br-label">' + rich(s.label) + '</div>' +
+        (meta ? '<div class="br-meta">' + meta + '</div>' : '') + '</div>' +
+        '<div class="br-val">' + num(signed(s.value), s.value < 0 ? 'ron-loss' : '') + '</div></div>' +
+        '<div class="br-track"><i class="' + (s.value < 0 ? 'neg' : '') + '" style="left:' + w(Math.min(a, b)) + ';width:' + w(Math.abs(s.value)) + '"></i></div></div>';
+    });
+    h += '<div class="br-row total"><div class="br-head"><div class="br-label">' + rich(d.total.label) + '</div>' +
+      '<div class="br-val">' + num(total.toLocaleString('en-US')) + '</div></div>' +
+      '<div class="br-track"><i class="tot" style="left:0;width:' + w(total) + '"></i></div></div>';
+    h += '<div class="br-per"><div class="k">' + rich('חלקי [[' + d.shares.toFixed(1) + 'M]] ' + d.shares_note) + '</div><div class="v">' + num(usd(per)) + '</div></div>';
+    return h;
+  };
+
+  R['ron-rows'] = list => list.map(r =>
+    '<div class="rw' + (r.tone === 'risk' || r.tone === 'good' ? ' t-' + r.tone : '') + '"><div><div class="rw-title">' + rich(r.title) + '</div>' +
+    '<div class="rw-detail">' + rich(r.detail) + (r.src ? ' ' + src(r.src) : '') + '</div></div>' +
+    '<div class="rw-fig"><div class="rw-value' + (tone(r.tone, r.value) ? ' v-' + tone(r.tone, r.value) : '') + '">' + rich(r.value) + '</div><div class="rw-unit">' + rich(r.unit) + '</div></div></div>').join('');
+
+  R['ron-note'] = d =>
+    '<p' + (d.tone === 'risk' || d.tone === 'good' ? ' class="t-' + d.tone + '"' : '') + '>' + rich(d.summary) + '</p>' +
+    (d.more && d.more.length ? '<details><summary>הנימוק המלא</summary>' + d.more.map(p => '<p>' + rich(p) + '</p>').join('') + '</details>' : '');
+
+  /* {cols:[{label,num}], rows:[{cells:[text | {v,sub,src}], key}], note, narrow, wide} · narrow: a short first column · wide: text columns, the table scrolls sideways · a cell's text may hold [[...]] */
+  const cell = c => (c && typeof c === 'object' ? rich(c.v) + (c.sub ? '<span class="tb-sub">' + rich(c.sub) + (c.src ? ' ' + src(c.src) : '') + '</span>' : c.src ? ' ' + src(c.src) : '') : rich(c));
+  R['ron-table'] = d =>
+    '<div class="tb-scroll" tabindex="0"><table class="tb' + (d.narrow ? ' narrow' : '') + (d.wide ? ' wide' : '') + '"><thead><tr>' + d.cols.map(c => '<th scope="col"' + (c.num ? ' class="n"' : '') + '>' + rich(c.label) + '</th>').join('') + '</tr></thead><tbody>' +
+    d.rows.map(r => '<tr class="' + esc(r.key || '') + (r.tone === 'risk' || r.tone === 'good' ? ' t-' + r.tone : '') + '">' + r.cells.map((c, i) => { const n = d.cols[i] && d.cols[i].num, o = c && typeof c === 'object' ? c : { v: c }, t = n || o.tone ? tone(o.tone, String(o.v == null ? '' : o.v)) : ''; return '<td' + (n || t ? ' class="' + (n ? 'n' : '') + (t ? ' v-' + t : '') + '"' : '') + '>' + cell(c) + '</td>'; }).join('') + '</tr>').join('') +
+    '</tbody></table></div>' + (d.note ? '<p class="tb-note">' + rich(d.note) + '</p>' : '');
+
+  /* [{title, meta, value, per, facts:[[label, value, src]], text}] · value and per are ready text */
+  R['ron-details'] = list => list.map(r =>
+    '<details class="dt"><summary><div><div class="dt-title">' + rich(r.title) + '</div><div class="dt-meta">' + rich(r.meta) + '</div></div>' +
+    '<div class="dt-fig"><div><div class="dt-val' + (tone(r.tone, r.value) ? ' v-' + tone(r.tone, r.value) : '') + '">' + rich(r.value) + '</div><div class="dt-per">' + rich(r.per) + '</div></div><i class="dt-chev"></i></div></summary>' +
+    (r.text ? '<p class="dt-text">' + rich(r.text) + '</p>' : '') +
+    '<dl class="dt-facts">' + r.facts.map(f => '<div><dt>' + rich(f[0]) + (f[2] ? ' ' + src(f[2]) : '') + '</dt><dd>' + rich(f[1]) + '</dd></div>').join('') + '</dl></details>').join('');
+
+  /* {base, price, price_label, base_label, rows:[{label, detail, lo, hi}]} · values per share */
+  R['ron-swing'] = d => {
+    const all = d.rows.flatMap(r => [r.lo, r.hi]).concat(d.base, d.price);
+    let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.03; lo -= pad; hi += pad;
+    const x = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + '%';
+    return '<div class="sw-key"><span><i class="b"></i>' + rich(d.base_label) + ' ' + num(usd(d.base)) + '</span><span><i></i>' + rich(d.price_label) + ' ' + num(usd(d.price)) + '</span></div>' +
+      d.rows.map(r => '<div class="sw-row"><div class="sw-label">' + rich(r.label) + '</div><div class="sw-detail">' + rich(r.detail) + '</div>' +
+        '<div class="sw-line"><span>' + num(usd(r.lo, 1)) + '</span><div class="sw-track"><i class="sw-bar" style="left:' + x(r.lo) + ';width:calc(' + x(r.hi) + ' - ' + x(r.lo) + ');--b:' + ((d.base - r.lo) / ((r.hi - r.lo) || 1) * 100).toFixed(1) + '%"></i>' +
+        '<i class="sw-mark" style="left:' + x(d.price) + '"></i><i class="sw-base" style="left:' + x(d.base) + '"></i></div><span>' + num(usd(r.hi, 1)) + '</span></div></div>').join('');
+  };
+
+  /* {caption, corner, cols:[text], rows:[{label, values:[number]}], price, base:[row, col], note} */
+  R['ron-matrix'] = d =>
+    '<table class="mx"><caption>' + rich(d.caption) + '</caption><thead><tr><th>' + rich(d.corner) + '</th>' + d.cols.map(c => '<th scope="col">' + rich(c) + '</th>').join('') + '</tr></thead><tbody>' +
+    d.rows.map((r, i) => '<tr><th scope="row">' + rich(r.label) + '</th>' + r.values.map((v, j) => '<td class="' + (v > d.price ? 'up' : '') + (d.base && d.base[0] === i && d.base[1] === j ? ' base' : '') + '">' + num(usd(v, 1)) + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table>' + (d.note ? '<p class="mx-note">' + rich(d.note) + '</p>' : '');
+
+  /* {steps_label, recall_label, show_label, groups:[{title, items:[{title, meta, steps:[text], rows:[{label, risk, text, refs:[{text, kind}]}], notes:[{label, text, tone}]}]}]}
+     kind: book | tech | none · the recall switch hides every procedure until it is tapped */
+  R['ron-procedures'] = d =>
+    '<label class="pr-switch"><span>' + rich(d.recall_label) + '</span><input type="checkbox" role="switch"><i></i></label>' +
+    d.groups.map(g => '<h3 class="pr-group">' + rich(g.title) + '</h3><div class="pr-list">' + g.items.map(it =>
+      '<details class="pr"><summary><div><div class="dt-title">' + rich(it.title) + '</div><div class="dt-meta">' + rich(it.meta) + '</div></div><i class="dt-chev"></i></summary>' +
+      '<div class="pr-label">' + rich(d.steps_label) + '</div><ol class="pr-steps">' + it.steps.map(s => '<li>' + rich(s) + '</li>').join('') + '</ol>' +
+      it.rows.map(r => '<div class="pr-row"><div class="pr-key">' + rich(r.label) + '</div><div class="pr-risk">' + rich(r.risk) + '</div>' +
+        '<button type="button" class="pr-show">' + rich(d.show_label) + '</button>' +
+        '<div class="pr-answer"><p>' + rich(r.text) + '</p>' + r.refs.map(x => '<div class="pr-ref ' + esc(x.kind) + '">' + rich(x.text) + '</div>').join('') + '</div></div>').join('') +
+      (it.notes || []).map(n => '<div class="pr-note' + (n.tone === 'risk' || n.tone === 'good' ? ' t-' + n.tone : '') + '"><b>' + rich(n.label) + '</b> ' + rich(n.text) + '</div>').join('') +
+      '</details>').join('') + '</div>').join('');
+  const AFTER = {
+    'ron-procedures': el => {
+      const box = el.querySelector('.pr-switch input');
+      box.addEventListener('change', () => {
+        el.classList.toggle('recall', box.checked);
+        el.querySelectorAll('.pr-row.open').forEach(r => r.classList.remove('open'));
+      });
+      el.addEventListener('click', e => { const b = e.target.closest('.pr-show'); if (b) b.parentElement.classList.add('open'); });
+    }
+  };
+
+  /* {price, price_label, value_label, delta_label, points:[{key, label, value, caption}], start}
+     The price goes into the crystal, one ray per scenario comes out: green above the price, red below it. Tap a scenario to switch */
+  R['ron-prism'] = d => {
+    const pts = d.points, all = pts.map(p => p.value).concat(d.price), lo = Math.min(0, ...all), hi = Math.max(...all);
+    let ys = pts.map(p => 190 - (p.value - lo) / ((hi - lo) || 1) * 166);
+    const o = ys.map((_, i) => i).sort((a, b) => ys[a] - ys[b]);
+    for (let k = 1; k < o.length; k++) if (ys[o[k]] - ys[o[k - 1]] < 30) ys[o[k]] = ys[o[k - 1]] + 30;
+    const over = Math.max(0, ys[o[o.length - 1]] - 208); if (over) ys = ys.map(y => y - over);
+    const col = v => (v >= d.price ? 'good' : 'risk');
+    const n = ++prisms, id = k => 'px' + n + k;
+    const stop = (c, at, op) => '<stop offset="' + at + '" style="stop-color:' + c + (op != null ? ';stop-opacity:' + op : '') + '"/>';
+    const w = v => Math.max(62, usd(v).length * 8.8 + 18);
+    return '<div class="px-seg" role="group">' + pts.map(p => '<button type="button">' + rich(p.label) + '</button>').join('') + '</div>' +
+      '<svg class="px-scene" viewBox="0 0 390 226" role="img" aria-label="' + esc(d.price_label + ' ' + usd(d.price) + '. ' + pts.map(p => p.label + ' ' + usd(p.value)).join(', ')) + '"><defs>' +
+      '<linearGradient id="' + id('in') + '" x1="1" x2="0">' + stop('var(--ron-ink)', 0) + stop('var(--ron-p3)', 1) + '</linearGradient>' +
+      ['good', 'risk'].map(k => { const c = k === 'good' ? 'var(--ron-gain)' : 'var(--ron-loss)'; return '<linearGradient id="' + id(k) + '" gradientUnits="userSpaceOnUse" x1="212" x2="0" y1="0" y2="0">' + stop(c, 0, .12) + stop(c, .4) + stop(c, 1) + '</linearGradient>'; }).join('') +
+      '<linearGradient id="' + id('off') + '" gradientUnits="userSpaceOnUse" x1="212" x2="0" y1="0" y2="0">' + stop('var(--ron-p3)', 0, .1) + stop('var(--ron-p3)', .5, .45) + stop('var(--ron-p3)', 1, .45) + '</linearGradient>' +
+      '<linearGradient id="' + id('a') + '" x1="0" y1="0" x2="1" y2="1">' + stop('#fff', 0) + stop('var(--ron-p4b)', 1) + '</linearGradient>' +
+      '<linearGradient id="' + id('b') + '" x1="1" y1="0" x2="0" y2="1">' + stop('var(--ron-p4)', 0) + stop('#fff', 1) + '</linearGradient>' +
+      '<linearGradient id="' + id('c') + '" x1="0" y1="0" x2="0" y2="1">' + stop('var(--ron-p3)', 0, .8) + stop('#fff', 1) + '</linearGradient></defs>' +
+      '<path d="M390 126L262 112" stroke="url(#' + id('in') + ')" stroke-width="3.5"/><text x="384" y="150" text-anchor="end" class="px-price">' + usd(d.price) + '</text>' +
+      '<text x="384" y="168" text-anchor="start" direction="rtl" class="px-plab">' + esc(d.price_label) + '</text>' +
+      pts.map((p, i) => { const y0 = 100 + o.indexOf(i) * 8, y = ys[i]; return '<path class="px-ray" data-on="url(#' + id(col(p.value)) + ')" data-off="url(#' + id('off') + ')" d="M212 ' + (y0 - 4) + 'L0 ' + (y - 7) + 'V' + (y + 7) + 'L212 ' + (y0 + 4) + 'Z"/>'; }).join('') +
+      '<path d="M232 34L276 62V150L240 196L204 162V70Z" fill="#fff" opacity=".8"/><path d="M232 34L276 62L242 88L204 70Z" fill="url(#' + id('b') + ')"/><path d="M204 70L242 88L240 196L204 162Z" fill="url(#' + id('a') + ')" opacity=".92"/><path d="M276 62L242 88L240 196L276 150Z" fill="url(#' + id('c') + ')" opacity=".92"/>' +
+      '<path d="M232 34L276 62V150L240 196L204 162V70ZM204 70L242 88L276 62M242 88L240 196" fill="none" class="px-edge"/><path d="M211 80L233 91V120L211 108Z" fill="#fff" opacity=".85"/>' +
+      pts.map((p, i) => '<g><rect x="12" y="' + (ys[i] - 13) + '" width="' + w(p.value) + '" height="26" rx="13" fill="#fff"/><text x="' + (12 + w(p.value) / 2) + '" y="' + (ys[i] + 5) + '" text-anchor="middle" class="px-val">' + usd(p.value) + '</text></g>').join('') +
+      '</svg><div class="px-card ron-card" aria-live="polite"><div class="px-k"></div><div class="px-big"></div><p class="px-cap"></p></div>';
+  };
+  let prisms = 0;
+  AFTER['ron-prism'] = (el, d) => {
+    const btn = [...el.querySelectorAll('.px-seg button')], ray = [...el.querySelectorAll('.px-ray')], big = el.querySelector('.px-big');
+    let cur = null, raf = 0;
+    const pick = i => {
+      const p = d.points[i], mos = (p.value - d.price) / Math.abs(p.value || 1) * 100, from = cur == null ? p.value : cur, t0 = performance.now();
+      btn.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+      ray.forEach((r, j) => r.setAttribute('fill', i === j ? r.dataset.on : r.dataset.off));
+      el.querySelector('.px-k').innerHTML = rich(d.value_label + ' ' + p.label);
+      el.querySelector('.px-cap').innerHTML = (p.value > 0 ? '<b class="' + (mos >= 0 ? 'ron-gain' : 'ron-loss') + '">' + num(pct(mos)) + '</b> ' + rich(d.delta_label) + '. ' : '') + rich(p.caption);
+      cancelAnimationFrame(raf);
+      const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const step = t => { const k = still ? 1 : Math.min(1, Math.max(0, t - t0) / 500); cur = k === 1 ? p.value : from + (p.value - from) * (1 - (1 - k) ** 3); big.innerHTML = num(usd(cur)); if (k < 1) raf = requestAnimationFrame(step); };
+      step(cur == null ? t0 + 1000 : t0);
+    };
+    btn.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    const base = d.points.findIndex(p => p.key === (d.start || 'base'));
+    pick(base < 0 ? 0 : base);
+  };
+
+  /* {prefix, unit, cols:[{label, value, src, tone}], note} · one column per period, the last one marked; tap another to read it */
+  R['ron-columns'] = d => {
+    const top = Math.max(...d.cols.map(c => c.value), 0) || 1;
+    return '<div class="co" dir="ltr">' + d.cols.map(c => '<button type="button" class="' + esc(c.tone || '') + '" aria-label="' + esc(c.label + ', ' + c.value.toLocaleString('en-US')) + '"><span class="co-v">' + c.value.toLocaleString('en-US') + '</span><i style="height:' + (Math.max(0, c.value) / top * 112).toFixed(1) + 'px"></i><span>' + rich(c.label) + '</span></button>').join('') + '</div><p class="co-read" aria-live="polite"></p>' + (d.note ? '<p class="mx-note">' + rich(d.note) + '</p>' : '');
+  };
+  AFTER['ron-columns'] = (el, d) => {
+    const b = [...el.querySelectorAll('.co button')];
+    const pick = i => {
+      const c = d.cols[i]; b.forEach((x, j) => x.setAttribute('aria-pressed', i === j));
+      el.querySelector('.co-read').innerHTML = num(esc(c.label)) + ': ' + num(esc((d.prefix || '') + c.value.toLocaleString('en-US') + (d.suffix || ''))) + (d.unit ? ' ' + rich(d.unit) : '') + (c.src ? ' ' + src(c.src) : '') + (c.text ? '. ' + rich(c.text) : '');
+    };
+    b.forEach((x, i) => x.addEventListener('click', () => pick(i)));
+    pick(b.length - 1);
+  };
+
+  /* {search_label, all_label, empty, always_label, filters:[{key, label}],
+      groups:[{title, note, items:[{no, title, meta, tags:[key], heads, one, steps:[{title, text, ref, tone}], always:[same], notes:[{label, text, tone}]}]}]}
+     A process on one line: every stage holds its items, and an item opens to its own line. heads 'tree': title is the case, text is the outcome */
+  R['ron-timeline'] = d => {
+    const ref = s => (s ? '<span class="tm-ref">' + esc(s).replace(/\d+(?:[.\u2013-]\d+)+/g, '<span class="ron-num">$&</span>') + '</span>' : '');
+    const step = s => '<li' + (s.tone === 'risk' || s.tone === 'good' ? ' class="t-' + s.tone + '"' : '') + '><div class="tm-line"><b>' + rich(s.title) + '</b>' + ref(s.ref) + '</div>' + (s.text ? '<p>' + rich(s.text) + '</p>' : '') + '</li>';
+    return (d.search_label ? '<input class="tm-find" type="search" id="tm-find" autocomplete="off" placeholder="' + esc(d.search_label) + '" aria-label="' + esc(d.search_label) + '">' : '') +
+      (d.filters ? '<div class="tm-filters" role="group"><button type="button" data-key="" aria-pressed="true">' + rich(d.all_label) + '</button>' + d.filters.map(f => '<button type="button" data-key="' + esc(f.key) + '" aria-pressed="false">' + rich(f.label) + '</button>').join('') + '</div>' : '') +
+      '<p class="tm-empty" role="status" hidden>' + rich(d.empty) + '</p>' +
+      d.groups.map(g => '<section class="tm-stage"><h3>' + rich(g.title) + '</h3>' + (g.note ? '<p class="tm-note">' + rich(g.note) + '</p>' : '') + '<div class="tm-list">' + g.items.map(it =>
+        '<details class="tm" data-tags="' + esc((it.tags || []).join(' ')) + '"><summary><span class="tm-no">' + rich(it.no) + '</span><div><div class="dt-title">' + rich(it.title) + '</div><div class="dt-meta">' + rich(it.meta) + '</div></div><i class="dt-chev"></i></summary>' +
+        (it.one ? '<p class="tm-one">' + rich(it.one) + '</p>' : '') +
+        '<ol class="tm-steps' + (it.heads === 'tree' ? ' tree' : '') + '">' + it.steps.map(step).join('') + '</ol>' +
+        (it.always && it.always.length ? '<div class="tm-always"><h4>' + rich(d.always_label) + '</h4><ul>' + it.always.map(step).join('') + '</ul></div>' : '') +
+        (it.notes || []).map(n => '<div class="pr-note' + (n.tone === 'risk' || n.tone === 'good' ? ' t-' + n.tone : '') + '"><b>' + rich(n.label) + '</b> ' + rich(n.text) + '</div>').join('') +
+        '</details>').join('') + '</div></section>').join('');
+  };
+  AFTER['ron-timeline'] = el => {
+    const find = el.querySelector('.tm-find'), btn = [...el.querySelectorAll('.tm-filters button')], items = [...el.querySelectorAll('.tm')].map(n => ({ n, text: n.textContent }));
+    let key = '';
+    const run = () => {
+      const q = find ? find.value.trim() : '';
+      items.forEach(({ n, text }) => { n.hidden = !!(key && !n.dataset.tags.split(' ').includes(key)) || !!(q && !text.includes(q)); });
+      el.querySelectorAll('.tm-stage').forEach(s => { s.hidden = !s.querySelector('.tm:not([hidden])'); });
+      el.querySelector('.tm-empty').hidden = items.some(i => !i.n.hidden);
+    };
+    if (find) find.addEventListener('input', run);
+    btn.forEach(b => b.addEventListener('click', () => { key = b.dataset.key; btn.forEach(x => x.setAttribute('aria-pressed', x === b)); run(); }));
+  };
+
+  /* [{title, date, url}] */
+  R['ron-links'] = list => list.filter(l => /^https:/.test(l.url)).map(l =>
+    '<a class="lk" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="lk-title">' + rich(l.title) + '</span><span class="lk-date">' + num(esc(l.date)) + '</span></a>').join('');
+
+  R['ron-sources'] = s =>
+    '<div>מקורות: ' + rich(s) + '</div><div class="so-legend">' +
+    '<span><i style="background:var(--ron-ink-2)"></i>עובדה: מדוח או הודעה</span>' +
+    '<span><i style="background:var(--ron-accent)"></i>הנחיה: מה שההנהלה אמרה</span>' +
+    '<span><i style="background:var(--ron-est)"></i>הערכה: חישוב או הנחה של המודל</span></div>';
+
+  Object.keys(R).forEach(name => {
+    if (customElements.get(name)) return;
+    customElements.define(name, class extends HTMLElement {
+      set data(d) { this._d = d; this.innerHTML = d == null ? '' : R[name](d); if (d != null && AFTER[name]) AFTER[name](this, d); }
+      get data() { return this._d; }
+    });
+  });
+
+  const toast = msg => {
+    const t = document.createElement('ion-toast');
+    t.message = msg; t.duration = 1800; t.position = 'top';
+    document.body.appendChild(t);
+    if (t.present) t.present();
+    t.addEventListener('ionToastDidDismiss', () => t.remove());
+  };
+
+  /* Tabs: <ion-tab-button tab="x"> shows <section data-tab="x"> and hides the rest.
+     The open tab is kept in the address as #x, so a link can open a tab directly. */
+  const tabs = () => {
+    const bar = document.querySelector('ion-tab-bar');
+    if (!bar) return;
+    const panes = [...document.querySelectorAll('[data-tab]')];
+    const names = [...bar.querySelectorAll('ion-tab-button')].map(b => b.getAttribute('tab'));
+    const show = (name, scroll) => {
+      if (!panes.some(p => p.dataset.tab === name)) { toast(bar.dataset.empty || 'המסך הזה עוד לא מוכן'); return false; }
+      panes.forEach(p => { p.hidden = p.dataset.tab !== name; });
+      bar.selectedTab = name;
+      try { history.replaceState(null, '', '#' + name); } catch (e) {}
+      const c = document.querySelector('ion-content');
+      if (scroll && c && c.scrollToTop) c.scrollToTop(0);
+      return true;
+    };
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('ion-tab-button');
+      if (!b) return;
+      const name = b.getAttribute('tab');
+      if (!show(name, true)) bar.selectedTab = panes.find(p => !p.hidden)?.dataset.tab || names[0];
+    });
+    const start = location.hash.slice(1);
+    if (!(start && names.includes(start) && show(start, false))) show(names[0], false);
+  };
+
+  const boot = () => {
+    if (location.hostname === 'ron-apps.vercel.app') document.querySelectorAll('[data-ron-home]').forEach(el => { el.hidden = false; });
+    const block = document.getElementById('ron-data');
+    let data = null;
+    if (block) {
+      try { data = JSON.parse(block.textContent); }
+      catch (e) {
+        const p = document.createElement('p');
+        p.className = 'ron-sub';
+        p.textContent = 'הנתונים בקובץ לא תקינים: ' + e.message;
+        (document.querySelector('.ron-page') || document.body).prepend(p);
+      }
+    }
+    if (data) window.RonUI.mount(document, data);
+    tabs();
+  };
+
+  window.RonUI = {
+    version: '0.5.0',
+    format: { usd, signed, pct, rich },
+    toast,
+    mount(root, data) {
+      root.querySelectorAll('[data-bind]').forEach(el => { el.data = get(data, el.dataset.bind); });
+      root.querySelectorAll('[data-text]').forEach(el => { el.innerHTML = rich(get(data, el.dataset.text)); });
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<!-- סרט הביקורת: מקום לכפתור התפריט, ובמסך רחב מקום לתפריט הקבוע בצד -->
+<style>
+.topbar-inner{display:flex;align-items:center;padding-inline:4px}
+@media(min-width:1180px){body.sm-ready ion-app{right:var(--sm-w,292px);left:0;width:auto}}
+@media print{body.sm-ready ion-app{right:0}}
+</style>
+</head>
+<body>
+<ion-app>
+  <ion-header translucent="true">
+    <ion-toolbar>
+      <div slot="start" class="topbar-inner"></div>
+      <ion-title>ציר הביקורת</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content fullscreen="true">
+    <ion-header collapse="condense">
+      <ion-toolbar><ion-title size="large">ציר הביקורת</ion-title></ion-toolbar>
+    </ion-header>
+
+    <main class="ron-page">
+      <p class="ron-sub" data-text="meta.subtitle"></p>
+      <p class="ron-fresh" data-text="meta.fresh"></p>
+
+      <section data-tab="axis">
+        <ron-timeline data-bind="axis"></ron-timeline>
+        <p class="ron-sub" data-text="meta.note"></p>
+      </section>
+
+      <section data-tab="report" hidden>
+        <h2 class="ron-h">סוג הבעיה וההיקף קובעים את חוות הדעת</h2>
+        <ron-table data-bind="opinion"></ron-table>
+        <h2 class="ron-h">בעסק חי, הגילוי קובע</h2>
+        <ron-table data-bind="concern"></ron-table>
+        <h2 class="ron-h">לכל מסר יש פסקה משלו</h2>
+        <ron-table data-bind="para"></ron-table>
+      </section>
+
+      <section data-tab="mix" hidden>
+        <h2 class="ron-h">הזוגות שקל להחליף ביניהם</h2>
+        <ron-details data-bind="mix"></ron-details>
+      </section>
+
+      <p class="ron-fresh" style="margin-top:24px" data-text="meta.sources"></p>
+    </main>
+  </ion-content>
+
+  <ion-footer>
+    <ion-tab-bar data-empty="המסך הזה עוד לא מוכן">
+      <ion-tab-button tab="axis"><svg class="ron-icon" viewBox="0 0 24 24"><path d="M12 3v18"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg><ion-label>ציר הזמן</ion-label></ion-tab-button>
+      <ion-tab-button tab="report"><svg class="ron-icon" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7V3Z"/><path d="M10 12h6M10 16h6"/></svg><ion-label>איזה דוח</ion-label></ion-tab-button>
+      <ion-tab-button tab="mix"><svg class="ron-icon" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><ion-label>לא להתבלבל</ion-label></ion-tab-button>
+    </ion-tab-bar>
+  </ion-footer>
+</ion-app>
+
+<!-- The page's content. Updates change only this block. -->
+<script type="application/json" id="ron-data">
+{
+ "meta": {
+  "subtitle": "44 תקנים, לפי סדר הביקורת. לוחצים על תקן ורואים מה עושים ובאיזה סעיף",
+  "fresh": "לפי קובץ תקני הביקורת [[2026]], כרך א׳",
+  "note": "הסדר כאן הוא לפי הלוגיקה של ביקורת. במציאות זה לא קו ישר: מהותיות, עסק חי ותקשורת חוזרים לאורך כל הדרך.",
+  "sources": "מקורות: קובץ תקני הביקורת [[2026]], כרך א׳. רמות המיקוד לפי קובץ המיקוד של אביב [[2026]]. הניסוח מקוצר: במבחן מצטטים מהספר."
+ },
+ "axis": {
+  "search_label": "חיפוש: מספר תקן או מילה",
+  "all_label": "הכול",
+  "empty": "לא נמצא תקן. נסה מילה קצרה יותר, או חזור ל״הכול״.",
+  "always_label": "לאורך כל הדרך",
+  "filters": [
+   {
+    "key": "m1",
+    "label": "מיקוד 1"
+   },
+   {
+    "key": "m2",
+    "label": "מיקוד 2"
+   },
+   {
+    "key": "m3",
+    "label": "מיקוד 3"
+   },
+   {
+    "key": "done",
+    "label": "למדת"
+   }
+  ],
+  "groups": [
+   {
+    "title": "כללי היסוד",
+    "note": "מלווים את כל הביקורת",
+    "items": [
+     {
+      "no": "200",
+      "title": "מטרות הביקורת",
+      "meta": "ציר זמן · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "אתיקה, ספקנות, ראיות, ביטחון סביר, חוות דעת.",
+      "steps": [
+       {
+        "title": "מבינים בשביל מה מבקרים",
+        "text": "להגדיל את האמון של מי שקורא את הדוחות, דרך חוות דעת",
+        "ref": "סעיף 3"
+       },
+       {
+        "title": "מבינים מי אחראי למה",
+        "text": "הדירקטוריון וההנהלה מכינים את הדוחות. המבקר רק מחווה דעה",
+        "ref": "סעיף 4"
+       },
+       {
+        "title": "מכוונים לביטחון סביר",
+        "text": "רמה גבוהה, אבל לא מוחלטת",
+        "ref": "סעיף 5"
+       },
+       {
+        "title": "שומרים על אתיקה ואי תלות",
+        "text": "לפני הכול",
+        "ref": "סעיף 14"
+       },
+       {
+        "title": "עובדים בספקנות ובשיקול דעת",
+        "text": "מהתכנון ועד הדוח",
+        "ref": "סעיפים 15–16"
+       },
+       {
+        "title": "אוספים ראיות נאותות במידה מספקת",
+        "text": "כך מקטינים את סיכון הביקורת לרמה נמוכה",
+        "ref": "סעיף 17"
+       },
+       {
+        "title": "מקיימים את כל התקנים הרלוונטיים",
+        "text": "סטייה מדרישה: רק במקרה נדיר, ועם נוהל חלופי",
+        "ref": "סעיפים 18–23"
+       },
+       {
+        "title": "לא הושג ביטחון סביר?",
+        "text": "אם הסתייגות לא מספיקה: נמנעים ממתן חוות דעת",
+        "ref": "סעיף 12",
+        "tone": "risk"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "ביטחון סביר אינו ביטחון מלא. ביקורת טובה יכולה לפספס טעות.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "בק\"א 1",
+      "title": "בקרת איכות בפירמה",
+      "meta": "ציר זמן · מיקוד רמה 3",
+      "tags": [
+       "m3"
+      ],
+      "one": "אחראי, נהלים, צוות, סקירה, ניטור.",
+      "steps": [
+       {
+        "title": "קובעים מי אחראי",
+        "text": "האחריות הסופית היא של השותף המנהל או ההנהלה הבכירה של הפירמה",
+        "ref": "סעיפים 13–14"
+       },
+       {
+        "title": "כותבים מדיניות ונהלים",
+        "text": "שישה תחומים: הנהגה, אתיקה, קבלת לקוחות, כוח אדם, ביצוע, ניטור",
+        "ref": "סעיף 12"
+       },
+       {
+        "title": "בודקים אתיקה ואי תלות",
+        "text": "אישור בכתב מהעובדים לפחות פעם בשנה",
+        "ref": "סעיפים 16–18"
+       },
+       {
+        "title": "מחליטים אם לקבל את הלקוח",
+        "text": "כשירות, אתיקה, יושרת הלקוח",
+        "ref": "סעיף 15"
+       },
+       {
+        "title": "ממנים צוות ושותף",
+        "text": "לכל תיק יש שותף התקשרות אחראי",
+        "ref": "סעיפים 19–21"
+       },
+       {
+        "title": "מבצעים, מפקחים ומתייעצים",
+        "text": "מנוסה סוקר את מי שפחות מנוסה",
+        "ref": "סעיפים 22–24"
+       },
+       {
+        "title": "סוקר בלתי תלוי בודק את התיק",
+        "text": "הדוח לא מתוארך לפני שהסקירה הושלמה",
+        "ref": "סעיפים 25–32"
+       },
+       {
+        "title": "יש חילוקי דעות?",
+        "text": "לא נותנים דוח עד שהעניין נפתר",
+        "ref": "סעיף 33",
+        "tone": "risk"
+       },
+       {
+        "title": "סוגרים את התיק ושומרים אותו",
+        "ref": "סעיפים 34–36"
+       },
+       {
+        "title": "מנטרים את הפירמה עצמה",
+        "text": "מאתרים ליקויים, מתקנים ומדווחים",
+        "ref": "סעיפים 37–42"
+       }
+      ],
+      "always": [
+       {
+        "title": "תלונות וטענות",
+        "text": "גם על עבודה וגם על עובדים",
+        "ref": "סעיפים 44–45"
+       },
+       {
+        "title": "תיעוד",
+        "text": "שהמערכת באמת פועלת",
+        "ref": "סעיפים 46–48"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "בק\"א 1 עוסק בכל הפירמה. תקן 220 עוסק בתיק אחד.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "220",
+      "title": "בקרת איכות בתיק",
+      "meta": "ציר זמן · מיקוד רמה 3",
+      "tags": [
+       "m3"
+      ],
+      "one": "השותף אחראי, הסוקר בודק, ורק אז יש דוח.",
+      "steps": [
+       {
+        "title": "שותף ההתקשרות לוקח אחריות",
+        "text": "על האיכות של כל התיק",
+        "ref": "סעיף 8"
+       },
+       {
+        "title": "בודק אתיקה ואי תלות",
+        "text": "לאורך כל הביקורת",
+        "ref": "סעיפים 9–11"
+       },
+       {
+        "title": "מוודא שקבלת הלקוח טופלה כראוי",
+        "text": "התגלה מידע שהיה מונע את הקבלה: מודיעים מיד לפירמה",
+        "ref": "סעיפים 12–13"
+       },
+       {
+        "title": "מוודא שהצוות כשיר",
+        "ref": "סעיף 14"
+       },
+       {
+        "title": "מכוון, מפקח וסוקר",
+        "ref": "סעיפים 15–16"
+       },
+       {
+        "title": "סוקר את התיעוד עד תאריך הדוח",
+        "text": "כדי לוודא שיש מספיק ראיות",
+        "ref": "סעיף 17"
+       },
+       {
+        "title": "מתייעץ בנושאים קשים",
+        "ref": "סעיף 18"
+       },
+       {
+        "title": "סוקר בקרת איכות בודק את התיק",
+        "text": "בתיקים שהתקן מונה, כמו חברות רשומות",
+        "ref": "סעיפים 19–21"
+       },
+       {
+        "title": "פותרים חילוקי דעות",
+        "text": "לפי נוהלי הפירמה",
+        "ref": "סעיף 22"
+       },
+       {
+        "title": "נותנים את הדוח",
+        "text": "רק אחרי שסקירת האיכות הושלמה",
+        "ref": "סעיף 19א"
+       }
+      ],
+      "always": [
+       {
+        "title": "תיעוד",
+        "text": "אתיקה, אי תלות, קבלת לקוח, התייעצויות",
+        "ref": "סעיפים 24–25"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "הסוקר אינו מחליף את השותף. האחריות נשארת של השותף.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "230",
+      "title": "תיעוד הביקורת",
+      "meta": "ציר זמן · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "מתעדים בזמן, סוגרים את התיק, ואז לא מוחקים.",
+      "steps": [
+       {
+        "title": "מתעדים תוך כדי עבודה",
+        "text": "ולא בדיעבד",
+        "ref": "סעיף 7"
+       },
+       {
+        "title": "כותבים למבקר מנוסה שלא היה בתיק",
+        "text": "שיבין מה נעשה, מה נמצא ומה המסקנה",
+        "ref": "סעיף 8"
+       },
+       {
+        "title": "רושמים מה נבדק, מי ומתי",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "מתעדים דיונים משמעותיים",
+        "text": "עם ההנהלה והדירקטוריון",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "יש מידע שסותר את המסקנה?",
+        "text": "מתעדים איך טיפלו בו",
+        "ref": "סעיף 11"
+       },
+       {
+        "title": "סטו מדרישה בתקן?",
+        "text": "מתעדים את הסיבה ואת הנוהל החלופי",
+        "ref": "סעיף 12"
+       },
+       {
+        "title": "בוצע משהו אחרי תאריך הדוח?",
+        "text": "מתעדים מה, למה ומי",
+        "ref": "סעיף 13"
+       },
+       {
+        "title": "סוגרים את התיק הסופי",
+        "text": "תוך זמן סביר אחרי תאריך הדוח",
+        "ref": "סעיף 14"
+       },
+       {
+        "title": "מכאן לא מוחקים דבר",
+        "text": "עד סוף תקופת השמירה",
+        "ref": "סעיף 15",
+        "tone": "risk"
+       },
+       {
+        "title": "חייבים לשנות או להוסיף?",
+        "text": "רושמים למה, מתי ומי",
+        "ref": "סעיף 16"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "אחרי הסגירה מותר להוסיף עם תיעוד. אסור למחוק.",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "מקבלים את הלקוח",
+    "note": "לפני שנוגעים במספר אחד",
+    "items": [
+     {
+      "no": "210",
+      "title": "מכתב התקשרות",
+      "meta": "ציר זמן · מיקוד רמה 2 · למדת",
+      "tags": [
+       "m2",
+       "done"
+      ],
+      "one": "מכתב, חתימה, אישור, ורק אז עבודה.",
+      "steps": [
+       {
+        "title": "עורכים מכתב התקשרות",
+        "text": "הדוחות שיבוקרו, אחריות הצדדים, גישה למידע, שכר טרחה",
+        "ref": "סעיף 6"
+       },
+       {
+        "title": "מוסיפים מה שרלוונטי",
+        "text": "דוח התאמה למס, סקירה בפרק נפרד, מומחים",
+        "ref": "סעיפים 7–8"
+       },
+       {
+        "title": "המבקר חותם",
+        "ref": "סעיף 4"
+       },
+       {
+        "title": "הלקוח מאשר בכתב",
+        "text": "יו\"ר הדירקטוריון והמנכ\"ל חותמים, באישור הדירקטוריון, בלי הסתייגות",
+        "ref": "סעיף 5"
+       },
+       {
+        "title": "רק עכשיו מתחילים לעבוד",
+        "ref": "סעיף 4",
+        "tone": "good"
+       },
+       {
+        "title": "לא אישרו, או שחתם מישהו אחר?",
+        "text": "לא מתחילים. מודיעים בכתב ליו\"ר ולמנכ\"ל",
+        "ref": "סעיף 11",
+        "tone": "risk"
+       },
+       {
+        "title": "בשנה הבאה: מכתב חדש",
+        "text": "גם כשזה אותו לקוח",
+        "ref": "סעיף 4"
+       }
+      ],
+      "always": [
+       {
+        "title": "חברה בת",
+        "text": "אפשר לכלול אותה במכתב של האם, חוץ מתאגיד שמדווח לרשות ניירות ערך",
+        "ref": "סעיף 10"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "שירותים אחרים, כמו דוחות מיוחדים, לא נכנסים למכתב הזה (סעיף 3).",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחנים:",
+        "text": "אביב [[2022]]: דוח מיוחד במכתב, מכתב אחד לכמה שנים, שכר טרחה מראש. אביב [[2025]], שאלה 5: שכר טרחה."
+       }
+      ]
+     },
+     {
+      "no": "510",
+      "title": "יתרות פתיחה בביקורת ראשונה",
+      "meta": "ציר זמן · מיקוד רמה 3",
+      "tags": [
+       "m3"
+      ],
+      "one": "קודם מבקר קודם, אחר כך נהלים, ובסוף ההשפעה על הדוח.",
+      "steps": [
+       {
+        "title": "מגדירים מה צריך להוכיח",
+        "text": "אין טעות ביתרות, הן הועברו נכון, והמדיניות עקיבה",
+        "ref": "סעיף 3"
+       },
+       {
+        "title": "בודקים את המדיניות החשבונאית",
+        "ref": "סעיף 6"
+       },
+       {
+        "title": "מבקר קודם נתן חוות דעת ואין סימני ספק?",
+        "text": "אפשר להסתמך",
+        "ref": "סעיף 7",
+        "tone": "good"
+       },
+       {
+        "title": "הדוח הקודם כלל שינוי נוסח?",
+        "text": "בודקים אם העניין נפתר",
+        "ref": "סעיף 8"
+       },
+       {
+        "title": "לא בוקר, או שיש ספק?",
+        "text": "נהלים אחרים, ועיון בניירות העבודה של הקודם",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "עדיין לא מספיק?",
+        "text": "בודקים את היתרות עצמן: שוטפות ולא שוטפות",
+        "ref": "סעיפים 11–12"
+       },
+       {
+        "title": "לא הושגו ראיות",
+        "text": "מסתייגים או נמנעים",
+        "ref": "סעיף 13",
+        "tone": "risk"
+       },
+       {
+        "title": "נמצאה טעות שלא טופלה",
+        "text": "מסתייגים או נותנים חוות דעת שלילית",
+        "ref": "סעיף 14",
+        "tone": "risk"
+       },
+       {
+        "title": "המדיניות לא עקיבה ולא טופלה",
+        "text": "מסתייגים או נותנים חוות דעת שלילית",
+        "ref": "סעיף 15",
+        "tone": "risk"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "מלאי פתיחה הוא הקשה ביותר, כי לא היינו בספירה (סעיף 11).",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "מתכננים",
+    "note": "איך ניגשים ומה חשוב",
+    "items": [
+     {
+      "no": "300",
+      "title": "תכנון הביקורת",
+      "meta": "ציר זמן · מיקוד רמה 1 · למדת",
+      "tags": [
+       "m1",
+       "done"
+      ],
+      "one": "מקדימים, תכנון כולל, תוכנית, עדכון.",
+      "steps": [
+       {
+        "title": "פעולות מקדמיות",
+        "text": "קבלת הלקוח, אתיקה ואי תלות, מכתב התקשרות",
+        "ref": "סעיף 8א"
+       },
+       {
+        "title": "קובעים תכנון כולל",
+        "text": "היקף, עיתוי וגישה, ומתעדים",
+        "ref": "סעיפים 9–10"
+       },
+       {
+        "title": "כותבים תוכנית ביקורת",
+        "text": "אילו נהלים, מתי וכמה",
+        "ref": "סעיפים 11–12"
+       },
+       {
+        "title": "מעדכנים כל הזמן",
+        "text": "תוצאה מפתיעה משנה את התוכנית",
+        "ref": "סעיף 13"
+       }
+      ],
+      "always": [
+       {
+        "title": "מותר לדון בתכנון עם הלקוח",
+        "text": "אבל האחריות של המבקר, ולא חושפים נהלים שיפגעו בביקורת",
+        "ref": "סעיף 8"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "תכנון כולל הוא התמונה הגדולה (9). תוכנית ביקורת היא רשימת הנהלים (11).",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחנים:",
+        "text": "לא מצאנו שאלה ישירה. התקן מופיע כרקע בתוך מקרים."
+       }
+      ]
+     },
+     {
+      "no": "320",
+      "title": "מהותיות",
+      "meta": "מתי משתמשים · מיקוד רמה 1 · למדת",
+      "tags": [
+       "m1",
+       "done"
+      ],
+      "one": "קובעים, מעדכנים, ומשווים בסוף.",
+      "steps": [
+       {
+        "title": "בתכנון: לדוחות כולם",
+        "text": "סכום אחד, לפי שיקול דעת",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "בתכנון: לסעיף רגיש",
+        "text": "סכום נמוך יותר, אם משתמשים ירגישו גם בטעות קטנה",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "בתכנון: מהותיות לביצוע",
+        "text": "נמוכה יותר, כרית ביטחון לטעויות קטנות שמצטברות",
+        "ref": "סעיף 11"
+       },
+       {
+        "title": "בקבוצה",
+        "text": "מהותיות נמוכה יותר לחברות המאוחדות",
+        "ref": "סעיף 11א"
+       },
+       {
+        "title": "במהלך הביקורת",
+        "text": "התברר מידע חדש: מעדכנים",
+        "ref": "סעיף 12"
+       },
+       {
+        "title": "המהותיות ירדה",
+        "text": "בודקים אם גם מהותיות הביצוע והנהלים צריכים להשתנות",
+        "ref": "סעיף 13"
+       },
+       {
+        "title": "בסוף",
+        "text": "משווים אליה את הטעויות שנשארו, לפי תקן 450",
+        "ref": "סעיף 6"
+       }
+      ],
+      "always": [
+       {
+        "title": "תיעוד",
+        "text": "הסכומים, איך נקבעו ומה השתנה",
+        "ref": "סעיף 14"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "מהותיות היא לא רק סכום. גם אופי הטעות קובע (סעיף 6).",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "מחפשים סיכונים",
+    "note": "איפה הדוחות עלולים להיות שגויים",
+    "items": [
+     {
+      "no": "315",
+      "title": "הבנת הגוף והערכת סיכונים",
+      "meta": "ציר זמן · מיקוד רמה 1 · למדת",
+      "tags": [
+       "m1",
+       "done"
+      ],
+      "one": "מבינים את העסק, מבינים את הבקרה, מעריכים סיכון.",
+      "steps": [
+       {
+        "title": "שואלים, משווים, מתבוננים",
+        "text": "בירורים, נהלים אנליטיים, תצפית ובדיקת מסמכים",
+        "ref": "סעיפים 7–11"
+       },
+       {
+        "title": "הצוות יושב ומדבר",
+        "text": "איפה הדוחות עלולים להיות שגויים",
+        "ref": "סעיפים 14–19"
+       },
+       {
+        "title": "מבינים את העסק",
+        "text": "ענף, אופי הגוף, מדיניות, יעדים, מדידת ביצועים",
+        "ref": "סעיפים 20–40"
+       },
+       {
+        "title": "מבינים את הבקרה הפנימית",
+        "text": "חמישה רכיבים. בודקים תכנון ויישום בלבד",
+        "ref": "סעיפים 41–99"
+       },
+       {
+        "title": "מזהים סיכונים ומעריכים",
+        "text": "ברמת הדוחות כולם או ברמת המצג",
+        "ref": "סעיפים 100–107"
+       },
+       {
+        "title": "מסמנים סיכונים משמעותיים",
+        "text": "בלי להתחשב בבקרות",
+        "ref": "סעיפים 108–112"
+       },
+       {
+        "title": "מבינים את הבקרות על הסיכון המשמעותי",
+        "text": "תמיד: תכנון ויישום",
+        "ref": "סעיף 113"
+       },
+       {
+        "title": "יש סיכון שנהלים מבססים לבדם לא יכסו?",
+        "text": "מבינים את הבקרות גם שם",
+        "ref": "סעיפים 115–118"
+       },
+       {
+        "title": "הראיות השתנו?",
+        "text": "מעריכים מחדש",
+        "ref": "סעיף 119"
+       }
+      ],
+      "always": [
+       {
+        "title": "ליקוי מהותי בבקרה",
+        "text": "מדווחים לדירקטוריון",
+        "ref": "סעיפים 120–121"
+       },
+       {
+        "title": "תיעוד",
+        "ref": "סעיפים 122–123"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "כאן בודקים שהבקרה קיימת ומתוכננת נכון. אם היא עובדת לאורך השנה בודקים ב-330.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "240",
+      "title": "תרמית",
+      "meta": "ציר זמן · מיקוד רמה 1 · למדת",
+      "tags": [
+       "m1",
+       "done"
+      ],
+      "one": "שואלים, מעריכים, מגיבים, מדווחים.",
+      "steps": [
+       {
+        "title": "מתחילים בספקנות",
+        "text": "גם אם ההנהלה תמיד הייתה ישרה",
+        "ref": "סעיפים 23–26"
+       },
+       {
+        "title": "הצוות דן איפה אפשר לרמות",
+        "ref": "סעיפים 27–32"
+       },
+       {
+        "title": "שואלים",
+        "text": "הנהלה, עובדים, ביקורת פנימית, דירקטוריון",
+        "ref": "סעיפים 33–47"
+       },
+       {
+        "title": "מחפשים גורמי סיכון",
+        "text": "תמריץ, הזדמנות, הצדקה. וגם יחסים חריגים",
+        "ref": "סעיפים 48–56"
+       },
+       {
+        "title": "מעריכים",
+        "text": "כל סיכון לתרמית הוא סיכון משמעותי",
+        "ref": "סעיפים 57–59"
+       },
+       {
+        "title": "מניחים סיכון בהכנסות",
+        "text": "מותר לסתור את ההנחה, אבל מתעדים למה",
+        "ref": "סעיף 60"
+       },
+       {
+        "title": "מגיבים ברמת הדוחות",
+        "text": "צוות מתאים, אלמנט של הפתעה",
+        "ref": "סעיפים 66–69"
+       },
+       {
+        "title": "מגיבים ברמת המצג",
+        "text": "משנים אופי, עיתוי והיקף",
+        "ref": "סעיפים 70–73"
+       },
+       {
+        "title": "בודקים עקיפת בקרות בידי ההנהלה",
+        "text": "תמיד: פקודות יומן, אומדנים, עסקאות חריגות",
+        "ref": "סעיפים 74–82"
+       },
+       {
+        "title": "מעריכים את הראיות",
+        "text": "האם הטעות שנמצאה היא סימן לתרמית",
+        "ref": "סעיפים 83–89"
+       },
+       {
+        "title": "מקבלים הצהרות בכתב",
+        "ref": "סעיפים 90–92"
+       },
+       {
+        "title": "מדווחים",
+        "text": "לדרג מעל המעורבים, לדירקטוריון, ואם הדין מחייב גם לרשות",
+        "ref": "סעיפים 93–102"
+       },
+       {
+        "title": "אי אפשר להמשיך?",
+        "text": "שוקלים פרישה וייעוץ משפטי",
+        "ref": "סעיפים 103–106",
+        "tone": "risk"
+       }
+      ],
+      "always": [
+       {
+        "title": "תיעוד",
+        "text": "כולל למה לא הונח סיכון בהכנסות",
+        "ref": "סעיפים 107–111"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "בדיקת עקיפת הבקרות היא חובה בכל ביקורת, גם בלי שום חשד.",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחנים:",
+        "text": "סתיו [[2025]], שאלה 4: מקרה גדול. אביב [[2026]]: בירורים. אביב [[2022]]: צדדים קשורים ותקשורת."
+       }
+      ]
+     },
+     {
+      "no": "250",
+      "title": "חוקים ותקנות",
+      "meta": "ציר זמן · מיקוד רמה 2",
+      "tags": [
+       "m2"
+      ],
+      "one": "מבינים, בודקים לפי סוג החוק, ובחשד מבררים ומדווחים.",
+      "steps": [
+       {
+        "title": "מבינים אילו חוקים חלים",
+        "text": "ואיך הלקוח מקיים אותם",
+        "ref": "סעיף 13"
+       },
+       {
+        "title": "חוק שמשפיע ישירות על המספרים",
+        "text": "כמו מס: משיגים ראיות נאותות",
+        "ref": "סעיף 14"
+       },
+       {
+        "title": "חוק אחר",
+        "text": "כמו רישיון: שואלים את ההנהלה ובודקים התכתבות עם רשויות",
+        "ref": "סעיף 15"
+       },
+       {
+        "title": "נשארים ערניים",
+        "text": "סימנים עולים גם מנהלים אחרים",
+        "ref": "סעיף 16"
+       },
+       {
+        "title": "מקבלים הצהרה בכתב",
+        "ref": "סעיף 17"
+       },
+       {
+        "title": "עלה חשד?",
+        "text": "מבינים מה קרה ומה ההשפעה",
+        "ref": "סעיף 19"
+       },
+       {
+        "title": "דנים בזה עם הדרג המתאים",
+        "text": "ואם צריך, פונים לייעוץ משפטי",
+        "ref": "סעיף 20"
+       },
+       {
+        "title": "מדווחים לדירקטוריון",
+        "text": "במתכוון ומהותי: מוקדם ככל האפשר",
+        "ref": "סעיפים 23–25"
+       },
+       {
+        "title": "מהותי ולא מוצג נכון בדוחות",
+        "text": "מסויגת או שלילית",
+        "ref": "סעיף 26",
+        "tone": "risk"
+       },
+       {
+        "title": "מנעו מאיתנו ראיות",
+        "text": "מסויגת או הימנעות",
+        "ref": "סעיף 27",
+        "tone": "risk"
+       }
+      ],
+      "always": [
+       {
+        "title": "תיעוד",
+        "ref": "סעיף 30"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "בלי חשד לא צריך לעשות יותר מסעיפים 13 עד 17 (סעיף 18).",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "מגיבים לסיכונים",
+    "note": "מחליטים אילו נהלים עושים",
+    "items": [
+     {
+      "no": "330",
+      "title": "מענה לסיכונים",
+      "meta": "ציר זמן · מיקוד רמה 1 · למדת",
+      "tags": [
+       "m1",
+       "done"
+      ],
+      "one": "מגיבים, בודקים בקרות אם צריך, מבססים תמיד.",
+      "steps": [
+       {
+        "title": "מגיבים לסיכון ברמת הדוחות",
+        "text": "צוות מנוסה יותר, פיקוח, הפתעה",
+        "ref": "סעיפים 4–6"
+       },
+       {
+        "title": "מתאימים נהלים לכל מצג",
+        "text": "אופי, עיתוי והיקף",
+        "ref": "סעיפים 7–21"
+       },
+       {
+        "title": "מחליטים אם בודקים בקרות",
+        "text": "רק אם מסתמכים עליהן, או שמבססים לבדם לא מספיקים",
+        "ref": "סעיפים 22–25"
+       },
+       {
+        "title": "בודקים שהבקרה עבדה",
+        "text": "לאורך כל התקופה שמסתמכים עליה",
+        "ref": "סעיפים 28–38"
+       },
+       {
+        "title": "אפשר להישען על שנה קודמת?",
+        "text": "רק אם לא השתנתה. בודקים לפחות פעם בשלוש ביקורות",
+        "ref": "סעיפים 39–43"
+       },
+       {
+        "title": "יש סיכון משמעותי?",
+        "text": "לא נשענים על שנה קודמת. בודקים את הבקרה השנה",
+        "ref": "סעיף 44"
+       },
+       {
+        "title": "נהלים מבססים תמיד",
+        "text": "לכל סוג מהותי של עסקאות, יתרות וגילוי",
+        "ref": "סעיף 49"
+       },
+       {
+        "title": "בודקים את סגירת הדוחות",
+        "text": "התאמה לספרים ופקודות יומן",
+        "ref": "סעיף 50"
+       },
+       {
+        "title": "נהלים מבססים ייעודיים",
+        "text": "שעונים בדיוק על הסיכון המשמעותי",
+        "ref": "סעיף 51"
+       },
+       {
+        "title": "רק מבססים, בלי בקרות?",
+        "text": "לסיכון משמעותי חייבת להיות גם בדיקת פרטים",
+        "ref": "סעיף 52"
+       },
+       {
+        "title": "בודקים הצגה וגילוי",
+        "ref": "סעיף 65"
+       },
+       {
+        "title": "מסכמים: יש מספיק ראיות?",
+        "text": "אם לא, מסויגת או הימנעות",
+        "ref": "סעיפים 66–72"
+       }
+      ],
+      "always": [
+       {
+        "title": "תיעוד",
+        "ref": "סעיף 73"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "49 חל על כל סעיף מהותי. 51 מוסיף נוהל מיוחד רק לסיכון משמעותי.",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "אוספים ראיות: הכלים",
+    "note": "איך בודקים",
+    "items": [
+     {
+      "no": "500",
+      "title": "ראיות ביקורת",
+      "meta": "מתי משתמשים · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "קודם שואלים איזה מצג, ואז בוחרים נוהל.",
+      "steps": [
+       {
+        "title": "כמה ראיות?",
+        "text": "נאותות (איכות) במידה מספקת (כמות)",
+        "ref": "סעיף 7"
+       },
+       {
+        "title": "על מי סומכים יותר?",
+        "text": "חיצוני, מקורי, כתוב, שהמבקר השיג בעצמו",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "המידע בא מהלקוח?",
+        "text": "בודקים שהוא מדויק ושלם",
+        "ref": "סעיף 11"
+       },
+       {
+        "title": "מקורות סותרים?",
+        "text": "עושים עוד נהלים",
+        "ref": "סעיף 12"
+       },
+       {
+        "title": "הנוהל קשה או יקר?",
+        "text": "זו לא סיבה לוותר עליו",
+        "ref": "סעיף 13"
+       },
+       {
+        "title": "מה מוכיחים?",
+        "text": "מצגים: קיום, שלמות, הערכה, זכויות, חתך",
+        "ref": "סעיפים 15–18"
+       },
+       {
+        "title": "בדיקת מסמכים ונכסים",
+        "text": "רואים מסמך או נכס",
+        "ref": "סעיפים 26–28"
+       },
+       {
+        "title": "תצפית",
+        "text": "רואים איך עושים. נכון רק לאותו רגע",
+        "ref": "סעיף 29"
+       },
+       {
+        "title": "בירורים",
+        "text": "שואלים. לבדם לא מספיקים",
+        "ref": "סעיפים 30–34"
+       },
+       {
+        "title": "אישורים חיצוניים",
+        "text": "צד שלישי עונה ישירות. פירוט בתקן 505",
+        "ref": "סעיף 35"
+       },
+       {
+        "title": "חישוב וביצוע מחדש",
+        "text": "המבקר עושה בעצמו",
+        "ref": "סעיפים 36–37"
+       },
+       {
+        "title": "נהלים אנליטיים",
+        "text": "משווים קשרים בין נתונים. פירוט בתקן 520",
+        "ref": "סעיף 38"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "הרבה ראיות חלשות לא מפצות על איכות נמוכה.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "505",
+      "title": "אישורים חיצוניים",
+      "meta": "ציר זמן · מיקוד רמה 1 · למדת",
+      "tags": [
+       "m1",
+       "done"
+      ],
+      "one": "המבקר שולח, המבקר מקבל, ומי ששותק נבדק.",
+      "steps": [
+       {
+        "title": "מחליטים אם צריך אישור",
+        "text": "ככל שהסיכון גבוה, האישור חשוב יותר",
+        "ref": "סעיפים 3–12"
+       },
+       {
+        "title": "בודקים איזה מצג הוא מוכיח",
+        "text": "חזק בקיום. חלש בהערכה",
+        "ref": "סעיפים 13–17"
+       },
+       {
+        "title": "מתכננים את הבקשה",
+        "text": "ומקבלים הרשאה מההנהלה",
+        "ref": "סעיפים 18–20"
+       },
+       {
+        "title": "בוחרים סוג",
+        "text": "חיובי: עונים תמיד. שלילי: עונים רק אם לא מסכימים",
+        "ref": "סעיפים 21–25"
+       },
+       {
+        "title": "ההנהלה מבקשת לא לשלוח?",
+        "text": "בודקים אם יש סיבה תקפה. אין: הגבלת היקף",
+        "ref": "סעיפים 26–28",
+        "tone": "risk"
+       },
+       {
+        "title": "המבקר שולט בתהליך",
+        "text": "הוא שולח והוא מקבל את התשובה",
+        "ref": "סעיף 31"
+       },
+       {
+        "title": "לא ענו לחיובי?",
+        "text": "נוהל חלופי, כמו תקבול אחרי תאריך המאזן",
+        "ref": "סעיפים 32–33"
+       },
+       {
+        "title": "התשובה חשודה?",
+        "text": "בודקים שהיא אמיתית",
+        "ref": "סעיף 34"
+       },
+       {
+        "title": "יש פער בתשובה?",
+        "text": "מבררים אם זו טעות",
+        "ref": "סעיף 36"
+       },
+       {
+        "title": "מעריכים את התוצאות",
+        "ref": "סעיף 37"
+       }
+      ],
+      "always": [
+       {
+        "title": "אישור לתאריך ביניים",
+        "text": "בודקים גם את התקופה עד המאזן",
+        "ref": "סעיף 38"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "שלילי מותר רק כשהסיכון נמוך, יש הרבה יתרות קטנות, ולא צפויות הרבה טעויות (סעיף 24).",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחנים:",
+        "text": "רק בתוך מקרים: אביב [[2024]], שאלה 1. אביב [[2026]], שאלה 1."
+       }
+      ]
+     },
+     {
+      "no": "520",
+      "title": "נהלים אנליטיים",
+      "meta": "מתי משתמשים · מיקוד רמה 1 · למדת",
+      "tags": [
+       "m1",
+       "done"
+      ],
+      "one": "חובה בהתחלה ובסוף, רשות באמצע.",
+      "steps": [
+       {
+        "title": "בתכנון: חובה",
+        "text": "כדי להבין את העסק ולמצוא סיכונים",
+        "ref": "סעיפים 8–9"
+       },
+       {
+        "title": "כנוהל מבסס: רשות",
+        "text": "כשאפשר לצפות את המספר, למשל שכר לפי מספר עובדים",
+        "ref": "סעיפים 10–12"
+       },
+       {
+        "title": "בסיום: חובה",
+        "text": "מבט אחרון: האם הדוחות הגיוניים",
+        "ref": "סעיף 13"
+       },
+       {
+        "title": "כמה לסמוך?",
+        "text": "לפי מהותיות, נהלים אחרים, דיוק הצפי והסיכון",
+        "ref": "סעיפים 14–16"
+       },
+       {
+        "title": "יש תוצאה חריגה?",
+        "text": "שואלים את ההנהלה, ואז מאמתים את התשובה",
+        "ref": "סעיפים 17–18"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "הסבר של ההנהלה לא מספיק. חייבים לאמת אותו (סעיף 18).",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "530",
+      "title": "דגימה",
+      "meta": "ציר זמן · מיקוד רמה 2",
+      "tags": [
+       "m2"
+      ],
+      "one": "מגדירים, בוחרים, בודקים, משליכים.",
+      "steps": [
+       {
+        "title": "בוחרים איך לבחור פריטים",
+        "text": "הכול, פריטים ספציפיים או מדגם",
+        "ref": "סעיפים 23–28"
+       },
+       {
+        "title": "מגדירים מה מחפשים",
+        "text": "מה ייחשב טעות",
+        "ref": "סעיפים 32–35"
+       },
+       {
+        "title": "בודקים שהאוכלוסייה מתאימה ושלמה",
+        "ref": "סעיף 36"
+       },
+       {
+        "title": "מחלקים לשכבות אם זה עוזר",
+        "text": "למשל, קודם היתרות הגדולות",
+        "ref": "סעיפים 37–39"
+       },
+       {
+        "title": "קובעים גודל מדגם",
+        "ref": "סעיפים 41–42"
+       },
+       {
+        "title": "בוחרים את הפריטים",
+        "text": "לכל פריט יש סיכוי להיבחר",
+        "ref": "סעיפים 43–44"
+       },
+       {
+        "title": "בודקים כל פריט",
+        "text": "אין מסמך ואין נוהל חלופי: זו טעות",
+        "ref": "סעיפים 45–47"
+       },
+       {
+        "title": "מנתחים את הטעויות",
+        "text": "מה הסיבה, והאם זה חוזר",
+        "ref": "סעיפים 48–51"
+       },
+       {
+        "title": "משליכים על כל האוכלוסייה",
+        "text": "בבדיקות פרטים. בבקרות אין צורך",
+        "ref": "סעיפים 52–54"
+       },
+       {
+        "title": "מחליטים",
+        "text": "האם המדגם נותן בסיס למסקנה",
+        "ref": "סעיפים 55–57"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "בדיקה של כל הפריטים הגדולים אינה דגימה, ולכן לא משליכים ממנה על השאר (סעיף 27).",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "אוספים ראיות: נושאים מיוחדים",
+    "note": "סעיפים שדורשים טיפול משלהם",
+    "items": [
+     {
+      "no": "501",
+      "title": "מלאי, תביעות, השקעות ומגזרים",
+      "meta": "ציר זמן · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "סופרים מלאי, פונים ליועצים, בודקים השקעות ומגזרים.",
+      "steps": [
+       {
+        "title": "המלאי מהותי? הולכים לספירה",
+        "ref": "סעיף 5"
+       },
+       {
+        "title": "מתכננים לפני",
+        "text": "אתרים, סיכונים, הוראות הספירה של ההנהלה",
+        "ref": "סעיפים 8–12"
+       },
+       {
+        "title": "בזמן הספירה בודקים לשני הכיוונים",
+        "text": "מהרשימה למדף: קיום. מהמדף לרשימה: שלמות",
+        "ref": "סעיף 13"
+       },
+       {
+        "title": "בודקים חתך",
+        "text": "מה נכנס ומה יצא סביב מועד הספירה",
+        "ref": "סעיף 14"
+       },
+       {
+        "title": "ספרו במועד אחר?",
+        "text": "בודקים את התנועות בין המועדים",
+        "ref": "סעיף 15"
+       },
+       {
+        "title": "לא הצלחנו להגיע?",
+        "text": "סופרים במועד אחר. לא מעשי בכלל: נוהל חלופי",
+        "ref": "סעיפים 6–7"
+       },
+       {
+        "title": "המלאי אצל אחרים",
+        "text": "אישור מהצד השלישי, ולפי הצורך נהלים נוספים",
+        "ref": "סעיף 18"
+       },
+       {
+        "title": "תביעות: מחפשים אותן",
+        "text": "הנהלה, פרוטוקולים, הוצאות משפטיות",
+        "ref": "סעיף 20"
+       },
+       {
+        "title": "פונים ליועצים המשפטיים",
+        "text": "ומעדכנים עד סמוך לתאריך הדוח",
+        "ref": "סעיפים 21–24"
+       },
+       {
+        "title": "סירבו לאפשר פנייה או תשובה",
+        "text": "הגבלת היקף: מסויגת או הימנעות",
+        "ref": "סעיף 25",
+        "tone": "risk"
+       },
+       {
+        "title": "השקעות לזמן ארוך",
+        "text": "היכולת והכוונה להחזיק, והערך",
+        "ref": "סעיפים 26–29"
+       },
+       {
+        "title": "מגזרים",
+        "text": "שיטת החלוקה וגילוי",
+        "ref": "סעיפים 30–33"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "נוכחות בספירה היא חובה כשהמלאי מהותי, גם אם היא לא נוחה.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "540",
+      "title": "אומדנים",
+      "meta": "ציר זמן · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "מבינים, בודקים באחת משלוש דרכים, מעריכים.",
+      "steps": [
+       {
+        "title": "מבינים איך ההנהלה עושה את האומדן",
+        "text": "תהליך, נתונים, הנחות ובקרות",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "בוחרים גישה, אחת או יותר",
+        "ref": "סעיף 11"
+       },
+       {
+        "title": "גישה א׳: בודקים את התהליך",
+        "text": "נתונים, הנחות, חישוב, השוואה לעבר",
+        "ref": "סעיפים 12–22"
+       },
+       {
+        "title": "גישה ב׳: אומדן בלתי תלוי",
+        "text": "משווים אותו לאומדן של ההנהלה",
+        "ref": "סעיף 23"
+       },
+       {
+        "title": "גישה ג׳: מה קרה אחרי המאזן",
+        "text": "לפעמים המציאות כבר ענתה",
+        "ref": "סעיף 24"
+       },
+       {
+        "title": "מקבלים הצהרות בכתב",
+        "ref": "סעיף 24ב"
+       },
+       {
+        "title": "מעריכים אם האומדן סביר",
+        "ref": "סעיפים 25–26"
+       },
+       {
+        "title": "יש הפרש?",
+        "text": "אם הוא לא סביר, מבקשים תיקון",
+        "ref": "סעיף 27"
+       },
+       {
+        "title": "כל האומדנים נוטים לאותו כיוון?",
+        "text": "ייתכן שיש הטיה",
+        "ref": "סעיף 28",
+        "tone": "risk"
+       }
+      ],
+      "always": [
+       {
+        "title": "תקשורת עם הדירקטוריון",
+        "ref": "סעיף 24א"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "אומדנים סבירים אחד אחד יכולים להיות מוטים כשמסתכלים על כולם יחד.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "545",
+      "title": "שווי הוגן",
+      "meta": "ציר זמן · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "שיטה, הנחות, נתונים, גילוי.",
+      "steps": [
+       {
+        "title": "מבינים איך נקבע השווי",
+        "text": "מי, איך, באילו בקרות",
+        "ref": "סעיפים 10–13"
+       },
+       {
+        "title": "מעריכים את הסיכון",
+        "ref": "סעיפים 14–16"
+       },
+       {
+        "title": "בודקים התאמה לכללי החשבונאות",
+        "ref": "סעיפים 17–21"
+       },
+       {
+        "title": "בודקים כוונה ויכולת",
+        "text": "למשל להחזיק נכס עד פדיון",
+        "ref": "סעיפים 22–23"
+       },
+       {
+        "title": "בודקים שהשיטה מתאימה ועקיבה",
+        "ref": "סעיפים 24–28"
+       },
+       {
+        "title": "צריך מומחה?",
+        "ref": "סעיפים 29–32"
+       },
+       {
+        "title": "בודקים הנחות ונתונים",
+        "ref": "סעיפים 39–51"
+       },
+       {
+        "title": "עושים הערכה בלתי תלויה",
+        "text": "אם מתאים",
+        "ref": "סעיף 52"
+       },
+       {
+        "title": "בודקים אירועים אחרי המאזן",
+        "ref": "סעיפים 53–55"
+       },
+       {
+        "title": "בודקים גילוי",
+        "ref": "סעיפים 56–60"
+       },
+       {
+        "title": "מעריכים ומקבלים הצהרות",
+        "ref": "סעיפים 61–64"
+       },
+       {
+        "title": "מתקשרים עם הדירקטוריון",
+        "ref": "סעיף 65"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "אירוע אחרי המאזן לא תמיד מלמד על השווי ביום המאזן. תנאי השוק אולי השתנו.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "550",
+      "title": "צדדים קשורים",
+      "meta": "ציר זמן · מיקוד רמה 2",
+      "tags": [
+       "m2"
+      ],
+      "one": "רשימה, שלמות, חיפוש, גילוי.",
+      "steps": [
+       {
+        "title": "שואלים את ההנהלה מי הצדדים הקשורים",
+        "ref": "סעיף 6"
+       },
+       {
+        "title": "בודקים שאין עוד",
+        "text": "תיקי עבר, בעלי מניות, קשרי דירקטורים, פרוטוקולים",
+        "ref": "סעיף 6"
+       },
+       {
+        "title": "מעדכנים את כל הצוות ברשימה",
+        "ref": "סעיף 7"
+       },
+       {
+        "title": "בודקים איך מאשרים עסקאות כאלה",
+        "ref": "סעיף 8"
+       },
+       {
+        "title": "מחפשים עסקאות שלא דווחו",
+        "text": "תנאים חריגים, בלי היגיון עסקי, בלי תמורה",
+        "ref": "סעיפים 9–11"
+       },
+       {
+        "title": "בודקים את העסקאות שזוהו",
+        "text": "נרשמו נכון וניתן גילוי",
+        "ref": "סעיפים 12–13"
+       },
+       {
+        "title": "מקבלים הצהרה בכתב",
+        "text": "שהרשימה שלמה והגילוי נאות",
+        "ref": "סעיף 16"
+       },
+       {
+        "title": "אין ראיות או שהגילוי לא נאות",
+        "text": "משנים את הדוח לפי 705",
+        "ref": "סעיף 14",
+        "tone": "risk"
+       }
+      ],
+      "always": [
+       {
+        "title": "תקשורת עם הדירקטוריון",
+        "ref": "סעיף 15"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "הבעיה העיקרית היא מה שלא סיפרו לנו: שלמות וגילוי.",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "נעזרים באחרים",
+    "note": "האחריות נשארת שלנו",
+    "items": [
+     {
+      "no": "402",
+      "title": "לשכת שירות",
+      "meta": "ציר זמן · מיקוד רמה 3",
+      "tags": [
+       "m3"
+      ],
+      "one": "חשוב? מבינים. מסתמכים? צריך סוג ב׳.",
+      "steps": [
+       {
+        "title": "הלקוח נעזר בלשכת שירות?",
+        "text": "למשל חברה שמעבדת לו את השכר",
+        "ref": "סעיפים 2–4"
+       },
+       {
+        "title": "כמה זה חשוב לביקורת?",
+        "ref": "סעיף 5"
+       },
+       {
+        "title": "לא משמעותי",
+        "text": "אין צורך להמשיך",
+        "ref": "סעיף 6א",
+        "tone": "good"
+       },
+       {
+        "title": "משמעותי",
+        "text": "מבינים את הלשכה ואת הבקרות שלה",
+        "ref": "סעיף 7"
+       },
+       {
+        "title": "חסר מידע?",
+        "text": "פונים ללשכה או מבקרים בה",
+        "ref": "סעיף 8"
+       },
+       {
+        "title": "מקבלים את דוח המבקר של הלשכה",
+        "text": "ובודקים שהוא מקצועי ומתאים",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "רוצים להסתמך על הבקרות שם?",
+        "text": "צריך ראיות שהן עובדות",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "סוג א׳",
+        "text": "רק תכנון ויישום. לא ראיה שהבקרה עובדת",
+        "ref": "סעיפים 12–14"
+       },
+       {
+        "title": "סוג ב׳",
+        "text": "גם אפקטיביות. אפשר להשתמש בו",
+        "ref": "סעיפים 15–16"
+       }
+      ],
+      "always": [
+       {
+        "title": "בדוח שלנו",
+        "text": "לא מזכירים את מבקר הלשכה",
+        "ref": "סעיף 18"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "סוג א׳ אף פעם לא מוכיח שהבקרה עבדה.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "600",
+      "title": "הסתמכות על מבקרים אחרים",
+      "meta": "ציר זמן · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "מכירים, פונים, בודקים, ואם חסר מרחיבים.",
+      "steps": [
+       {
+        "title": "בודקים שהמבקרים האחרים בלתי תלויים",
+        "text": "ומקיימים בקרת איכות",
+        "ref": "סעיפים 11א(1)–(2)"
+       },
+       {
+        "title": "פונים אליהם ישירות",
+        "text": "שידעו שנסמוך עליהם ומהם הכללים",
+        "ref": "סעיף 11א(3)"
+       },
+       {
+        "title": "משיגים מידע לתקשורת ולענייני מפתח",
+        "ref": "סעיפים 11א(4)–(5)"
+       },
+       {
+        "title": "בודקים את האיחוד עצמו",
+        "text": "כללים אחידים, חשבונות הדדיים, רווחים פנימיים",
+        "ref": "סעיפים 7–8"
+       },
+       {
+        "title": "הם מבקרים יותר מ-[[50%]]?",
+        "text": "עושים את הנהלים הנוספים בנספח 1",
+        "ref": "סעיף 11"
+       },
+       {
+        "title": "לא השתכנענו?",
+        "text": "מבקשים להרחיב, או בודקים בעצמנו בתיאום",
+        "ref": "סעיף 11ד"
+       },
+       {
+        "title": "המבקר האחר הסתייג",
+        "text": "מתאמים באיחוד. אי אפשר ומהותי: מתייחסים בדוח",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "עדיין חסר מידע",
+        "text": "מסתייגים או נמנעים",
+        "ref": "סעיף 11ד",
+        "tone": "risk"
+       }
+      ],
+      "always": [
+       {
+        "title": "המבקר האחר חייב לשתף פעולה",
+        "ref": "סעיף 12"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "מבקר החברה הבת לא משתחרר מאחריותו לדוחות שהוא ביקר (סעיף 10).",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "610",
+      "title": "ביקורת פנימית",
+      "meta": "ציר זמן · מיקוד רמה 2",
+      "tags": [
+       "m2"
+      ],
+      "one": "מכירים, מעריכים, מתאמים, בודקים.",
+      "steps": [
+       {
+        "title": "מבינים מה הביקורת הפנימית עושה",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "עושים הערכה מקדמית",
+        "text": "מעמד, היקף, מיומנות, טיפול מקצועי",
+        "ref": "סעיפים 11–13"
+       },
+       {
+        "title": "מתאמים מראש",
+        "text": "תוכנית, עיתוי, מדגמים, פגישות",
+        "ref": "סעיפים 14–15"
+       },
+       {
+        "title": "רוצים להיעזר בעבודה מסוימת?",
+        "text": "בודקים ומעריכים אותה",
+        "ref": "סעיפים 16–18"
+       },
+       {
+        "title": "מתעדים את המסקנות",
+        "ref": "סעיף 19"
+       },
+       {
+        "title": "מגבשים חוות דעת",
+        "text": "האחריות כולה של המבקר החיצוני",
+        "ref": "סעיף 4"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "אפשר לצמצם נהלים בזכותה. אי אפשר לבטל אותם לגמרי (סעיף 10).",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "620",
+      "title": "מומחה",
+      "meta": "ציר זמן · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "צורך, כישורים, אובייקטיביות, היקף, תוצאות.",
+      "steps": [
+       {
+        "title": "צריך מומחה?",
+        "text": "ידע הצוות, הסיכון, וראיות אחרות",
+        "ref": "סעיפים 6–7"
+       },
+       {
+        "title": "בודקים כישורים",
+        "text": "רישוי, ניסיון ומוניטין",
+        "ref": "סעיף 8"
+       },
+       {
+        "title": "בודקים אובייקטיביות",
+        "text": "קשרים ועניין אישי",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "יש ספק?",
+        "text": "עוד נהלים או מומחה אחר",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "בודקים את היקף העבודה",
+        "text": "שמתאים למטרות הביקורת",
+        "ref": "סעיף 11"
+       },
+       {
+        "title": "מעריכים את התוצאות",
+        "text": "נתונים, הנחות ושיטות",
+        "ref": "סעיפים 12–14"
+       },
+       {
+        "title": "לא מספיק או לא עקבי?",
+        "text": "מבררים, עוד נהלים, ואולי שינוי הדוח",
+        "ref": "סעיף 15",
+        "tone": "risk"
+       }
+      ],
+      "always": [
+       {
+        "title": "בנוסח האחיד לא מזכירים את המומחה",
+        "ref": "סעיף 16"
+       },
+       {
+        "title": "יש שינוי נוסח בגלל עבודתו",
+        "text": "אפשר להזכיר אותו",
+        "ref": "סעיף 17"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "המומחה אחראי להנחות שלו. המבקר אחראי לחוות הדעת.",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "מסכמים",
+    "note": "מה מצאנו, ומה קרה מאז",
+    "items": [
+     {
+      "no": "450",
+      "title": "ריכוז הטעויות",
+      "meta": "ציר זמן · מיקוד רמה 1 · למדת",
+      "tags": [
+       "m1",
+       "done"
+      ],
+      "one": "צוברים, מבקשים לתקן, בודקים מה נשאר, מדווחים.",
+      "steps": [
+       {
+        "title": "קובעים סכום זניח בעליל",
+        "text": "מתחתיו לא צוברים",
+        "ref": "סעיף 5"
+       },
+       {
+        "title": "צוברים כל טעות אחרת",
+        "text": "עובדתית, שיקול דעת, השלכה מהמדגם",
+        "ref": "סעיף 5"
+       },
+       {
+        "title": "ייתכנו עוד, או מתקרבים למהותיות?",
+        "text": "מעדכנים את תוכנית הביקורת",
+        "ref": "סעיף 6"
+       },
+       {
+        "title": "מבררים עם ההנהלה ומבקשים לתקן",
+        "ref": "סעיף 7"
+       },
+       {
+        "title": "תיקנו",
+        "text": "בודקים שוב",
+        "ref": "סעיף 8",
+        "tone": "good"
+       },
+       {
+        "title": "לא תיקנו",
+        "text": "מבררים למה",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "בודקים שהמהותיות עדיין מתאימה",
+        "text": "מול התוצאות בפועל",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "מה שנשאר מהותי?",
+        "text": "לבד וביחד, גודל ואופי, כולל שנים קודמות",
+        "ref": "סעיף 11"
+       },
+       {
+        "title": "מדווחים בכתב",
+        "text": "מה תוקן, מה לא, ומה ההשפעה על חוות הדעת",
+        "ref": "סעיפים 12–13"
+       },
+       {
+        "title": "מקבלים הצהרה בכתב",
+        "text": "עם רשימת הטעויות שלא תוקנו",
+        "ref": "סעיף 14"
+       },
+       {
+        "title": "מהותי ולא תוקן",
+        "text": "משנים את הדוח לפי 705",
+        "ref": "סעיף 1א",
+        "tone": "risk"
+       }
+      ],
+      "always": [
+       {
+        "title": "ליקוי בבקרה שגרם לטעות",
+        "text": "דיווח נפרד לפי 265"
+       },
+       {
+        "title": "תיעוד",
+        "text": "הסכום הזניח, כל הטעויות והמסקנה",
+        "ref": "סעיף 15"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "טעות מהותית מדווחים בכתב מיד כשהיא מתבררת. את שאר הטעויות מדווחים במרוכז (סעיף 12).",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחנים:",
+        "text": "נבחן הרבה. אביב [[2022]], שאלה 3: [[12%]]. אביב [[2025]], שאלה 1: [[11%]]. לתרגל נייר ריכוז טעויות."
+       }
+      ]
+     },
+     {
+      "no": "560",
+      "title": "אירועים אחרי תאריך המאזן",
+      "meta": "ציר זמן · מיקוד רמה 2",
+      "tags": [
+       "m2"
+      ],
+      "one": "עד הדוח מחפשים. אחריו רק מגיבים.",
+      "steps": [
+       {
+        "title": "עד תאריך הדוח: מחפשים",
+        "text": "בירורים, פרוטוקולים, דוחות ביניים",
+        "ref": "סעיפים 6–7"
+       },
+       {
+        "title": "מצאנו אירוע?",
+        "text": "בודקים שהוא מוצג נכון",
+        "ref": "סעיף 8"
+       },
+       {
+        "title": "מקבלים הצהרה בכתב",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "אחרי תאריך הדוח, לפני הפרסום",
+        "text": "לא מחפשים. אבל אם נודע לנו: דנים ומחליטים אם לתקן",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "תיקנו",
+        "text": "נהלים ודוח חדש",
+        "ref": "סעיפים 11–12",
+        "tone": "good"
+       },
+       {
+        "title": "לא תיקנו והדוח עוד אצלנו",
+        "text": "משנים את חוות הדעת",
+        "ref": "סעיף 13(א)",
+        "tone": "risk"
+       },
+       {
+        "title": "לא תיקנו והדוח כבר נמסר",
+        "text": "דורשים לא לפרסם, ומונעים הסתמכות",
+        "ref": "סעיף 13(ב)",
+        "tone": "risk"
+       },
+       {
+        "title": "אחרי הפרסום",
+        "text": "שוב לא מחפשים. נודע: דנים אם לתקן",
+        "ref": "סעיף 14"
+       },
+       {
+        "title": "תיקנו אחרי הפרסום",
+        "text": "דוח חדש, עם הדגש עניין או עניין אחר",
+        "ref": "סעיפים 15–16"
+       },
+       {
+        "title": "לא תיקנו אחרי הפרסום",
+        "text": "מודיעים ומונעים הסתמכות",
+        "ref": "סעיף 17",
+        "tone": "risk"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "ההבדל הוא התאריך: חובת חיפוש יש רק עד תאריך הדוח.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "570",
+      "title": "העסק החי",
+      "meta": "ציר זמן · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "סימנים, גורמים מקלים, החלטה, גילוי.",
+      "steps": [
+       {
+        "title": "שוקלים בכל שלב",
+        "text": "בתכנון, בביצוע ובסיום",
+        "ref": "סעיף 3"
+       },
+       {
+        "title": "מחפשים סימני אזהרה",
+        "text": "הפסדים, גירעון בהון חוזר, הפרת תנאי הלוואה",
+        "ref": "סעיפים 7–8"
+       },
+       {
+        "title": "בודקים גורמים מקלים",
+        "text": "מכירת נכסים, מימון, תוכניות הנהלה",
+        "ref": "סעיפים 9–10"
+       },
+       {
+        "title": "יש ספק? עושים עוד נהלים",
+        "text": "תזרים, הסכמים, תוכניות",
+        "ref": "סעיפים 11–13"
+       },
+       {
+        "title": "מחליטים",
+        "ref": "סעיף 14"
+       },
+       {
+        "title": "אין ספק",
+        "text": "נוסח אחיד",
+        "ref": "סעיף 15",
+        "tone": "good"
+       },
+       {
+        "title": "אין ספק, בזכות גורמים מקלים",
+        "text": "שוקלים גילוי. חסר גילוי דרוש: מסויגת",
+        "ref": "סעיף 16"
+       },
+       {
+        "title": "יש ספק ויש גילוי נאות",
+        "text": "נוסח אחיד ועוד פסקה על ספקות",
+        "ref": "סעיף 18"
+       },
+       {
+        "title": "יש ספק ואין גילוי נאות",
+        "text": "מסויגת או שלילית",
+        "ref": "סעיף 17",
+        "tone": "risk"
+       },
+       {
+        "title": "לא ימשיך, והדוחות על בסיס חיסול",
+        "text": "פסקת תשומת לב",
+        "ref": "סעיף 19.1"
+       },
+       {
+        "title": "לא ימשיך, אבל הדוחות כאילו עסק חי",
+        "text": "מסויגת או שלילית",
+        "ref": "סעיף 19.2",
+        "tone": "risk"
+       }
+      ],
+      "always": [
+       {
+        "title": "ענייני מפתח",
+        "text": "ספק משמעותי הוא מטבעו עניין מפתח",
+        "ref": "סעיף 20א"
+       },
+       {
+        "title": "תקשורת עם הדירקטוריון",
+        "ref": "סעיף 20ב"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "פסקת ספקות עם גילוי נאות אינה הסתייגות. חוות הדעת נשארת נקייה (סעיף 18).",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "580",
+      "title": "הצהרות בכתב",
+      "meta": "ציר זמן · מיקוד רמה 3",
+      "tags": [
+       "m3"
+      ],
+      "one": "מבקשים, מתארכים, ואם אין נמנעים.",
+      "steps": [
+       {
+        "title": "מחליטים ממי לבקש",
+        "text": "מי שאחראי ומכיר את העניין",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "מבקשים הצהרה על הדוחות",
+        "text": "שהוכנו והוצגו לפי הכללים",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "ועל המידע",
+        "text": "שמסרו הכול, וכל העסקאות נרשמו",
+        "ref": "סעיף 11"
+       },
+       {
+        "title": "ועל נושאים מתקנים אחרים",
+        "text": "תרמית, צדדים קשורים, עסק חי, טעויות",
+        "ref": "סעיף 13"
+       },
+       {
+        "title": "בודקים תאריך",
+        "text": "תאריך דוח המבקר, ולכל התקופות",
+        "ref": "סעיף 14"
+       },
+       {
+        "title": "ההצהרה לא אמינה או סותרת ראיות?",
+        "text": "מבררים ומעריכים מחדש",
+        "ref": "סעיפים 16–18"
+       },
+       {
+        "title": "לא נתנו הצהרה?",
+        "text": "דנים, מעריכים את היושרה, שוקלים את ההשפעה",
+        "ref": "סעיף 19"
+       },
+       {
+        "title": "אין הצהרה על הדוחות או על המידע",
+        "text": "נמנעים",
+        "ref": "סעיף 20",
+        "tone": "risk"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "הצהרה היא ראיה נחוצה, אבל לבדה אף פעם לא מספיקה (סעיף 4).",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "מדברים עם הדירקטוריון",
+    "note": "לאורך כל הביקורת, לא רק בסוף",
+    "items": [
+     {
+      "no": "260",
+      "title": "תקשורת עם הדירקטוריון",
+      "meta": "ציר זמן · מיקוד רמה 2",
+      "tags": [
+       "m2"
+      ],
+      "one": "עם מי, מה, איך, מתי.",
+      "steps": [
+       {
+        "title": "מחליטים עם מי מדברים",
+        "text": "אם זו ועדה, בודקים אם גם הדירקטוריון המלא צריך לדעת",
+        "ref": "סעיפים 11–13"
+       },
+       {
+        "title": "קובעים איך ומתי",
+        "ref": "סעיף 18"
+       },
+       {
+        "title": "בתחילה: האחריות שלנו",
+        "text": "והאחריות שלהם",
+        "ref": "סעיף 14"
+       },
+       {
+        "title": "בתכנון: היקף ועיתוי",
+        "text": "כולל הסיכונים המשמעותיים",
+        "ref": "סעיף 15"
+       },
+       {
+        "title": "במהלך ובסוף: ממצאים",
+        "text": "מדיניות, קשיים, עניינים משמעותיים",
+        "ref": "סעיף 16"
+       },
+       {
+        "title": "אי תלות",
+        "text": "בחברות רשומות ודומות, בכתב",
+        "ref": "סעיפים 17, 20"
+       },
+       {
+        "title": "בעל פה לא מתאים?",
+        "text": "כותבים",
+        "ref": "סעיף 19"
+       },
+       {
+        "title": "בודקים שהתקשורת עובדת לשני הכיוונים",
+        "ref": "סעיף 22"
+       }
+      ],
+      "always": [
+       {
+        "title": "בזמן",
+        "ref": "סעיף 21"
+       },
+       {
+        "title": "תיעוד",
+        "text": "גם מה שנאמר בעל פה",
+        "ref": "סעיף 23"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "תקשורת עם ועדה לא תמיד מחליפה את הדירקטוריון (סעיף 12).",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "265",
+      "title": "ליקויים בבקרה פנימית",
+      "meta": "ציר זמן · מיקוד רמה 2",
+      "tags": [
+       "m2"
+      ],
+      "one": "מוצאים, מדרגים, מדווחים.",
+      "steps": [
+       {
+        "title": "מצאנו ליקוי?",
+        "text": "לפי עבודת הביקורת שנעשתה",
+        "ref": "סעיף 7"
+       },
+       {
+        "title": "כמה הוא חמור?",
+        "text": "לבד וביחד: חולשה מהותית, ליקוי משמעותי או אחר",
+        "ref": "סעיף 8"
+       },
+       {
+        "title": "חולשה מהותית",
+        "text": "בכתב לדירקטוריון, ברגע שהתבררה",
+        "ref": "סעיף 9",
+        "tone": "risk"
+       },
+       {
+        "title": "ליקוי משמעותי",
+        "text": "בכתב לדירקטוריון, לפני אישור הדוחות",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "מדווחים גם להנהלה",
+        "text": "משמעותיים בכתב. אחרים שחשובים: בכתב או בעל פה",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "מה כותבים במכתב",
+        "text": "תיאור, השפעה, ושאין כאן חוות דעת על הבקרה",
+        "ref": "סעיף 11"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "מדווחים גם על ליקוי שכבר תוקן (סעיף 9).",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "כותבים את הדוח",
+    "note": "איזו חוות דעת, ומה מוסיפים לה",
+    "items": [
+     {
+      "no": "700",
+      "title": "גיבוש הדוח ונוסח אחיד",
+      "meta": "עץ החלטה · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "ראיות, טעויות, הצגה, ואז נוסח.",
+      "steps": [
+       {
+        "title": "יש מספיק ראיות, ואין טעות מהותית שנשארה",
+        "text": "ממשיכים להערכת הדוחות",
+        "ref": "סעיף 11"
+       },
+       {
+        "title": "הדוחות מוצגים נכון לפי הכללים",
+        "text": "נוסח אחיד",
+        "ref": "סעיפים 12–16",
+        "tone": "good"
+       },
+       {
+        "title": "יש טעות מהותית, או חסרות ראיות",
+        "text": "שינוי נוסח לפי 705",
+        "ref": "סעיף 17",
+        "tone": "risk"
+       },
+       {
+        "title": "ההצגה לא נאותה וההנהלה לא מתקנת",
+        "text": "שוקלים שינוי לפי 705",
+        "ref": "סעיף 18",
+        "tone": "risk"
+       }
+      ],
+      "always": [
+       {
+        "title": "סדר הדוח",
+        "text": "חוות דעת, בסיס, עסק חי, ענייני מפתח, חובות הדירקטוריון, חובות המבקר, חתימה",
+        "ref": "סעיפים 23–47"
+       },
+       {
+        "title": "תאריך הדוח",
+        "text": "לא לפני שיש ראיות והדוחות אושרו",
+        "ref": "סעיף 49"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "חוות הדעת מופיעה ראשונה בדוח, ומיד אחריה הבסיס.",
+        "tone": "risk"
+       }
+      ],
+      "heads": "tree"
+     },
+     {
+      "no": "705",
+      "title": "שינויים מהנוסח האחיד",
+      "meta": "עץ החלטה · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "טעות או חוסר ראיות? נרחב או לא?",
+      "steps": [
+       {
+        "title": "יש טעות: מהותית, לא נרחבת",
+        "text": "מסויגת",
+        "ref": "סעיף 7(א)",
+        "tone": "risk"
+       },
+       {
+        "title": "יש טעות: מהותית ונרחבת",
+        "text": "שלילית",
+        "ref": "סעיף 8",
+        "tone": "risk"
+       },
+       {
+        "title": "חסרות ראיות: מהותי, לא נרחב",
+        "text": "מסויגת",
+        "ref": "סעיף 7(ב)",
+        "tone": "risk"
+       },
+       {
+        "title": "חסרות ראיות: מהותי ונרחב",
+        "text": "הימנעות",
+        "ref": "סעיף 9",
+        "tone": "risk"
+       },
+       {
+        "title": "הרבה אי ודאויות, מצב נדיר",
+        "text": "הימנעות",
+        "ref": "סעיף 10",
+        "tone": "risk"
+       },
+       {
+        "title": "ההנהלה הגבילה אותנו",
+        "text": "מבקשים להסיר, פונים לדירקטוריון, מחפשים נוהל חלופי",
+        "ref": "סעיפים 11–12"
+       },
+       {
+        "title": "ההגבלה נשארה: מהותי, לא נרחב",
+        "text": "מסויגת",
+        "ref": "סעיף 13(א)",
+        "tone": "risk"
+       },
+       {
+        "title": "ההגבלה נשארה: מהותי ונרחב",
+        "text": "פורשים. אי אפשר לפרוש: הימנעות",
+        "ref": "סעיף 13(ב)",
+        "tone": "risk"
+       }
+      ],
+      "always": [
+       {
+        "title": "בפסקת הבסיס",
+        "text": "מסבירים מה הבעיה, ואם אפשר גם בכמה",
+        "ref": "סעיפים 20–27"
+       },
+       {
+        "title": "בהימנעות",
+        "text": "אין פסקת ענייני מפתח",
+        "ref": "סעיף 29"
+       },
+       {
+        "title": "מודיעים לדירקטוריון",
+        "text": "על הנוסח הצפוי",
+        "ref": "סעיף 30"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "טעות נרחבת היא שלילית. חוסר ראיות נרחב הוא הימנעות. לא להחליף ביניהן.",
+        "tone": "risk"
+       }
+      ],
+      "heads": "tree"
+     },
+     {
+      "no": "706",
+      "title": "הדגש עניין ועניין אחר",
+      "meta": "עץ החלטה · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "כתוב בדוחות: הדגש. לא כתוב: עניין אחר.",
+      "steps": [
+       {
+        "title": "כתוב נכון בדוחות, וחשוב מאוד להבנתם",
+        "text": "הדגש עניין",
+        "ref": "סעיף 8"
+       },
+       {
+        "title": "לא כתוב בדוחות, וחשוב להבנת הביקורת",
+        "text": "עניין אחר",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "העניין דורש שינוי נוסח",
+        "text": "לא 706. הולכים ל-705",
+        "ref": "סעיף 8(א)",
+        "tone": "risk"
+       },
+       {
+        "title": "העניין הוא עניין מפתח",
+        "text": "לא 706. הולכים ל-701",
+        "ref": "סעיף 8(ב)"
+       }
+      ],
+      "always": [
+       {
+        "title": "בהדגש עניין",
+        "text": "מפנים לביאור ומציינים שחוות הדעת לא השתנתה",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "מודיעים לדירקטוריון",
+        "ref": "סעיף 12"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "הדגש עניין לא מחליף גילוי שחסר. חסר גילוי: 705.",
+        "tone": "risk"
+       }
+      ],
+      "heads": "tree"
+     },
+     {
+      "no": "701",
+      "title": "ענייני מפתח בביקורת",
+      "meta": "ציר זמן · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "מכל מה שדיברנו, למה שדרש תשומת לב, למשמעותי ביותר.",
+      "steps": [
+       {
+        "title": "בודקים אם התקן חל",
+        "text": "חברות רשומות, גופים של 910, ומי שבחר",
+        "ref": "סעיף 5"
+       },
+       {
+        "title": "מתחילים במה שדיברנו עם הדירקטוריון",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "מסננים: מה דרש תשומת לב משמעותית",
+        "text": "סיכונים, שיקול דעת, אירועים גדולים",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "מסננים שוב: מה היה המשמעותי ביותר",
+        "text": "אלה ענייני המפתח",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "מתארים כל עניין בדוח",
+        "text": "למה נבחר, איך טופל, והפניה לגילוי",
+        "ref": "סעיפים 11, 13"
+       },
+       {
+        "title": "יש עניין שדורש הסתייגות או ספק עסק חי?",
+        "text": "הוא בפסקה שלו, וכאן רק מפנים",
+        "ref": "סעיפים 12, 15"
+       },
+       {
+        "title": "אין ענייני מפתח?",
+        "text": "כותבים את זה",
+        "ref": "סעיף 16"
+       },
+       {
+        "title": "מודיעים לדירקטוריון ומתעדים",
+        "ref": "סעיפים 17–18"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "ענייני מפתח לא מחליפים הסתייגות. בהימנעות אין פסקה כזאת בכלל ([[12-1]]).",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "710",
+      "title": "מידע השוואתי",
+      "meta": "עץ החלטה · מיקוד רמה 3",
+      "tags": [
+       "m3"
+      ],
+      "one": "מקבילים: רק השנה. השוואתיים: כל תקופה.",
+      "steps": [
+       {
+        "title": "מספרים מקבילים, המצב הרגיל",
+        "text": "לא מזכירים אותם בחוות הדעת",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "בשנה קודמת היה שינוי נוסח, והעניין לא נפתר",
+        "text": "משנים את הנוסח גם השנה",
+        "ref": "סעיף 11",
+        "tone": "risk"
+       },
+       {
+        "title": "נמצאה טעות בשנה קודמת ולא תוקנה",
+        "text": "מסויגת או שלילית",
+        "ref": "סעיף 12",
+        "tone": "risk"
+       },
+       {
+        "title": "מבקר קודם ביקר את השנה הקודמת",
+        "text": "מציינים בפסקת עניין אחר",
+        "ref": "סעיף 13"
+       },
+       {
+        "title": "השנה הקודמת לא בוקרה",
+        "text": "מציינים בפסקת עניין אחר",
+        "ref": "סעיפים 14, 19"
+       },
+       {
+        "title": "דוחות השוואתיים",
+        "text": "חוות דעת לכל תקופה",
+        "ref": "סעיף 15"
+       }
+      ],
+      "always": [
+       {
+        "title": "בודקים תמיד",
+        "text": "שהמספרים מתאימים לשנה הקודמת ושהמדיניות עקיבה",
+        "ref": "סעיף 7"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "גם אם השנה הקודמת לא בוקרה, חייבים לבדוק את יתרות הפתיחה.",
+        "tone": "risk"
+       }
+      ],
+      "heads": "tree"
+     },
+     {
+      "no": "720",
+      "title": "מידע אחר לצד הדוחות",
+      "meta": "ציר זמן · מיקוד רמה 2",
+      "tags": [
+       "m2"
+      ],
+      "one": "קוראים, מוצאים פער, מחליטים מה לתקן.",
+      "steps": [
+       {
+        "title": "משיגים את המידע האחר בזמן",
+        "text": "למשל דוח הדירקטוריון, לפני תאריך הדוח",
+        "ref": "סעיף 6"
+       },
+       {
+        "title": "קוראים אותו",
+        "text": "רק כדי למצוא אי התאמה מהותית",
+        "ref": "סעיף 5"
+       },
+       {
+        "title": "יש אי התאמה? מה טעון תיקון?",
+        "text": "הדוחות או המידע האחר",
+        "ref": "סעיף 7"
+       },
+       {
+        "title": "הדוחות שגויים ומסרבים לתקן",
+        "text": "מסויגת או שלילית",
+        "ref": "סעיף 8",
+        "tone": "risk"
+       },
+       {
+        "title": "המידע האחר שגוי ומסרבים לתקן",
+        "text": "מודיעים בכתב ליו\"ר",
+        "ref": "סעיף 9",
+        "tone": "risk"
+       },
+       {
+        "title": "עדיין לא תיקנו?",
+        "text": "ייעוץ משפטי. לא כותבים על זה בדוח שלנו",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "יש טעות בעובדה, בלי קשר לדוחות",
+        "text": "דנים, ממליצים לפנות לייעוץ, ואז כמו קודם",
+        "ref": "סעיפים 11–15"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "המבקר לא אחראי שהמידע האחר נכון (סעיף 2). הוא רק קורא.",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "עבודות מיוחדות",
+    "note": "לא ביקורת רגילה של דוחות שנתיים",
+    "items": [
+     {
+      "no": "690",
+      "title": "ביקורת משותפת",
+      "meta": "ציר זמן · לא במיקוד",
+      "tags": [
+       "m0"
+      ],
+      "one": "מתכננים יחד, עובדים בנפרד, סוקרים, חותמים יחד.",
+      "steps": [
+       {
+        "title": "כל אחד אחראי במלואו",
+        "text": "כאילו הוא המבקר היחיד",
+        "ref": "סעיף 4"
+       },
+       {
+        "title": "מי שחדש עושה נוהלי קבלה",
+        "text": "לקוח, הכרת הגוף, יתרות פתיחה",
+        "ref": "סעיף 5"
+       },
+       {
+        "title": "מתכננים יחד",
+        "text": "ומחלקים מי עושה מה",
+        "ref": "סעיף 7"
+       },
+       {
+        "title": "כל אחד עושה חלק נאות",
+        "ref": "סעיף 6"
+       },
+       {
+        "title": "כל אחד סוקר את עבודת השני",
+        "ref": "סעיף 8"
+       },
+       {
+        "title": "עלתה סוגיה מהותית?",
+        "text": "מעדכנים ומחליטים יחד",
+        "ref": "סעיף 9"
+       },
+       {
+        "title": "נפגשים יחד עם ההנהלה והדירקטוריון",
+        "ref": "סעיף 10"
+       },
+       {
+        "title": "מקבלים הצהרות שמופנות לשניהם",
+        "ref": "סעיף 14"
+       },
+       {
+        "title": "מוציאים דוח אחד משותף",
+        "ref": "סעיף 13"
+       }
+      ],
+      "always": [
+       {
+        "title": "תיעוד",
+        "text": "החלוקה, הסקירה ההדדית והמחלוקות",
+        "ref": "סעיף 15"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "לא עשית חלק נאות? אסור לך לחתום, גם אם סקרת הכול (סעיף 6).",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "910",
+      "title": "ביקורת בקרה פנימית",
+      "meta": "ציר זמן · מיקוד רמה 2",
+      "tags": [
+       "m2"
+      ],
+      "one": "משולב עם הדוחות. חולשה מהותית אחת מספיקה.",
+      "steps": [
+       {
+        "title": "בודקים אם התקן חל",
+        "text": "גופים שהתקן מונה, כמו בנקים וחברות ממשלתיות",
+        "ref": "סעיף 6"
+       },
+       {
+        "title": "מתכננים ביקורת משולבת",
+        "text": "עם ביקורת הדוחות, לפי התקן האמריקאי שאומץ",
+        "ref": "סעיפים 5, 10"
+       },
+       {
+        "title": "בודקים שהבקרה אפקטיבית",
+        "text": "לסוף שנת הדיווח",
+        "ref": "סעיף 2"
+       },
+       {
+        "title": "יש מבקר אחר בקבוצה?",
+        "text": "לפי 600, בהתאמות",
+        "ref": "סעיף 12"
+       },
+       {
+        "title": "בודקים אירועים עד הדוח",
+        "ref": "סעיף 16"
+       },
+       {
+        "title": "מקבלים הצהרות בכתב",
+        "ref": "סעיף 14"
+       },
+       {
+        "title": "אין חולשה מהותית",
+        "text": "חוות דעת לא מסויגת",
+        "ref": "סעיף 11",
+        "tone": "good"
+       },
+       {
+        "title": "יש חולשה מהותית",
+        "text": "משנים את חוות הדעת על הבקרה",
+        "ref": "סעיף 13",
+        "tone": "risk"
+       },
+       {
+        "title": "מוסיפים פסקת קישור",
+        "text": "כל דוח מפנה לדוח השני",
+        "ref": "סעיף 24"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "אפשר לתת חוות דעת נקייה על הדוחות, ושלילית על הבקרה.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "911",
+      "title": "ביקורת רכיבי בקרה",
+      "meta": "ציר זמן · מיקוד רמה 2",
+      "tags": [
+       "m2"
+      ],
+      "one": "מזהים רכיבים, בודקים אותם, דוח נפרד.",
+      "steps": [
+       {
+        "title": "בודקים אם התקן חל",
+        "text": "תאגידים מדווחים שלא נכנסים ל-910",
+        "ref": "סעיפים 4, 9"
+       },
+       {
+        "title": "מזהים את הרכיבים",
+        "text": "בקרות ברמת הארגון, סגירת הדוחות, מערכות מידע, תהליכים מהותיים מאוד",
+        "ref": "סעיפים 10–11"
+       },
+       {
+        "title": "יש חברה שנרכשה השנה?",
+        "text": "לפעמים אפשר להוציא אותה מהבדיקה",
+        "ref": "סעיף 11א"
+       },
+       {
+        "title": "מבצעים לפי 910, רק על הרכיבים",
+        "ref": "סעיפים 13–17"
+       },
+       {
+        "title": "חולשה מחוץ לרכיבים?",
+        "text": "מתייחסים גם אליה",
+        "ref": "סעיף 18"
+       },
+       {
+        "title": "נותנים דוח מיוחד נפרד",
+        "ref": "סעיפים 19–20"
+       },
+       {
+        "title": "יש חולשה מהותית",
+        "text": "משנים את הדוח",
+        "ref": "סעיף 22",
+        "tone": "risk"
+       },
+       {
+        "title": "הוגבלנו",
+        "text": "הימנעות",
+        "ref": "סעיף 22א",
+        "tone": "risk"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "910 בודק את כל הבקרה. 911 בודק רק רכיבים.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "2410",
+      "title": "סקירת דוחות ביניים",
+      "meta": "ציר זמן · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "שואלים, משווים, מסיקים בלשון שלילה.",
+      "steps": [
+       {
+        "title": "מסכימים על תנאים",
+        "text": "מכתב התקשרות",
+        "ref": "סעיפים 10–11"
+       },
+       {
+        "title": "מעדכנים את ההבנה של הגוף והבקרה",
+        "ref": "סעיפים 12–18"
+       },
+       {
+        "title": "שואלים ומשווים",
+        "text": "בירורים ונהלים אנליטיים. בדרך כלל בלי אישורים ובלי יועצים משפטיים",
+        "ref": "סעיפים 19–24"
+       },
+       {
+        "title": "מתאימים לספרים",
+        "ref": "סעיף 25"
+       },
+       {
+        "title": "שואלים על אירועים ועל עסק חי",
+        "ref": "סעיפים 26–28"
+       },
+       {
+        "title": "משהו נראה שגוי?",
+        "text": "עוד בירורים ונהלים",
+        "ref": "סעיף 29"
+       },
+       {
+        "title": "מעריכים טעויות",
+        "text": "לבד וביחד",
+        "ref": "סעיפים 30–33"
+       },
+       {
+        "title": "מקבלים הצהרות בכתב",
+        "ref": "סעיפים 34–35"
+       },
+       {
+        "title": "קוראים מידע אחר",
+        "ref": "סעיפים 36–37"
+       },
+       {
+        "title": "צריך תיקון?",
+        "text": "הנהלה, אחר כך דירקטוריון, ואם לא הגיבו שוקלים את הדוח ופרישה",
+        "ref": "סעיפים 38–40"
+       },
+       {
+        "title": "הכול תקין",
+        "text": "״לא בא לתשומת ליבנו״",
+        "ref": "סעיף 43",
+        "tone": "good"
+       },
+       {
+        "title": "יש סטייה מהותית",
+        "text": "מסויגת. אם נרחבת: שלילית",
+        "ref": "סעיפים 45–47",
+        "tone": "risk"
+       },
+       {
+        "title": "הוגבלנו",
+        "text": "לא משלימים סקירה, ומודיעים בכתב",
+        "ref": "סעיפים 48–54",
+        "tone": "risk"
+       }
+      ],
+      "always": [
+       {
+        "title": "ספק עסק חי",
+        "text": "יש גילוי: פסקת הדגש. אין גילוי: מסויגת או שלילית",
+        "ref": "סעיפים 55–59"
+       },
+       {
+        "title": "תיעוד",
+        "ref": "סעיף 64"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "סקירה נותנת פחות ביטחון מביקורת, ולכן לא כותבים ״משקפים באופן נאות״.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "3000",
+      "title": "דוחות מיוחדים",
+      "meta": "ציר זמן · מיקוד רמה 1",
+      "tags": [
+       "m1"
+      ],
+      "one": "הלקוח מדווח, המבקר מחווה דעה.",
+      "steps": [
+       {
+        "title": "בודקים שזה בתחום המקצועי שלנו",
+        "ref": "סעיף 8"
+       },
+       {
+        "title": "הלקוח עורך את הדוח וחותם",
+        "text": "הוא אחראי לנכונות",
+        "ref": "סעיף 6"
+       },
+       {
+        "title": "המבקר בודק את הנאותות",
+        "ref": "סעיף 7"
+       },
+       {
+        "title": "כותבים ברור",
+        "text": "מה נבדק, באיזה היקף, ומה חוות הדעת",
+        "ref": "סעיפים 9–10"
+       },
+       {
+        "title": "רק השווינו לרשומה?",
+        "text": "אפשר לכתוב ״אישור״",
+        "ref": "סעיף 11"
+       },
+       {
+        "title": "הרשות דורשת נוסח שלא מתאים?",
+        "text": "מתקנים אותו, או מצרפים נוסח משלנו",
+        "ref": "סעיף 13",
+        "tone": "risk"
+       },
+       {
+        "title": "מוסרים ללקוח",
+        "ref": "סעיף 15"
+       }
+      ],
+      "always": [
+       {
+        "title": "שתי הצהרות נפרדות",
+        "text": "לא כותבים את הדיווח של הלקוח במקומו",
+        "ref": "סעיף 14"
+       }
+      ],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "הלקוח אחראי לנכונות, המבקר לנאותות. לא מתחלפים.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "920",
+      "title": "הסכמה להכללת דוח בתשקיף",
+      "meta": "ציר זמן · מיקוד רמה 3",
+      "tags": [
+       "m3"
+      ],
+      "one": "מכתב נפרד, נהלים, תיקונים, הסכמה.",
+      "steps": [
+       {
+        "title": "מכתב התקשרות נפרד להסכמה",
+        "text": "נחתם לפני שמתחילים",
+        "ref": "סעיפים 12–14"
+       },
+       {
+        "title": "מקבלים מצגים",
+        "text": "דוח אירועים חתום, מסמך ההצעה, הצהרות בכתב",
+        "ref": "סעיף 15(ב)"
+       },
+       {
+        "title": "מבצעים נהלים על התקופה מאז הדוח",
+        "text": "בירורים, פרוטוקולים, דיווחים מיידיים, יועצים משפטיים",
+        "ref": "סעיף 15"
+       },
+       {
+        "title": "מבקר קודם",
+        "text": "גם הוא נותן הסכמה, ומקבל מכתב מהנוכחי",
+        "ref": "סעיף 16"
+       },
+       {
+        "title": "התגלתה טעות בדוחות",
+        "text": "פועלים לפי 560. לא תיקנו: אין הסכמה",
+        "ref": "סעיף 17",
+        "tone": "risk"
+       },
+       {
+        "title": "דוח האירועים חסר",
+        "text": "מודיעים בכתב. לא תיקנו: אין הסכמה",
+        "ref": "סעיף 18",
+        "tone": "risk"
+       },
+       {
+        "title": "יש אי התאמה למידע אחר",
+        "text": "מתקנים, ואם לא: אין הסכמה",
+        "ref": "סעיפים 19–20",
+        "tone": "risk"
+       },
+       {
+        "title": "לא יכולים לתת?",
+        "text": "מודיעים בכתב לדירקטוריון ולהנהלה",
+        "ref": "סעיף 22"
+       },
+       {
+        "title": "נותנים מכתב הסכמה",
+        "text": "מסמך נפרד, לתשקיף ספציפי ולדוח שכבר נחתם",
+        "ref": "סעיפים 23–24",
+        "tone": "good"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "הסכמה אינה ביקורת חדשה ואינה חתימה מחדש על הדוח (סעיף 11).",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "4405",
+      "title": "נהלים מוסכמים ביועץ השקעות",
+      "meta": "ציר זמן · לא במיקוד",
+      "tags": [
+       "m0"
+      ],
+      "one": "משווים רשימות ומדווחים מה נמצא.",
+      "steps": [
+       {
+        "title": "מקבלים מהיועץ רשימות",
+        "text": "תאגידים מוסדיים ולקוחות",
+        "ref": "נוסח הדוח"
+       },
+       {
+        "title": "מקבלים מצגים ישירות מהתאגידים",
+        "ref": "נוסח הדוח"
+       },
+       {
+        "title": "משווים בין הרשימות",
+        "ref": "נוסח הדוח"
+       },
+       {
+        "title": "משווים את שווי הנכסים",
+        "ref": "נוסח הדוח"
+       },
+       {
+        "title": "מדווחים ממצאים",
+        "text": "בלי ביקורת, בלי סקירה ובלי חוות דעת",
+        "ref": "סעיף 2"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "בנהלים מוסכמים המבקר מדווח ממצאים. המסקנה היא של הקורא.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "no": "4410",
+      "title": "קשר לדוחות לא מבוקרים",
+      "meta": "ציר זמן · לא במיקוד",
+      "tags": [
+       "m0"
+      ],
+      "one": "מבהירים שלא ביקרנו.",
+      "steps": [
+       {
+        "title": "בודקים אם נוצר קשר",
+        "text": "השם שלנו מופיע ליד הדוחות, או שעזרנו להכין אותם",
+        "ref": "סעיף 6"
+       },
+       {
+        "title": "מבהירים מה עשינו",
+        "text": "ושאין חוות דעת",
+        "ref": "סעיף 7"
+       },
+       {
+        "title": "מסמנים ״בלתי מבוקר״ בכל דף",
+        "ref": "סעיף 7"
+       },
+       {
+        "title": "הדוחות מטעים?",
+        "text": "דורשים תיקון",
+        "ref": "סעיף 8"
+       },
+       {
+        "title": "סירבו לתקן",
+        "text": "דורשים שלא ישתמשו בדוח, ונמנעים מכל קשר אליו",
+        "ref": "סעיף 8",
+        "tone": "risk"
+       }
+      ],
+      "always": [],
+      "notes": [
+       {
+        "label": "מלכודת:",
+        "text": "גם בלי ביקורת, אסור להיות קשור לדוחות שידוע לנו שהם מטעים.",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "opinion": {
+  "cols": [
+   {
+    "label": "הבעיה"
+   },
+   {
+    "label": "מהותי, לא נרחב"
+   },
+   {
+    "label": "מהותי ונרחב"
+   }
+  ],
+  "rows": [
+   {
+    "cells": [
+     "יש טעות בדוחות",
+     "מסויגת",
+     {
+      "v": "שלילית",
+      "tone": "risk"
+     }
+    ]
+   },
+   {
+    "cells": [
+     "אין מספיק ראיות",
+     "מסויגת",
+     {
+      "v": "הימנעות",
+      "tone": "risk"
+     }
+    ]
+   }
+  ],
+  "note": "תקן [[705]], סעיפים [[7–9]]. לא מהותי: נוסח אחיד."
+ },
+ "concern": {
+  "cols": [
+   {
+    "label": "המצב"
+   },
+   {
+    "label": "הדוח"
+   },
+   {
+    "label": "סעיף"
+   }
+  ],
+  "rows": [
+   {
+    "cells": [
+     "אין ספק",
+     {
+      "v": "נוסח אחיד",
+      "tone": "good"
+     },
+     "[[15]]"
+    ]
+   },
+   {
+    "cells": [
+     "יש ספק, יש גילוי נאות",
+     {
+      "v": "נוסח אחיד ופסקה על ספקות",
+      "tone": "good"
+     },
+     "[[18]]"
+    ]
+   },
+   {
+    "cells": [
+     "יש ספק, אין גילוי נאות",
+     {
+      "v": "מסויגת או שלילית",
+      "tone": "risk"
+     },
+     "[[17]]"
+    ]
+   },
+   {
+    "cells": [
+     "לא ימשיך, הדוחות על בסיס חיסול",
+     "פסקת תשומת לב",
+     "[[19.1]]"
+    ]
+   },
+   {
+    "cells": [
+     "לא ימשיך, הדוחות כאילו עסק חי",
+     {
+      "v": "מסויגת או שלילית",
+      "tone": "risk"
+     },
+     "[[19.2]]"
+    ]
+   }
+  ],
+  "note": "תקן [[570]]."
+ },
+ "para": {
+  "cols": [
+   {
+    "label": "מה רוצים לומר"
+   },
+   {
+    "label": "איפה בדוח"
+   },
+   {
+    "label": "תקן"
+   }
+  ],
+  "rows": [
+   {
+    "cells": [
+     "כתוב בדוחות וחשוב מאוד להבנתם",
+     "הדגש עניין",
+     "[[706]]"
+    ]
+   },
+   {
+    "cells": [
+     "לא כתוב ולא נדרש, וחשוב להבנת הביקורת",
+     "עניין אחר",
+     "[[706]]"
+    ]
+   },
+   {
+    "cells": [
+     "העניינים המשמעותיים ביותר בביקורת",
+     "ענייני מפתח",
+     "[[701]]"
+    ]
+   },
+   {
+    "cells": [
+     "ספק משמעותי לגבי עסק חי, עם גילוי",
+     "פסקה על ספקות",
+     "[[570]]"
+    ]
+   },
+   {
+    "cells": [
+     "חסר גילוי שנדרש",
+     {
+      "v": "שינוי חוות הדעת",
+      "tone": "risk"
+     },
+     "[[705]]"
+    ]
+   }
+  ]
+ },
+ "mix": [
+  {
+   "title": "בקרה פנימית: [[315]] או [[330]]?",
+   "meta": "קיימת, או גם עובדת",
+   "value": "",
+   "per": "",
+   "facts": [
+    [
+     "315",
+     "תוכננה ויושמה"
+    ],
+    [
+     "330",
+     "עבדה כל התקופה"
+    ]
+   ],
+   "text": "ב-315 בודקים תמיד. ב-330 רק אם רוצים להסתמך על הבקרה, או כשנהלים מבססים לבדם לא מספיקים (סעיף 22)."
+  },
+  {
+   "title": "סיכון משמעותי או רמת הסיכון?",
+   "meta": "שתי שאלות נפרדות",
+   "value": "",
+   "per": "",
+   "facts": [
+    [
+     "משמעותי",
+     "כמה הוא חמור"
+    ],
+    [
+     "רמה",
+     "איפה הוא: דוחות או מצג"
+    ]
+   ],
+   "text": "סמנכ\"ל כספים לא אמין הוא סיכון ברמת הדוחות. מלאי ישן הוא סיכון ברמת המצג. כל אחד מהם יכול להיות גם משמעותי."
+  },
+  {
+   "title": "[[330]]: סעיף [[49]] או סעיף [[51]]?",
+   "meta": "על מי חל הנוהל",
+   "value": "",
+   "per": "",
+   "facts": [
+    [
+     "סעיף 49",
+     "כל סעיף מהותי, תמיד"
+    ],
+    [
+     "סעיף 51",
+     "רק סיכון משמעותי"
+    ]
+   ],
+   "text": "49 מבטיח שלא נדלג על סעיף מהותי. 51 דורש נוהל ששעון בדיוק על הסיכון."
+  },
+  {
+   "title": "[[450]]: לדווח מיד או במרוכז?",
+   "meta": "סעיף [[12]]",
+   "value": "",
+   "per": "",
+   "facts": [
+    [
+     "טעות מהותית",
+     "בכתב, מיד"
+    ],
+    [
+     "כל הטעויות",
+     "במרוכז, בזמן מתאים"
+    ]
+   ],
+   "text": "לא מחכים לסוף עם טעות מהותית. שאר הטעויות, שתוקנו ושלא תוקנו, מגיעות ברשימה."
+  },
+  {
+   "title": "תכנון כולל או תוכנית ביקורת?",
+   "meta": "תקן [[300]]",
+   "value": "",
+   "per": "",
+   "facts": [
+    [
+     "תכנון כולל, 9",
+     "התמונה הגדולה"
+    ],
+    [
+     "תוכנית, 11",
+     "רשימת הנהלים"
+    ]
+   ],
+   "text": "קודם מחליטים על הגישה, ואז כותבים את הנהלים."
+  },
+  {
+   "title": "נאותות או מידה מספקת?",
+   "meta": "תקן [[500]], סעיף [[7]]",
+   "value": "",
+   "per": "",
+   "facts": [
+    [
+     "נאותות",
+     "איכות"
+    ],
+    [
+     "מידה מספקת",
+     "כמות"
+    ]
+   ],
+   "text": "עוד מאותה ראיה חלשה לא הופך אותה לטובה."
+  },
+  {
+   "title": "חולשה מהותית או ליקוי משמעותי?",
+   "meta": "תקן [[265]], סעיף [[9]]",
+   "value": "",
+   "per": "",
+   "facts": [
+    [
+     "חולשה מהותית",
+     "בכתב, ברגע שהתבררה"
+    ],
+    [
+     "ליקוי משמעותי",
+     "בכתב, לפני אישור הדוחות"
+    ]
+   ],
+   "text": "בחולשה מהותית יש אפשרות סבירה שטעות מהותית לא תיתפס בזמן. ליקוי משמעותי פחות חמור מזה."
+  },
+  {
+   "title": "שלילית או הימנעות?",
+   "meta": "תקן [[705]], סעיפים [[8]] ו-[[9]]",
+   "value": "",
+   "per": "",
+   "facts": [
+    [
+     "שלילית",
+     "יודעים שהדוחות שגויים"
+    ],
+    [
+     "הימנעות",
+     "לא הצלחנו לדעת"
+    ]
+   ],
+   "text": "בשני המקרים העניין מהותי ונרחב. ההבדל הוא אם יש לנו ראיות."
+  },
+  {
+   "title": "הדגש עניין או עניין אחר?",
+   "meta": "תקן [[706]]",
+   "value": "",
+   "per": "",
+   "facts": [
+    [
+     "הדגש עניין",
+     "כתוב בדוחות"
+    ],
+    [
+     "עניין אחר",
+     "לא כתוב, ולא נדרש"
+    ]
+   ],
+   "text": "שניהם לא משנים את חוות הדעת. אם חסר בדוחות גילוי שנדרש, זה כבר 705."
+  },
+  {
+   "title": "לפני תאריך הדוח או אחריו?",
+   "meta": "תקן [[560]]",
+   "value": "",
+   "per": "",
+   "facts": [
+    [
+     "עד תאריך הדוח",
+     "מחפשים אירועים"
+    ],
+    [
+     "אחרי תאריך הדוח",
+     "רק מגיבים"
+    ]
+   ],
+   "text": "אחרי תאריך הדוח אין חובת חיפוש. אם נודע משהו, חייבים לטפל."
+  },
+  {
+   "title": "ביקורת או סקירה?",
+   "meta": "דוח שנתי מול דוח ביניים",
+   "value": "",
+   "per": "",
+   "facts": [
+    [
+     "ביקורת",
+     "משקפים באופן נאות"
+    ],
+    [
+     "סקירה, 2410",
+     "לא בא לתשומת ליבנו"
+    ]
+   ],
+   "text": "בסקירה עושים בעיקר בירורים והשוואות, ולכן הביטחון נמוך יותר."
+  },
+  {
+   "title": "[[910]] או [[911]]?",
+   "meta": "שניהם על הבקרה הפנימית",
+   "value": "",
+   "per": "",
+   "facts": [
+    [
+     "910",
+     "כל הבקרה על הדיווח"
+    ],
+    [
+     "911",
+     "רק רכיבים שנבחרו"
+    ]
+   ],
+   "text": "911 חל על תאגידים מדווחים שלא נכנסים ל-910."
+  }
+ ]
+}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="site-menu.js" defer></script>
+</body>
+</html>
