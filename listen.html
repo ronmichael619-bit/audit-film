@@ -275,8 +275,11 @@
   }
   addEventListener('hashchange', () => route(false));
   route(true); icon();
+  /* לחלון התמלול, transcript.js */
+  window.podcastPlayer = { audio, now, seek, start, icons: [PLAY, PAUSE], get cur() { return cur; }, get voice() { return st.voice; } };
 }
 </script>
+<script src="transcript.js" data-kind="chapter"></script>
 <script src="site-menu.js" defer></script>
 </body>
 </html>
