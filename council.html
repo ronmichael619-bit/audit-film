@@ -56,7 +56,7 @@ hit=IX.filter(r=>w.every(x=>r.b.includes(x))).map(r=>[r,w.reduce((n,x)=>n+(r.a==
 $('sc').textContent=hit.length?hit.length+' תוצאות'+(hit.length>60?', מוצגות 60 הראשונות':''):'אין תוצאות. נסה מילה אחרת.';
 sr.innerHTML=hit.slice(0,60).map((r,i)=>{const p=w.map(x=>nz(r[4]).indexOf(x)).filter(x=>x>=0),at=p.length?Math.max(0,r[4].lastIndexOf(' ',Math.max(0,Math.min(...p)-50))):0;return `<li><button data-i="${i}" style="--k:${KC[r[0]]}"><em>${NM[r[0]]}${r[2]!==NM[r[0]]?' · '+E(r[2]):''}</em><strong>${hl(r[3],w)}</strong><span>${at?'… ':''}${hl(r[4].slice(at,at+170).trim(),w)}${r[4].length>at+170?' …':''}</span></button></li>`}).join('');sr.scrollTop=0};
 $('so').onclick=()=>{$('sd').showModal();find();$('si').select()};$('sx').onclick=()=>$('sd').close();$('si').oninput=find;$('sd').onclick=e=>{if(e.target===$('sd'))$('sd').close()};
-$('si').onkeydown=e=>{if(e.key==='Enter'){const b=$('sr').querySelector('button');if(b)b.click()}};
+$('si').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=$('sr').querySelector('button');if(b)b.click()}};
 $('sr').onclick=e=>{const b=e.target.closest('button');if(b){const r=hit[+b.dataset.i];$('sd').close();jump(r[0],r[1])}};
 let s=location.hash.slice(1);if(!T.includes(s)){try{s=localStorage.getItem('bikoret-tab')}catch(e){}}go(T.includes(s)?s:'guide');
 (async()=>{let d=null;try{d=window.claude&&await window.claude.use('db')}catch(e){}if(!d)return;
