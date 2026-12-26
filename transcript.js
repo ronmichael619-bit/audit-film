@@ -1,5 +1,5 @@
 /* חלון התמלול של עמודי הפודקאסט (listen.html, extra.html).
-   הטקסט והזמן המדויק של כל משפט, בכל אחד משני הקולות, נמצאים בתיקייה transcript.
+   הטקסט והזמן המדויק של כל משפט נמצאים בתיקייה transcript.
    העמוד חושף את הנגן ב-window.podcastPlayer. */
 (function () {
   const P = window.podcastPlayer, page = document.querySelector('main.page'), me = document.currentScript;
@@ -80,7 +80,7 @@
   function setFollow(v) { follow = v; back.hidden = v; if (v) toCurrent(); }
 
   function sentence(e, s) {
-    e.classList.add('tr-s'); e.dataset.i = list.length; list.push({ e, t: [s[1], s[2]] }); return e;
+    e.classList.add('tr-s'); e.dataset.i = list.length; list.push({ e, t: s[1] }); return e;
   }
   async function draw(c) {
     const my = ++token; ch = c.n; cur = -1; list = []; follow = true; back.hidden = true;
@@ -102,8 +102,8 @@
   function update(jump) {
     const c = P.cur; if (!c) return;
     if (c.n !== ch) { draw(c); return; }
-    const v = P.voice === 'ron' ? 1 : 0, t = P.now() + .05; let i = list.length - 1;
-    while (i > 0 && list[i].t[v] > t) i--;
+    const t = P.now() + .05; let i = list.length - 1;
+    while (i > 0 && list[i].t > t) i--;
     if (i === cur || i < 0) return;
     if (list[cur]) { list[cur].e.classList.remove('on'); list[cur].e.removeAttribute('aria-current'); }
     cur = i; const e = list[i].e; e.classList.add('on'); e.setAttribute('aria-current', 'true'); live.textContent = e.textContent;
@@ -113,14 +113,14 @@
   /* לחיצה על משפט קופצת אליו. סימון טקסט להעתקה לא נחשב לחיצה */
   body.addEventListener('click', e => {
     const s = e.target.closest('.tr-s'); if (!s || !getSelection().isCollapsed) return;
-    P.seek(list[s.dataset.i].t[P.voice === 'ron' ? 1 : 0]); P.start(); follow = true; back.hidden = true; update();
+    P.seek(list[s.dataset.i].t); P.start(); follow = true; back.hidden = true; update();
   });
   const away = () => { if (follow && list.length) setFollow(false); };
   body.addEventListener('wheel', away, { passive: true }); body.addEventListener('touchmove', away, { passive: true });
   body.addEventListener('pointerdown', e => { if (e.target === body && e.offsetX < 0 || e.target === body && e.offsetX > body.clientWidth) away(); });
   body.addEventListener('keydown', e => {
     const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
-    if (d && !e.shiftKey && list[cur + d]) { e.preventDefault(); P.seek(list[cur + d].t[P.voice === 'ron' ? 1 : 0]); setFollow(true); update(); }
+    if (d && !e.shiftKey && list[cur + d]) { e.preventDefault(); P.seek(list[cur + d].t); setFollow(true); update(); }
     else if (['PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) away();
   });
   back.addEventListener('click', () => setFollow(true));
