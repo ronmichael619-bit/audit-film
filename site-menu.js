@@ -15,6 +15,7 @@
     folder: '<path d="M4 18V6.5a1 1 0 0 1 1-1h4.5l2 2.5H19a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>',
     chat: '<path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4.5 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8.5 9h7M8.5 12.2h4.5"/>',
     axis: '<path d="M18 3v18M12.5 6.5H4M12.5 12H6.5M12.5 17.5H4"/><path d="M18 6.5v.01M18 12v.01M18 17.5v.01" stroke-width="5"/>',
+    steps: '<path d="M11 6h9M11 12h9M11 18h9"/><path d="M4 6l1.3 1.3L8 4.7M4 12l1.3 1.3L8 10.7M4 18l1.3 1.3L8 16.7"/>',
     exam: '<path d="M8 4h8M7 5H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1"/><path d="M8.5 13l2.4 2.4 4.6-5"/>'
   };
 
@@ -24,6 +25,7 @@
     { href: 'index.html', icon: 'home', color: '#141B2D', label: 'דף הבית' },
     { title: 'מבט על' },
     { href: 'timeline.html', icon: 'axis', color: '#141B2D', label: 'ציר הזמן של הביקורת', note: '44 תקנים, לפי סדר הביקורת' },
+    { href: 'procedures.html', icon: 'steps', color: '#141B2D', label: 'נהלים מבססים לכל סעיף', note: '28 סעיפים, מה עושים בפועל' },
     { title: 'לומדים' },
     { href: 'listen.html', icon: 'ear', color: '#9D174D', label: 'פודקאסט - כל התקנים', note: 'הפרקים להאזנה, גם במסך כבוי' },
     { href: 'extra.html', icon: 'ear', color: '#0369A1', label: 'פודקאסט - תקנים שלא איתנו במבחן', note: '1 עד 11: לא בספר המבחן. 12 עד 17: לא בסרטים' },

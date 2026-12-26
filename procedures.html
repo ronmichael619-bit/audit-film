@@ -1,0 +1,4591 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he" mode="ios" data-look="prism">
+<head>
+<meta charset="utf-8">
+<title>נהלים מבססים לכל סעיף · סרט הביקורת</title>
+<link data-ron-fonts rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300..700&family=Sora:wght@200..600&display=swap">
+<meta name="ron-ui" content="0.5.0">
+<meta name="description" content="נהלים מבססים ל-28 סעיפים: מה עושים בפועל, לאיזה מצג, ובאיזה תקן וסעיף זה כתוב">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="נהלים מבססים">
+<link rel="apple-touch-icon" href="study-icon.png">
+<link rel="icon" href="study-icon.png">
+<!-- Ionic: the iOS shell (header, large title, tab bar, toasts). Pinned version. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@9.0.14/css/ionic.bundle.css">
+<script>window.Ionic = { config: { mode: 'ios' } };</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@9.0.14/dist/ionic/ionic.esm.js"></script>
+<!-- ron-ui: run `python3 ron-ui/ronui.py <this file>` to put the current version here. -->
+<style data-ron-ui="0.5.0">
+/* ron-ui v0.5.0 · Ron design system: tokens + finance components.
+   https://github.com/ronmichael619-bit/ron-ui · design code only, never data.
+   Load after Ionic's ionic.bundle.css. Fix a component here and every app gets the fix. */
+
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:light dark;
+  --ron-bg:light-dark(#F2F2F7,#000000);
+  --ron-card:light-dark(#FFFFFF,#1C1C1E);
+  --ron-ink:light-dark(#000000,#FFFFFF);
+  --ron-ink-2:light-dark(rgba(60,60,67,.62),rgba(235,235,245,.62));
+  --ron-ink-3:light-dark(rgba(60,60,67,.28),rgba(235,235,245,.28));
+  --ron-line:light-dark(rgba(60,60,67,.16),rgba(84,84,88,.55));
+  --ron-track:light-dark(rgba(120,120,128,.16),rgba(120,120,128,.32));
+  --ron-accent:light-dark(#0066D6,#0A84FF);
+  --ron-accent-soft:light-dark(rgba(0,102,214,.22),rgba(10,132,255,.32));
+  --ron-gain:light-dark(#1A7431,#30D158);
+  --ron-gain-bg:light-dark(rgba(52,199,89,.14),rgba(48,209,88,.18));
+  --ron-loss:light-dark(#C4161C,#FF6961);
+  --ron-loss-bg:light-dark(rgba(255,59,48,.10),rgba(255,69,58,.18));
+  --ron-est:light-dark(#B25000,#FF9F0A);
+  --ron-r:14px;
+  --ron-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Hebrew","Segoe UI",system-ui,"Heebo",Arial,sans-serif;
+
+  /* Ionic reads these, so the shell follows the same tokens */
+  --ion-font-family:var(--ron-font);
+  --ion-background-color:var(--ron-bg);
+  --ion-text-color:var(--ron-ink);
+  --ion-color-primary:var(--ron-accent);
+  --ion-toolbar-background:var(--ron-bg);
+  --ion-toolbar-border-color:var(--ron-line);
+  --ion-tab-bar-background:light-dark(rgba(249,249,249,.94),rgba(22,22,22,.94));
+  --ion-tab-bar-border-color:var(--ron-line);
+  --ion-tab-bar-color:light-dark(#8A8A8E,#8D8D93);
+  --ion-tab-bar-color-selected:var(--ron-accent);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+
+/* ---------- Page ---------- */
+ion-tab-button svg.ron-icon{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ron-page{max-width:720px;margin-inline:auto;padding:0 16px calc(32px + env(safe-area-inset-bottom,0px));font:17px/1.45 var(--ron-font);color:var(--ron-ink)}
+.ron-num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.ron-sub{margin:0 0 2px;font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.ron-fresh{margin:0 0 16px;font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.ron-h{margin:30px 4px 10px;font-size:22px;line-height:27px;font-weight:700;letter-spacing:-.01em}
+.ron-card{background:var(--ron-card);border-radius:var(--ron-r);padding:16px}
+.ron-gain{color:var(--ron-gain)}.ron-loss{color:var(--ron-loss)}.ron-accent{color:var(--ron-accent)}
+
+/* Source marks: word + colour, never colour alone */
+.ron-src{font-size:13px;font-weight:500;white-space:nowrap;margin-inline-start:4px}
+.ron-src-fact{color:var(--ron-ink-2)}
+.ron-src-guidance{color:var(--ron-accent)}
+.ron-src-estimate{color:var(--ron-est)}
+
+/* ---------- Hero: one number, its verdict, its context ---------- */
+ron-hero{display:block}
+.rh-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.rh-label{font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.rh-value{font-size:52px;line-height:56px;font-weight:700;letter-spacing:-.035em}
+.rh-delta{flex:none;text-align:center;border-radius:10px;padding:6px 10px 5px}
+.rh-delta b{display:block;font-size:20px;line-height:24px;font-weight:700}
+.rh-delta > span{display:block;font-size:13px;line-height:16px;font-weight:500;color:var(--ron-ink-2)}
+.rh-delta.up{background:var(--ron-gain-bg);color:var(--ron-gain)}
+.rh-delta.down{background:var(--ron-loss-bg);color:var(--ron-loss)}
+.rh-caption{margin:10px 0 0;font-size:15px;line-height:21px;color:var(--ron-ink-2)}
+
+/* ---------- Range: scenarios on one scale, price as a pointer ---------- */
+ron-range{display:block;margin-top:22px}
+.rr{position:relative;height:74px}
+.rr-track{position:absolute;inset-inline:0;top:34px;height:6px;border-radius:3px;background:var(--ron-track)}
+.rr-neg{position:absolute;top:0;bottom:0;left:0;border-radius:3px 0 0 3px;background:var(--ron-loss-bg)}
+.rr-span{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--ron-accent-soft)}
+.rr-zero{position:absolute;top:-4px;width:1px;height:14px;background:var(--ron-ink-3)}
+.rr-dot{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ron-card);border:2px solid var(--ron-ink-2)}
+.rr-dot.base{width:18px;height:18px;margin-left:-9px;top:-6px;background:var(--ron-accent);border-color:var(--ron-card);box-shadow:0 0 0 1px var(--ron-accent)}
+.rr-mark{position:absolute;top:0;width:2px;height:46px;margin-left:-1px;background:var(--ron-ink)}
+.rr-mark > span{position:absolute;bottom:100%;transform:translateX(-50%);margin-bottom:-2px;white-space:nowrap;font-size:13px;font-weight:600;line-height:16px}
+.rr-lab{position:absolute;top:54px;font-size:13px;line-height:16px;color:var(--ron-ink-2);white-space:nowrap;transform:translateX(-50%)}
+.rr-lab.start{transform:none}.rr-lab.end{transform:translateX(-100%)}
+.rr-lab.base{color:var(--ron-accent);font-weight:600}
+
+/* ---------- Stats: the scenario values, aligned under the range ---------- */
+ron-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px;border-top:.5px solid var(--ron-line)}
+.rs{padding:12px 0 0}
+.rs+.rs{border-inline-start:.5px solid var(--ron-line);padding-inline-start:12px}
+.rs-label{font-size:13px;line-height:16px;color:var(--ron-ink-2)}
+.rs-value{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.01em}
+.rs-note{font-size:13px;line-height:17px;color:var(--ron-ink-2)}
+.rs.base .rs-value{color:var(--ron-accent)}
+
+/* ---------- Split: how much of the value is signed ---------- */
+ron-split{display:block}
+.sp-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;direction:rtl}
+.sp-bar i{display:block;height:100%}
+.sp-a{background:var(--ron-accent)}
+.sp-b{background:repeating-linear-gradient(135deg,var(--ron-accent-soft) 0 5px,transparent 5px 9px),var(--ron-accent-soft)}
+.sp-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.sp-legend .k{font-size:13px;line-height:17px;color:var(--ron-ink-2)}
+.sp-legend .v{font-size:28px;line-height:32px;font-weight:700;letter-spacing:-.02em}
+.sp-legend .s{font-size:13px;line-height:17px;color:var(--ron-ink-2)}
+.sp-legend div:last-child{text-align:end}
+.sp-caption{margin:12px 0 0;font-size:15px;line-height:21px}
+
+/* ---------- Bridge: from projects to value per share ---------- */
+ron-bridge{display:block;margin-top:6px}
+.br-row{padding:12px 0 10px;border-bottom:.5px solid var(--ron-line)}
+.br-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.br-label{font-size:16px;line-height:21px}
+.br-meta{font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.br-val{flex:none;font-size:17px;font-weight:600}
+.br-track{position:relative;height:6px;margin-top:8px;direction:ltr}
+.br-track i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--ron-accent)}
+.br-track i.neg{background:var(--ron-loss)}
+.br-track i.tot{background:var(--ron-ink)}
+.br-row.total{border-bottom:0}
+.br-row.total .br-label{font-weight:700}
+.br-row.total .br-val{font-size:20px;font-weight:700}
+.br-per{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px;padding:12px;border-radius:10px;background:var(--ron-bg)}
+.br-per .k{font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.br-per .v{flex:none;font-size:22px;font-weight:700;color:var(--ron-accent)}
+.br-unit{margin:0 0 2px;font-size:13px;color:var(--ron-ink-2)}
+
+/* ---------- Rows: a short list with one figure per row ---------- */
+ron-rows{display:block;background:var(--ron-card);border-radius:var(--ron-r);padding:0 16px}
+.rw{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:14px 0}
+.rw+.rw{border-top:.5px solid var(--ron-line)}
+.rw-title{font-size:17px;line-height:22px;font-weight:600}
+.rw-detail{margin-top:2px;font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.rw-fig{flex:none;max-width:44%;text-align:end}
+.rw-value{font-size:17px;line-height:22px;font-weight:700}
+.rw-unit{font-size:13px;line-height:17px;color:var(--ron-ink-2)}
+
+/* ---------- Note: the conclusion first, the reasoning folded ---------- */
+ron-note{display:block;background:var(--ron-card);border-radius:var(--ron-r);padding:16px}
+ron-note p{margin:0;font-size:17px;line-height:25px}
+ron-note details{margin-top:10px}
+ron-note summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:17px;color:var(--ron-accent)}
+ron-note summary::-webkit-details-marker{display:none}
+ron-note details[open] summary{margin-bottom:4px}
+ron-note details p{font-size:15px;line-height:22px;color:var(--ron-ink-2)}
+ron-note details p+p{margin-top:10px}
+ron-note summary:focus-visible{outline:2px solid var(--ron-accent);outline-offset:2px;border-radius:6px}
+
+/* ---------- Table: exact figures side by side; the first column stays put ---------- */
+ron-table{display:block;background:var(--ron-card);border-radius:var(--ron-r);overflow:hidden}
+.tb-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tb{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;line-height:20px}
+.tb th,.tb td{padding:11px 10px;text-align:start;vertical-align:top;border-bottom:.5px solid var(--ron-line)}
+.tb tr:last-child td{border-bottom:0}
+.tb thead th{font-size:13px;line-height:16px;font-weight:500;color:var(--ron-ink-2);vertical-align:bottom}
+.tb .n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tb th:first-child,.tb td:first-child{position:sticky;inset-inline-start:0;background:var(--ron-card);padding-inline-start:16px;min-width:112px}
+.tb th:last-child,.tb td:last-child{padding-inline-end:16px}
+.tb.narrow th:first-child,.tb.narrow td:first-child{min-width:0}
+.tb.wide td{min-width:158px}
+.tb.wide th:first-child,.tb.wide td:first-child{min-width:96px;max-width:96px;font-weight:600;box-shadow:inset .5px 0 0 var(--ron-line)}
+.tb tr.total td{font-weight:700}
+.tb-sub{display:block;font-size:13px;line-height:17px;font-weight:400;color:var(--ron-ink-2)}
+.tb-note{margin:0;padding:10px 16px 14px;font-size:13px;line-height:18px;color:var(--ron-ink-2);border-top:.5px solid var(--ron-line)}
+
+/* ---------- Details: one line per item, its figures folded underneath ---------- */
+ron-details{display:block;background:var(--ron-card);border-radius:var(--ron-r);padding:0 16px}
+.dt+.dt{border-top:.5px solid var(--ron-line)}
+.dt summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:13px 0;min-height:44px}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:focus-visible{outline:2px solid var(--ron-accent);outline-offset:2px;border-radius:6px}
+.dt-title{font-size:17px;line-height:22px;font-weight:600}
+.dt-meta{margin-top:2px;font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.dt-fig{flex:none;display:flex;align-items:flex-start;gap:8px;text-align:end}
+.dt-val{font-size:17px;line-height:22px;font-weight:700}
+.dt-per{font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.dt-chev{width:8px;height:8px;margin-top:6px;border:solid var(--ron-ink-3);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.dt[open] .dt-chev{transform:rotate(-135deg);margin-top:10px}
+.dt-facts{margin:0 0 14px;padding:4px 12px;border-radius:10px;background:var(--ron-bg);font-size:15px;line-height:20px}
+.dt-facts > div{display:flex;justify-content:space-between;gap:12px;padding:8px 0}
+.dt-facts > div+div{border-top:.5px solid var(--ron-line)}
+.dt-facts dt{color:var(--ron-ink-2)}
+.dt-facts dd{margin:0;flex:none;max-width:60%;text-align:end;font-weight:600}
+.dt-text{margin:0 0 14px;font-size:15px;line-height:21px;color:var(--ron-ink-2)}
+
+/* ---------- Swing: how far each assumption moves the value, around the base ---------- */
+ron-swing{display:block}
+.sw-axis,.sw-row{direction:rtl}
+.sw-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.sw-key span{display:inline-flex;align-items:center;gap:6px}
+.sw-key i{display:inline-block;width:2px;height:14px;background:var(--ron-ink)}
+.sw-key i.b{width:8px;height:8px;border-radius:50%;background:var(--ron-accent)}
+.sw-row{padding:12px 0 10px;border-bottom:.5px solid var(--ron-line)}
+.sw-row:last-child{border-bottom:0;padding-bottom:0}
+.sw-label{font-size:16px;line-height:21px;font-weight:600}
+.sw-detail{font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.sw-line{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:8px;margin-top:6px;direction:ltr;font-size:15px;font-weight:600}
+.sw-line > :last-child{text-align:right}
+.sw-track{position:relative;height:8px;border-radius:4px;background:var(--ron-track)}
+.sw-bar{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--ron-accent)}
+.sw-mark{position:absolute;top:-4px;width:2px;height:16px;margin-left:-1px;background:var(--ron-ink)}
+.sw-base{position:absolute;top:-1px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ron-accent);border:2px solid var(--ron-card)}
+
+/* ---------- Matrix: two assumptions against each other; above the price = green and bold ---------- */
+ron-matrix{display:block}
+.mx{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:15px;line-height:20px}
+.mx caption{caption-side:top;text-align:start;padding:0 0 8px;font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.mx th{font-size:13px;font-weight:500;color:var(--ron-ink-2);padding:6px 2px}
+.mx td{padding:9px 2px;text-align:center;border-radius:6px;background:var(--ron-bg);color:var(--ron-ink-2)}
+.mx td.up{background:var(--ron-gain-bg);color:var(--ron-gain);font-weight:700}
+.mx td.base{box-shadow:inset 0 0 0 2px var(--ron-accent)}
+.mx-note{margin:8px 0 0;font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+
+/* ---------- Procedures: what to do per item, with a recall switch that hides the answers ---------- */
+ron-procedures{display:block}
+.pr-switch{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 16px;border-radius:var(--ron-r);background:var(--ron-card);cursor:pointer}
+.pr-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.pr-switch i{position:relative;flex:none;width:51px;height:31px;border-radius:16px;background:var(--ron-track);transition:background .2s}
+.pr-switch i::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.pr-switch input:checked+i{background:var(--ron-accent)}
+.pr-switch input:checked+i::after{inset-inline-start:22px}
+.pr-switch input:focus-visible+i{outline:2px solid var(--ron-accent);outline-offset:2px}
+.pr-group{margin:24px 4px 8px;font-size:15px;line-height:20px;font-weight:600;color:var(--ron-ink-2)}
+.pr-list{background:var(--ron-card);border-radius:var(--ron-r);padding:0 16px}
+.pr+.pr{border-top:.5px solid var(--ron-line)}
+.pr summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:13px 0;min-height:44px}
+.pr summary::-webkit-details-marker{display:none}
+.pr summary:focus-visible,.pr-show:focus-visible{outline:2px solid var(--ron-accent);outline-offset:2px;border-radius:6px}
+.pr[open] .dt-chev{transform:rotate(-135deg);margin-top:10px}
+.pr-label{font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.pr-steps{margin:4px 0 14px;padding-inline-start:22px;font-size:16px;line-height:23px}
+.pr-steps li+li{margin-top:6px}
+.pr-row{padding:12px 0;border-top:.5px solid var(--ron-line)}
+.pr-key{font-size:16px;line-height:21px;font-weight:700}
+.pr-risk{font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.pr-answer p{margin:6px 0 0;font-size:16px;line-height:23px}
+.pr-ref{margin-top:4px;font-size:13px;line-height:18px;color:var(--ron-ink-2)}
+.pr-ref.book{color:var(--ron-accent);font-weight:500}
+.pr-ref.none{color:var(--ron-est)}
+.pr-show{display:none;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:16px;color:var(--ron-accent);cursor:pointer}
+.recall .pr-row:not(.open) .pr-answer,.recall .pr-steps,.recall .pr-label,.recall .pr-note{display:none}
+.recall .pr-row:not(.open) .pr-show{display:block}
+.pr-note{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--ron-bg);font-size:15px;line-height:21px}
+
+/* ---------- Timeline: a process on one line; every item opens to its own line ---------- */
+ron-timeline{display:block}
+.tm-find{display:block;width:100%;min-height:46px;margin:0 0 10px;padding:0 16px;border:1px solid var(--ron-line);border-radius:var(--ron-r);background:var(--ron-card);color:var(--ron-ink);font:400 17px/22px var(--ron-font)}
+.tm-find::placeholder{color:var(--ron-ink-2);opacity:1}
+.tm-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.tm-filters button{min-height:44px;padding:0 11px;border:1px solid var(--ron-line);border-radius:22px;background:var(--ron-card);color:var(--ron-ink);font:500 15px/20px var(--ron-font);cursor:pointer}
+.tm-filters [aria-pressed=true]{background:var(--ron-accent);border-color:var(--ron-accent);color:#fff}
+.tm-find:focus-visible,.tm-filters button:focus-visible,.tm summary:focus-visible{outline:2px solid var(--ron-accent);outline-offset:2px}
+.tm-empty{margin:20px 4px;font-size:17px}
+.tm-stage{position:relative;padding:0 0 26px;padding-inline-start:26px}
+.tm-stage::before{content:"";position:absolute;top:8px;bottom:-8px;inset-inline-start:6px;width:2px;background:var(--ron-ink-3)}
+.tm-stage:last-child::before{bottom:26px}
+.tm-stage::after{content:"";position:absolute;top:6px;inset-inline-start:0;width:14px;height:14px;border-radius:50%;background:var(--ron-accent)}
+.tm-stage h3{margin:0;font-size:20px;line-height:26px;font-weight:600}
+.tm-note{margin:2px 0 0;font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.tm-list{margin-top:10px;padding:0 14px;border-radius:var(--ron-r);background:var(--ron-card)}
+.tm+.tm{border-top:.5px solid var(--ron-line)}
+.tm summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr) 10px;gap:10px;align-items:start;padding:13px 0;min-height:44px}
+.tm summary::-webkit-details-marker{display:none}
+.tm[open]{padding-bottom:6px}
+.tm-no{font-size:17px;line-height:22px;font-weight:600}
+.tm[open] .dt-chev{transform:rotate(-135deg);margin-top:10px}
+.tm-one{margin:0 0 14px;font-size:17px;line-height:24px;font-weight:600}
+.tm-steps,.tm-always ul{margin:0;padding:0;list-style:none}
+.tm-steps li{position:relative;padding:0 0 14px;padding-inline-start:22px}
+.tm-steps li::before{content:"";position:absolute;top:6px;inset-inline-start:0;width:10px;height:10px;border-radius:50%;background:var(--ron-card);border:2px solid var(--ron-ink-2)}
+.tm-steps li:not(:last-child)::after{content:"";position:absolute;top:18px;bottom:-4px;inset-inline-start:4px;width:2px;background:var(--ron-line)}
+.tm-steps li.t-risk::before{border-color:var(--ron-loss);background:var(--ron-loss)}
+.tm-steps li.t-good::before{border-color:var(--ron-gain);background:var(--ron-gain)}
+.tm-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;line-height:22px}
+.tm-line b{font-weight:600}
+.tm-ref{flex:none;max-width:40%;font-size:14px;line-height:20px;color:var(--ron-ink-2)}
+.tm li p{margin:1px 0 0;font-size:15px;line-height:21px;color:var(--ron-ink-2)}
+.tm-steps li.t-risk p{color:var(--ron-loss)}.tm-steps li.t-good p{color:var(--ron-gain)}
+.tm-steps.tree li p{font-size:16px;line-height:22px;font-weight:700;color:var(--ron-ink)}
+.tm-steps.tree li.t-risk p{color:var(--ron-loss)}.tm-steps.tree li.t-good p{color:var(--ron-gain)}
+.tm-steps.tree li:not(:last-child)::after{display:none}
+.tm-always{margin:0 0 12px;padding:12px 0 2px;border-top:.5px solid var(--ron-line)}
+.tm-always h4{margin:0 0 8px;font-size:15px;line-height:20px;font-weight:600;color:var(--ron-ink-2)}
+.tm-always li{padding-bottom:10px}
+
+/* ---------- Links: the source register ---------- */
+ron-links{display:block;background:var(--ron-card);border-radius:var(--ron-r);padding:0 16px}
+.lk{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:11px 0;color:inherit;text-decoration:none}
+.lk+.lk{border-top:.5px solid var(--ron-line)}
+.lk-title{font-size:16px;line-height:21px;color:var(--ron-accent)}
+.lk-date{flex:none;font-size:13px;color:var(--ron-ink-2)}
+
+/* ---------- Sources ---------- */
+ron-sources{display:block;margin:18px 4px 0;font-size:13px;line-height:19px;color:var(--ron-ink-2)}
+.so-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.so-legend > span{display:inline-flex;align-items:center;gap:6px}
+.so-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* ---------- Prism: scenarios as rays; and Columns: one bar per period (both need the prism look) ---------- */
+ron-prism,ron-columns{display:block}
+.px-seg{display:flex;border-bottom:1px solid var(--ron-line)}
+.px-seg button{flex:1 1 0;min-height:46px;padding:0 4px;border:0;background:none;color:var(--ron-ink);font:500 16px/20px var(--ron-font);cursor:pointer}
+.px-seg [aria-pressed=true]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ron-accent)}
+.px-seg button:focus-visible,.co button:focus-visible{outline:2px solid var(--ron-accent);outline-offset:2px;border-radius:6px}
+.px-scene{display:block;width:calc(100% + 32px);max-width:none;margin:0 -16px;overflow:visible}
+.px-scene text{font-family:var(--ron-num-font,var(--ron-font));fill:var(--ron-ink);direction:ltr}
+.px-scene .px-price{font-size:15px}.px-scene .px-val{font-size:14px;font-weight:600}
+.px-scene .px-plab{font-family:var(--ron-font);font-size:13px;fill:var(--ron-ink-2);direction:rtl}
+.px-edge{stroke:var(--ron-ink);stroke-opacity:.6;stroke-width:1.2;stroke-linejoin:round}
+.px-card{margin-top:-10px}
+.px-k{font-size:15px;line-height:20px;color:var(--ron-ink-2)}
+.px-big{font-size:56px;line-height:64px;font-weight:700;letter-spacing:-.04em}
+.px-cap{margin:4px 0 0;font-size:15px;line-height:22px}
+.co{display:flex;align-items:flex-end;gap:7px;height:166px}
+.co button{flex:1 1 0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;padding:0;border:0;background:none;color:var(--ron-ink-2);font:500 13px/16px var(--ron-num-font,var(--ron-font));cursor:pointer}
+.co i{display:block;width:100%;max-width:22px;min-height:2px;border-radius:3px 3px 0 0;background:var(--ron-accent-soft)}
+.co .co-v{visibility:hidden;font-weight:600;color:var(--ron-ink)}
+.co [aria-pressed=true] .co-v{visibility:visible}
+.co [aria-pressed=true] i{background:var(--ron-accent)}
+.co-read{margin:12px 0 0;font-size:15px;line-height:21px}
+
+/* ==================== The prism look: <html data-look="prism"> ====================
+   Black and white glass. Colour appears only where it means something:
+   red = a risk or a negative figure, green = a positive one.
+   A page without data-look keeps the look above, unchanged. Stays bright in dark mode, on purpose. */
+:root[data-look=prism]{
+  color-scheme:light;
+  --ron-p1:#000000;--ron-p2:#17191E;--ron-p3:#8F97A3;--ron-p4:#E6E9ED;--ron-p4b:#D3D8DE;
+  --ron-bg:#F4F5F8;--ron-card:#FFFFFF;
+  --ron-ink:#14142B;--ron-ink-2:#55566E;--ron-ink-3:rgba(20,20,43,.34);
+  --ron-line:rgba(30,30,60,.12);--ron-track:rgba(30,30,60,.1);
+  --ron-accent:#17191E;--ron-accent-soft:#D3D8DE;
+  --ron-gain:#00704F;--ron-gain-bg:rgba(0,140,95,.11);
+  --ron-loss:#C2154A;--ron-loss-bg:rgba(214,22,80,.09);
+  --ron-est:#55566E;--ron-r:18px;
+  --ron-font:"Assistant",-apple-system,BlinkMacSystemFont,"SF Hebrew","Segoe UI",system-ui,sans-serif;
+  --ron-num-font:"Sora","Assistant",-apple-system,system-ui,sans-serif;
+  --ron-glass:linear-gradient(165deg,rgba(255,255,255,.93),rgba(255,255,255,.7));
+  --ron-edge:linear-gradient(125deg,var(--ron-p3),var(--ron-p4) 22%,var(--ron-p2) 42%,var(--ron-p4) 58%,#fff 70%,var(--ron-p3));
+  --ron-shadow:0 18px 40px -22px rgba(30,30,70,.4),0 2px 6px rgba(30,30,70,.05);
+  --ion-background-color:#FFFFFF;--ion-toolbar-background:rgba(255,255,255,.92);--ion-toolbar-border-color:transparent;
+  --ion-tab-bar-background:transparent;--ion-tab-bar-border-color:transparent;
+  --ion-tab-bar-color:var(--ron-ink);--ion-tab-bar-color-selected:#FFFFFF;
+}
+[data-look=prism] .ron-num{font-family:var(--ron-num-font);letter-spacing:-.03em}
+
+/* light bands behind the glass */
+[data-look=prism] .ron-page{position:relative;isolation:isolate;padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+[data-look=prism] .ron-page::before{content:"";position:absolute;z-index:-1;inset-block:-20px 0;left:calc(50% - 50vw);width:100vw;pointer-events:none;
+  --b:transparent calc(50% - 50px),color-mix(in srgb,var(--ron-p3) 34%,transparent) calc(50% - 36px),color-mix(in srgb,var(--ron-p4) 60%,transparent) calc(50% - 10px),color-mix(in srgb,var(--ron-p3) 14%,transparent) calc(50% + 12px),color-mix(in srgb,var(--ron-p2) 22%,transparent) calc(50% + 36px),transparent calc(50% + 50px);
+  background:linear-gradient(162deg,var(--b)) 0 0/100% 1040px repeat-y,linear-gradient(194deg,var(--b)) 0 520px/100% 1040px repeat-y;
+  -webkit-mask:linear-gradient(transparent 60px,#000 260px,#000 calc(100% - 240px),transparent);mask:linear-gradient(transparent 60px,#000 260px,#000 calc(100% - 240px),transparent)}
+
+/* type */
+[data-look=prism] ion-title[size=large]{font-size:36px;font-weight:300;letter-spacing:-.01em}
+[data-look=prism] .ron-h{font-size:25px;line-height:30px;font-weight:400;letter-spacing:0}
+[data-look=prism] :is(.rh-value,.px-big){font-size:60px;line-height:68px;font-weight:200;letter-spacing:-.06em}
+[data-look=prism] :is(.rh-value,.px-big) .ron-num{letter-spacing:inherit}
+[data-look=prism] :is(.rs-value,.br-val,.br-row.total .br-val,.br-per .v,.rw-value,.dt-val,.rh-delta b){font-weight:500}
+[data-look=prism] .sp-legend .v{font-size:32px;line-height:38px;font-weight:300}
+[data-look=prism] .ron-src-guidance{color:var(--ron-ink)}
+[data-look=prism] .so-legend i{display:none}
+[data-look=prism] .lk-title{text-decoration:underline;text-decoration-color:var(--ron-ink-3);text-underline-offset:4px}
+[data-look=prism] ron-note summary{gap:8px;font-weight:600}
+[data-look=prism] ron-note summary::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid var(--ron-ink-3);border-width:0 2px 2px 0;transform:rotate(45deg)}
+[data-look=prism] ron-note details[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
+
+/* glass: a milky pane with a lit edge */
+[data-look=prism] :is(.ron-card,ron-rows,ron-note,ron-table,ron-details,ron-links,.pr-list,.tm-list,.pr-switch,.ron-glass){position:relative;background:var(--ron-glass);box-shadow:var(--ron-shadow)}
+[data-look=prism] :is(.ron-card,ron-note,.ron-glass){-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6)}
+[data-look=prism] :is(.ron-card,ron-rows,ron-note,ron-table,ron-details,ron-links,.pr-list,.tm-list,.pr-switch,.ron-glass,ion-tab-bar,.rw.t-risk,.rw.t-good)::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1.5px;background:var(--ron-edge);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+[data-look=prism] .ron-card{padding:18px}
+[data-look=prism] :is(.br-per,.dt-facts,.pr-note,.mx td){background:rgba(23,25,30,.045)}
+[data-look=prism] .pr-risk,[data-look=prism] .pr-note.t-risk b{color:var(--ron-loss)}
+[data-look=prism] .pr-note.t-risk{background:var(--ron-loss-bg)}
+[data-look=prism] .pr-note.t-good{background:var(--ron-gain-bg)}[data-look=prism] .pr-note.t-good b{color:var(--ron-gain)}
+[data-look=prism] .pr-show{font-weight:600;text-decoration:underline;text-decoration-color:var(--ron-ink-3);text-underline-offset:4px}
+[data-look=prism] .mx td.up{background:var(--ron-gain-bg)}
+[data-look=prism] ron-table{background:var(--ron-card)}
+
+/* a list or table already inside a card shares that card's pane */
+[data-look=prism] .ron-card :is(ron-rows,ron-table,ron-details,ron-links,ron-note){background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-look=prism] .ron-card :is(ron-rows,ron-table,ron-details,ron-links,ron-note)::before{display:none}
+[data-look=prism] .ron-card:has(>:is(ron-rows,ron-table,ron-details,ron-links):only-child){padding:0}
+[data-look=prism] .ron-card>ron-table{background:var(--ron-card)}
+
+/* marks */
+[data-look=prism] .sp-bar{height:12px;border-radius:3px}
+[data-look=prism] .sp-a{background:linear-gradient(270deg,var(--ron-p1),var(--ron-p2) 50%,var(--ron-p3))}
+[data-look=prism] .sp-b{background:var(--ron-p4b)}
+[data-look=prism] .co [aria-pressed=true] i{background:linear-gradient(var(--ron-p2),var(--ron-p1))}
+[data-look=prism] .co .risk i{background:color-mix(in srgb,var(--ron-loss) 28%,#fff)}[data-look=prism] .co .risk[aria-pressed=true] i{background:var(--ron-loss)}
+[data-look=prism] .co .good i{background:color-mix(in srgb,var(--ron-gain) 28%,#fff)}[data-look=prism] .co .good[aria-pressed=true] i{background:var(--ron-gain)}
+[data-look=prism] .sw-bar{background:linear-gradient(90deg,var(--ron-loss) var(--b,0%),var(--ron-gain) var(--b,0%))}
+[data-look=prism] .sw-base{background:var(--ron-ink)}
+[data-look=prism] .rs.base .rs-value,[data-look=prism] .br-per .v{color:var(--ron-ink)}
+
+/* red and green: only for what is a risk or a gain */
+[data-look=prism] .v-risk{color:var(--ron-loss)}[data-look=prism] .v-good{color:var(--ron-gain)}
+[data-look=prism] :is(.t-risk,.t-good){--ron-tone:var(--ron-loss);--ron-edge:linear-gradient(125deg,color-mix(in srgb,var(--ron-tone) 55%,#fff),color-mix(in srgb,var(--ron-tone) 14%,#fff) 24%,var(--ron-tone) 44%,color-mix(in srgb,var(--ron-tone) 14%,#fff) 60%,#fff 72%,color-mix(in srgb,var(--ron-tone) 55%,#fff))}
+[data-look=prism] .t-good{--ron-tone:var(--ron-gain)}
+[data-look=prism] :is(.ron-card,.ron-glass,ron-note).t-risk,[data-look=prism] .rw.t-risk{background:linear-gradient(300deg,#FBE3EA,rgba(255,255,255,.96) 60%)}
+[data-look=prism] :is(.ron-card,.ron-glass,ron-note).t-good,[data-look=prism] .rw.t-good{background:linear-gradient(300deg,#DDF1E9,rgba(255,255,255,.96) 60%)}
+[data-look=prism] ron-rows:has(.t-risk,.t-good){padding:0;background:none;box-shadow:none;border-radius:0;display:grid;gap:12px}
+[data-look=prism] ron-rows:has(.t-risk,.t-good)::before{display:none}
+[data-look=prism] ron-rows:has(.t-risk,.t-good) .rw{position:relative;padding:16px 18px;border:0;border-radius:var(--ron-r);box-shadow:var(--ron-shadow)}
+[data-look=prism] ron-rows:has(.t-risk,.t-good) .rw:not(.t-risk,.t-good){background:var(--ron-glass)}
+[data-look=prism] ron-note:has(>.t-risk){background:linear-gradient(300deg,#FBE3EA,rgba(255,255,255,.96) 60%)}
+[data-look=prism] ron-note:has(>.t-good){background:linear-gradient(300deg,#DDF1E9,rgba(255,255,255,.96) 60%)}
+[data-look=prism] .tb tr.t-risk td:first-child{color:var(--ron-loss);font-weight:600}
+[data-look=prism] .tb tr.t-good td:first-child{color:var(--ron-gain);font-weight:600}
+[data-look=prism] :is(.rw,.tb tr).t-risk .rw-value{color:var(--ron-loss)}[data-look=prism] .rw.t-good .rw-value{color:var(--ron-gain)}
+
+/* the tab bar floats as a glass dock */
+[data-look=prism] ion-footer{position:absolute;inset-inline:0;bottom:0;background:none;box-shadow:none;pointer-events:none}
+[data-look=prism] ion-footer::before{display:none}
+[data-look=prism] ion-tab-bar{position:relative;pointer-events:auto;width:min(440px,calc(100% - 32px));height:64px;margin:0 auto max(14px,env(safe-area-inset-bottom,0px));padding:5px;border:0;border-radius:20px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 16px 36px -12px rgba(30,30,70,.45);contain:none}
+[data-look=prism] ion-tab-button{height:54px;border-radius:15px;font:500 13px/16px var(--ron-font);--background:transparent;--background-focused:transparent}
+[data-look=prism] ion-tab-button ion-label{font:inherit;margin:2px 0 0}
+[data-look=prism] ion-tab-button.tab-selected{background:var(--ron-accent);font-weight:700}
+[data-look=prism] ion-tab-button svg.ron-icon{width:23px;height:23px}
+[data-look=prism] ion-tab-button:focus-visible{outline:2px solid var(--ron-accent);outline-offset:2px}
+</style>
+<script data-ron-ui="0.5.0">
+/* ron-ui v0.5.0 · finance components for Ron's apps.
+   https://github.com/ronmichael619-bit/ron-ui · design code only, never data.
+   A page holds layout only: <ron-hero data-bind="hero"></ron-hero> etc.
+   Its numbers sit in <script type="application/json" id="ron-data"> at the end of the page.
+   On load, ron-ui reads that block and hands each component its slice (data-bind="path").
+   Text from data is escaped; [[...]] marks an LTR run (number, ticker, term). */
+(function () {
+  const MINUS = '−';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rich = s => esc(s == null ? '' : s).replace(/\[\[(.+?)\]\]/g, '<span class="ron-num">$1</span>');
+  const num = (s, c) => '<span class="ron-num' + (c ? ' ' + c : '') + '">' + s + '</span>';
+  const usd = (v, d = 2) => (v < 0 ? MINUS : '') + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const signed = v => (v > 0 ? '+' : v < 0 ? MINUS : '') + Math.abs(v).toLocaleString('en-US');
+  const pct = (v, d = 1) => (v > 0 ? '+' : v < 0 ? MINUS : '') + Math.abs(v).toFixed(d) + '%';
+  const SRC = { fact: 'עובדה', guidance: 'הנחיה', estimate: 'הערכה' };
+  const src = k => (k && SRC[k] ? '<span class="ron-src ron-src-' + k + '">' + SRC[k] + '</span>' : '');
+  /* what a figure means: 'risk' (red) or 'good' (green). Set it in the data as tone; a signed figure sets it by itself */
+  const tone = (t, v) => (t === 'risk' || t === 'good' ? t : t ? '' : /^\s*(\[\[)?[\u2212-]/.test(v || '') ? 'risk' : /^\s*(\[\[)?\+/.test(v || '') ? 'good' : '');
+  const get = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+
+  const R = {};
+
+  R['ron-hero'] = d => {
+    const mos = (d.value - d.price) / d.value * 100;
+    return '<div class="rh-top"><div><div class="rh-label">' + rich(d.label) + '</div>' +
+      '<div class="rh-value">' + num(usd(d.value)) + '</div></div>' +
+      '<div class="rh-delta ' + (mos >= 0 ? 'up' : 'down') + '"><b>' + num(pct(mos)) + '</b><span>' + rich(d.delta_label) + '</span></div></div>' +
+      '<p class="rh-caption">' + rich(d.caption) + '</p>';
+  };
+
+  R['ron-range'] = d => {
+    const vals = d.points.map(p => p.value).concat(d.marker.value);
+    const neg = Math.min(...vals) < 0;
+    if (neg) vals.push(0);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo) * 0.04; lo -= pad; hi += pad;
+    const x = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + '%';
+    const pts = d.points;
+    const first = pts[0].value, last = pts[pts.length - 1].value;
+    let h = '<div class="rr" dir="ltr" role="img" aria-label="' + esc(pts.map(p => p.label + ' ' + usd(p.value)).join(', ') + ', ' + d.marker.label + ' ' + usd(d.marker.value)) + '">';
+    h += '<div class="rr-track">';
+    if (neg) h += '<div class="rr-neg" style="width:' + x(0) + '"></div>';
+    h += '<div class="rr-span" style="left:' + x(first) + ';width:calc(' + x(last) + ' - ' + x(first) + ')"></div>';
+    if (neg) h += '<div class="rr-zero" style="left:' + x(0) + '"></div>';
+    pts.forEach(p => { h += '<i class="rr-dot ' + esc(p.key) + '" style="left:' + x(p.value) + '"></i>'; });
+    h += '</div>';
+    h += '<div class="rr-mark" style="left:' + x(d.marker.value) + '"><span dir="rtl">' + esc(d.marker.label) + ' ' + num(usd(d.marker.value)) + '</span></div>';
+    pts.forEach(p => {
+      const pos = (p.value - lo) / (hi - lo) * 100;
+      const cls = pos < 8 ? 'start' : pos > 92 ? 'end' : '';
+      h += '<span class="rr-lab ' + cls + ' ' + esc(p.key) + '" style="left:' + x(p.value) + '">' + esc(p.label) + '</span>';
+    });
+    return h + '</div>';
+  };
+
+  R['ron-stats'] = list => list.map(s =>
+    '<div class="rs ' + esc(s.key || '') + '"><div class="rs-label">' + rich(s.label) + '</div>' +
+    '<div class="rs-value">' + num(usd(s.value), s.value < 0 ? 'ron-loss' : '') + '</div>' +
+    '<div class="rs-note">' + rich(s.note) + '</div></div>').join('');
+
+  R['ron-split'] = d => {
+    const t = d.a.value + d.b.value, pa = d.a.value / t * 100, pb = 100 - pa;
+    return '<div class="sp-bar" role="img" aria-label="' + esc(d.a.label + ' ' + Math.round(pa) + '%, ' + d.b.label + ' ' + Math.round(pb) + '%') + '">' +
+      '<i class="sp-a" style="width:' + pa.toFixed(2) + '%"></i><i class="sp-b" style="width:' + pb.toFixed(2) + '%"></i></div>' +
+      '<div class="sp-legend">' +
+      '<div><div class="k">' + rich(d.a.label) + '</div><div class="v">' + num(Math.round(pa) + '%') + '</div><div class="s">' + num(d.a.value.toLocaleString('en-US')) + ' ' + src(d.a.src) + '</div></div>' +
+      '<div><div class="k">' + rich(d.b.label) + '</div><div class="v">' + num(Math.round(pb) + '%') + '</div><div class="s">' + num(d.b.value.toLocaleString('en-US')) + ' ' + src(d.b.src) + '</div></div>' +
+      '</div><p class="sp-caption">' + rich(d.caption) + '</p>';
+  };
+
+  R['ron-bridge'] = d => {
+    let run = 0, top = 0;
+    const rows = d.steps.map(s => { const a = run; run += s.value; top = Math.max(top, a, run); return { s, a, b: run }; });
+    const total = run, per = total / d.shares;
+    const w = v => (v / top * 100).toFixed(2) + '%';
+    let h = '<p class="br-unit">' + rich(d.unit) + '</p>';
+    rows.forEach(({ s, a, b }) => {
+      const meta = [s.note ? rich(s.note) : '', src(s.src)].filter(Boolean).join(' ');
+      h += '<div class="br-row"><div class="br-head"><div><div class="br-label">' + rich(s.label) + '</div>' +
+        (meta ? '<div class="br-meta">' + meta + '</div>' : '') + '</div>' +
+        '<div class="br-val">' + num(signed(s.value), s.value < 0 ? 'ron-loss' : '') + '</div></div>' +
+        '<div class="br-track"><i class="' + (s.value < 0 ? 'neg' : '') + '" style="left:' + w(Math.min(a, b)) + ';width:' + w(Math.abs(s.value)) + '"></i></div></div>';
+    });
+    h += '<div class="br-row total"><div class="br-head"><div class="br-label">' + rich(d.total.label) + '</div>' +
+      '<div class="br-val">' + num(total.toLocaleString('en-US')) + '</div></div>' +
+      '<div class="br-track"><i class="tot" style="left:0;width:' + w(total) + '"></i></div></div>';
+    h += '<div class="br-per"><div class="k">' + rich('חלקי [[' + d.shares.toFixed(1) + 'M]] ' + d.shares_note) + '</div><div class="v">' + num(usd(per)) + '</div></div>';
+    return h;
+  };
+
+  R['ron-rows'] = list => list.map(r =>
+    '<div class="rw' + (r.tone === 'risk' || r.tone === 'good' ? ' t-' + r.tone : '') + '"><div><div class="rw-title">' + rich(r.title) + '</div>' +
+    '<div class="rw-detail">' + rich(r.detail) + (r.src ? ' ' + src(r.src) : '') + '</div></div>' +
+    '<div class="rw-fig"><div class="rw-value' + (tone(r.tone, r.value) ? ' v-' + tone(r.tone, r.value) : '') + '">' + rich(r.value) + '</div><div class="rw-unit">' + rich(r.unit) + '</div></div></div>').join('');
+
+  R['ron-note'] = d =>
+    '<p' + (d.tone === 'risk' || d.tone === 'good' ? ' class="t-' + d.tone + '"' : '') + '>' + rich(d.summary) + '</p>' +
+    (d.more && d.more.length ? '<details><summary>הנימוק המלא</summary>' + d.more.map(p => '<p>' + rich(p) + '</p>').join('') + '</details>' : '');
+
+  /* {cols:[{label,num}], rows:[{cells:[text | {v,sub,src}], key}], note, narrow, wide} · narrow: a short first column · wide: text columns, the table scrolls sideways · a cell's text may hold [[...]] */
+  const cell = c => (c && typeof c === 'object' ? rich(c.v) + (c.sub ? '<span class="tb-sub">' + rich(c.sub) + (c.src ? ' ' + src(c.src) : '') + '</span>' : c.src ? ' ' + src(c.src) : '') : rich(c));
+  R['ron-table'] = d =>
+    '<div class="tb-scroll" tabindex="0"><table class="tb' + (d.narrow ? ' narrow' : '') + (d.wide ? ' wide' : '') + '"><thead><tr>' + d.cols.map(c => '<th scope="col"' + (c.num ? ' class="n"' : '') + '>' + rich(c.label) + '</th>').join('') + '</tr></thead><tbody>' +
+    d.rows.map(r => '<tr class="' + esc(r.key || '') + (r.tone === 'risk' || r.tone === 'good' ? ' t-' + r.tone : '') + '">' + r.cells.map((c, i) => { const n = d.cols[i] && d.cols[i].num, o = c && typeof c === 'object' ? c : { v: c }, t = n || o.tone ? tone(o.tone, String(o.v == null ? '' : o.v)) : ''; return '<td' + (n || t ? ' class="' + (n ? 'n' : '') + (t ? ' v-' + t : '') + '"' : '') + '>' + cell(c) + '</td>'; }).join('') + '</tr>').join('') +
+    '</tbody></table></div>' + (d.note ? '<p class="tb-note">' + rich(d.note) + '</p>' : '');
+
+  /* [{title, meta, value, per, facts:[[label, value, src]], text}] · value and per are ready text */
+  R['ron-details'] = list => list.map(r =>
+    '<details class="dt"><summary><div><div class="dt-title">' + rich(r.title) + '</div><div class="dt-meta">' + rich(r.meta) + '</div></div>' +
+    '<div class="dt-fig"><div><div class="dt-val' + (tone(r.tone, r.value) ? ' v-' + tone(r.tone, r.value) : '') + '">' + rich(r.value) + '</div><div class="dt-per">' + rich(r.per) + '</div></div><i class="dt-chev"></i></div></summary>' +
+    (r.text ? '<p class="dt-text">' + rich(r.text) + '</p>' : '') +
+    '<dl class="dt-facts">' + r.facts.map(f => '<div><dt>' + rich(f[0]) + (f[2] ? ' ' + src(f[2]) : '') + '</dt><dd>' + rich(f[1]) + '</dd></div>').join('') + '</dl></details>').join('');
+
+  /* {base, price, price_label, base_label, rows:[{label, detail, lo, hi}]} · values per share */
+  R['ron-swing'] = d => {
+    const all = d.rows.flatMap(r => [r.lo, r.hi]).concat(d.base, d.price);
+    let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.03; lo -= pad; hi += pad;
+    const x = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + '%';
+    return '<div class="sw-key"><span><i class="b"></i>' + rich(d.base_label) + ' ' + num(usd(d.base)) + '</span><span><i></i>' + rich(d.price_label) + ' ' + num(usd(d.price)) + '</span></div>' +
+      d.rows.map(r => '<div class="sw-row"><div class="sw-label">' + rich(r.label) + '</div><div class="sw-detail">' + rich(r.detail) + '</div>' +
+        '<div class="sw-line"><span>' + num(usd(r.lo, 1)) + '</span><div class="sw-track"><i class="sw-bar" style="left:' + x(r.lo) + ';width:calc(' + x(r.hi) + ' - ' + x(r.lo) + ');--b:' + ((d.base - r.lo) / ((r.hi - r.lo) || 1) * 100).toFixed(1) + '%"></i>' +
+        '<i class="sw-mark" style="left:' + x(d.price) + '"></i><i class="sw-base" style="left:' + x(d.base) + '"></i></div><span>' + num(usd(r.hi, 1)) + '</span></div></div>').join('');
+  };
+
+  /* {caption, corner, cols:[text], rows:[{label, values:[number]}], price, base:[row, col], note} */
+  R['ron-matrix'] = d =>
+    '<table class="mx"><caption>' + rich(d.caption) + '</caption><thead><tr><th>' + rich(d.corner) + '</th>' + d.cols.map(c => '<th scope="col">' + rich(c) + '</th>').join('') + '</tr></thead><tbody>' +
+    d.rows.map((r, i) => '<tr><th scope="row">' + rich(r.label) + '</th>' + r.values.map((v, j) => '<td class="' + (v > d.price ? 'up' : '') + (d.base && d.base[0] === i && d.base[1] === j ? ' base' : '') + '">' + num(usd(v, 1)) + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table>' + (d.note ? '<p class="mx-note">' + rich(d.note) + '</p>' : '');
+
+  /* {steps_label, recall_label, show_label, groups:[{title, items:[{title, meta, steps:[text], rows:[{label, risk, text, refs:[{text, kind}]}], notes:[{label, text, tone}]}]}]}
+     kind: book | tech | none · the recall switch hides every procedure until it is tapped */
+  R['ron-procedures'] = d =>
+    '<label class="pr-switch"><span>' + rich(d.recall_label) + '</span><input type="checkbox" role="switch"><i></i></label>' +
+    d.groups.map(g => '<h3 class="pr-group">' + rich(g.title) + '</h3><div class="pr-list">' + g.items.map(it =>
+      '<details class="pr"><summary><div><div class="dt-title">' + rich(it.title) + '</div><div class="dt-meta">' + rich(it.meta) + '</div></div><i class="dt-chev"></i></summary>' +
+      '<div class="pr-label">' + rich(d.steps_label) + '</div><ol class="pr-steps">' + it.steps.map(s => '<li>' + rich(s) + '</li>').join('') + '</ol>' +
+      it.rows.map(r => '<div class="pr-row"><div class="pr-key">' + rich(r.label) + '</div><div class="pr-risk">' + rich(r.risk) + '</div>' +
+        '<button type="button" class="pr-show">' + rich(d.show_label) + '</button>' +
+        '<div class="pr-answer"><p>' + rich(r.text) + '</p>' + r.refs.map(x => '<div class="pr-ref ' + esc(x.kind) + '">' + rich(x.text) + '</div>').join('') + '</div></div>').join('') +
+      (it.notes || []).map(n => '<div class="pr-note' + (n.tone === 'risk' || n.tone === 'good' ? ' t-' + n.tone : '') + '"><b>' + rich(n.label) + '</b> ' + rich(n.text) + '</div>').join('') +
+      '</details>').join('') + '</div>').join('');
+  const AFTER = {
+    'ron-procedures': el => {
+      const box = el.querySelector('.pr-switch input');
+      box.addEventListener('change', () => {
+        el.classList.toggle('recall', box.checked);
+        el.querySelectorAll('.pr-row.open').forEach(r => r.classList.remove('open'));
+      });
+      el.addEventListener('click', e => { const b = e.target.closest('.pr-show'); if (b) b.parentElement.classList.add('open'); });
+    }
+  };
+
+  /* {price, price_label, value_label, delta_label, points:[{key, label, value, caption}], start}
+     The price goes into the crystal, one ray per scenario comes out: green above the price, red below it. Tap a scenario to switch */
+  R['ron-prism'] = d => {
+    const pts = d.points, all = pts.map(p => p.value).concat(d.price), lo = Math.min(0, ...all), hi = Math.max(...all);
+    let ys = pts.map(p => 190 - (p.value - lo) / ((hi - lo) || 1) * 166);
+    const o = ys.map((_, i) => i).sort((a, b) => ys[a] - ys[b]);
+    for (let k = 1; k < o.length; k++) if (ys[o[k]] - ys[o[k - 1]] < 30) ys[o[k]] = ys[o[k - 1]] + 30;
+    const over = Math.max(0, ys[o[o.length - 1]] - 208); if (over) ys = ys.map(y => y - over);
+    const col = v => (v >= d.price ? 'good' : 'risk');
+    const n = ++prisms, id = k => 'px' + n + k;
+    const stop = (c, at, op) => '<stop offset="' + at + '" style="stop-color:' + c + (op != null ? ';stop-opacity:' + op : '') + '"/>';
+    const w = v => Math.max(62, usd(v).length * 8.8 + 18);
+    return '<div class="px-seg" role="group">' + pts.map(p => '<button type="button">' + rich(p.label) + '</button>').join('') + '</div>' +
+      '<svg class="px-scene" viewBox="0 0 390 226" role="img" aria-label="' + esc(d.price_label + ' ' + usd(d.price) + '. ' + pts.map(p => p.label + ' ' + usd(p.value)).join(', ')) + '"><defs>' +
+      '<linearGradient id="' + id('in') + '" x1="1" x2="0">' + stop('var(--ron-ink)', 0) + stop('var(--ron-p3)', 1) + '</linearGradient>' +
+      ['good', 'risk'].map(k => { const c = k === 'good' ? 'var(--ron-gain)' : 'var(--ron-loss)'; return '<linearGradient id="' + id(k) + '" gradientUnits="userSpaceOnUse" x1="212" x2="0" y1="0" y2="0">' + stop(c, 0, .12) + stop(c, .4) + stop(c, 1) + '</linearGradient>'; }).join('') +
+      '<linearGradient id="' + id('off') + '" gradientUnits="userSpaceOnUse" x1="212" x2="0" y1="0" y2="0">' + stop('var(--ron-p3)', 0, .1) + stop('var(--ron-p3)', .5, .45) + stop('var(--ron-p3)', 1, .45) + '</linearGradient>' +
+      '<linearGradient id="' + id('a') + '" x1="0" y1="0" x2="1" y2="1">' + stop('#fff', 0) + stop('var(--ron-p4b)', 1) + '</linearGradient>' +
+      '<linearGradient id="' + id('b') + '" x1="1" y1="0" x2="0" y2="1">' + stop('var(--ron-p4)', 0) + stop('#fff', 1) + '</linearGradient>' +
+      '<linearGradient id="' + id('c') + '" x1="0" y1="0" x2="0" y2="1">' + stop('var(--ron-p3)', 0, .8) + stop('#fff', 1) + '</linearGradient></defs>' +
+      '<path d="M390 126L262 112" stroke="url(#' + id('in') + ')" stroke-width="3.5"/><text x="384" y="150" text-anchor="end" class="px-price">' + usd(d.price) + '</text>' +
+      '<text x="384" y="168" text-anchor="start" direction="rtl" class="px-plab">' + esc(d.price_label) + '</text>' +
+      pts.map((p, i) => { const y0 = 100 + o.indexOf(i) * 8, y = ys[i]; return '<path class="px-ray" data-on="url(#' + id(col(p.value)) + ')" data-off="url(#' + id('off') + ')" d="M212 ' + (y0 - 4) + 'L0 ' + (y - 7) + 'V' + (y + 7) + 'L212 ' + (y0 + 4) + 'Z"/>'; }).join('') +
+      '<path d="M232 34L276 62V150L240 196L204 162V70Z" fill="#fff" opacity=".8"/><path d="M232 34L276 62L242 88L204 70Z" fill="url(#' + id('b') + ')"/><path d="M204 70L242 88L240 196L204 162Z" fill="url(#' + id('a') + ')" opacity=".92"/><path d="M276 62L242 88L240 196L276 150Z" fill="url(#' + id('c') + ')" opacity=".92"/>' +
+      '<path d="M232 34L276 62V150L240 196L204 162V70ZM204 70L242 88L276 62M242 88L240 196" fill="none" class="px-edge"/><path d="M211 80L233 91V120L211 108Z" fill="#fff" opacity=".85"/>' +
+      pts.map((p, i) => '<g><rect x="12" y="' + (ys[i] - 13) + '" width="' + w(p.value) + '" height="26" rx="13" fill="#fff"/><text x="' + (12 + w(p.value) / 2) + '" y="' + (ys[i] + 5) + '" text-anchor="middle" class="px-val">' + usd(p.value) + '</text></g>').join('') +
+      '</svg><div class="px-card ron-card" aria-live="polite"><div class="px-k"></div><div class="px-big"></div><p class="px-cap"></p></div>';
+  };
+  let prisms = 0;
+  AFTER['ron-prism'] = (el, d) => {
+    const btn = [...el.querySelectorAll('.px-seg button')], ray = [...el.querySelectorAll('.px-ray')], big = el.querySelector('.px-big');
+    let cur = null, raf = 0;
+    const pick = i => {
+      const p = d.points[i], mos = (p.value - d.price) / Math.abs(p.value || 1) * 100, from = cur == null ? p.value : cur, t0 = performance.now();
+      btn.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+      ray.forEach((r, j) => r.setAttribute('fill', i === j ? r.dataset.on : r.dataset.off));
+      el.querySelector('.px-k').innerHTML = rich(d.value_label + ' ' + p.label);
+      el.querySelector('.px-cap').innerHTML = (p.value > 0 ? '<b class="' + (mos >= 0 ? 'ron-gain' : 'ron-loss') + '">' + num(pct(mos)) + '</b> ' + rich(d.delta_label) + '. ' : '') + rich(p.caption);
+      cancelAnimationFrame(raf);
+      const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const step = t => { const k = still ? 1 : Math.min(1, Math.max(0, t - t0) / 500); cur = k === 1 ? p.value : from + (p.value - from) * (1 - (1 - k) ** 3); big.innerHTML = num(usd(cur)); if (k < 1) raf = requestAnimationFrame(step); };
+      step(cur == null ? t0 + 1000 : t0);
+    };
+    btn.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    const base = d.points.findIndex(p => p.key === (d.start || 'base'));
+    pick(base < 0 ? 0 : base);
+  };
+
+  /* {prefix, unit, cols:[{label, value, src, tone}], note} · one column per period, the last one marked; tap another to read it */
+  R['ron-columns'] = d => {
+    const top = Math.max(...d.cols.map(c => c.value), 0) || 1;
+    return '<div class="co" dir="ltr">' + d.cols.map(c => '<button type="button" class="' + esc(c.tone || '') + '" aria-label="' + esc(c.label + ', ' + c.value.toLocaleString('en-US')) + '"><span class="co-v">' + c.value.toLocaleString('en-US') + '</span><i style="height:' + (Math.max(0, c.value) / top * 112).toFixed(1) + 'px"></i><span>' + rich(c.label) + '</span></button>').join('') + '</div><p class="co-read" aria-live="polite"></p>' + (d.note ? '<p class="mx-note">' + rich(d.note) + '</p>' : '');
+  };
+  AFTER['ron-columns'] = (el, d) => {
+    const b = [...el.querySelectorAll('.co button')];
+    const pick = i => {
+      const c = d.cols[i]; b.forEach((x, j) => x.setAttribute('aria-pressed', i === j));
+      el.querySelector('.co-read').innerHTML = num(esc(c.label)) + ': ' + num(esc((d.prefix || '') + c.value.toLocaleString('en-US') + (d.suffix || ''))) + (d.unit ? ' ' + rich(d.unit) : '') + (c.src ? ' ' + src(c.src) : '') + (c.text ? '. ' + rich(c.text) : '');
+    };
+    b.forEach((x, i) => x.addEventListener('click', () => pick(i)));
+    pick(b.length - 1);
+  };
+
+  /* {search_label, all_label, empty, always_label, filters:[{key, label}],
+      groups:[{title, note, items:[{no, title, meta, tags:[key], heads, one, steps:[{title, text, ref, tone}], always:[same], notes:[{label, text, tone}]}]}]}
+     A process on one line: every stage holds its items, and an item opens to its own line. heads 'tree': title is the case, text is the outcome */
+  R['ron-timeline'] = d => {
+    const ref = s => (s ? '<span class="tm-ref">' + esc(s).replace(/\d+(?:[.\u2013-]\d+)+/g, '<span class="ron-num">$&</span>') + '</span>' : '');
+    const step = s => '<li' + (s.tone === 'risk' || s.tone === 'good' ? ' class="t-' + s.tone + '"' : '') + '><div class="tm-line"><b>' + rich(s.title) + '</b>' + ref(s.ref) + '</div>' + (s.text ? '<p>' + rich(s.text) + '</p>' : '') + '</li>';
+    return (d.search_label ? '<input class="tm-find" type="search" id="tm-find" autocomplete="off" placeholder="' + esc(d.search_label) + '" aria-label="' + esc(d.search_label) + '">' : '') +
+      (d.filters ? '<div class="tm-filters" role="group"><button type="button" data-key="" aria-pressed="true">' + rich(d.all_label) + '</button>' + d.filters.map(f => '<button type="button" data-key="' + esc(f.key) + '" aria-pressed="false">' + rich(f.label) + '</button>').join('') + '</div>' : '') +
+      '<p class="tm-empty" role="status" hidden>' + rich(d.empty) + '</p>' +
+      d.groups.map(g => '<section class="tm-stage"><h3>' + rich(g.title) + '</h3>' + (g.note ? '<p class="tm-note">' + rich(g.note) + '</p>' : '') + '<div class="tm-list">' + g.items.map(it =>
+        '<details class="tm" data-tags="' + esc((it.tags || []).join(' ')) + '"><summary><span class="tm-no">' + rich(it.no) + '</span><div><div class="dt-title">' + rich(it.title) + '</div><div class="dt-meta">' + rich(it.meta) + '</div></div><i class="dt-chev"></i></summary>' +
+        (it.one ? '<p class="tm-one">' + rich(it.one) + '</p>' : '') +
+        '<ol class="tm-steps' + (it.heads === 'tree' ? ' tree' : '') + '">' + it.steps.map(step).join('') + '</ol>' +
+        (it.always && it.always.length ? '<div class="tm-always"><h4>' + rich(d.always_label) + '</h4><ul>' + it.always.map(step).join('') + '</ul></div>' : '') +
+        (it.notes || []).map(n => '<div class="pr-note' + (n.tone === 'risk' || n.tone === 'good' ? ' t-' + n.tone : '') + '"><b>' + rich(n.label) + '</b> ' + rich(n.text) + '</div>').join('') +
+        '</details>').join('') + '</div></section>').join('');
+  };
+  AFTER['ron-timeline'] = el => {
+    const find = el.querySelector('.tm-find'), btn = [...el.querySelectorAll('.tm-filters button')], items = [...el.querySelectorAll('.tm')].map(n => ({ n, text: n.textContent }));
+    let key = '';
+    const run = () => {
+      const q = find ? find.value.trim() : '';
+      items.forEach(({ n, text }) => { n.hidden = !!(key && !n.dataset.tags.split(' ').includes(key)) || !!(q && !text.includes(q)); });
+      el.querySelectorAll('.tm-stage').forEach(s => { s.hidden = !s.querySelector('.tm:not([hidden])'); });
+      el.querySelector('.tm-empty').hidden = items.some(i => !i.n.hidden);
+    };
+    if (find) find.addEventListener('input', run);
+    btn.forEach(b => b.addEventListener('click', () => { key = b.dataset.key; btn.forEach(x => x.setAttribute('aria-pressed', x === b)); run(); }));
+  };
+
+  /* [{title, date, url}] */
+  R['ron-links'] = list => list.filter(l => /^https:/.test(l.url)).map(l =>
+    '<a class="lk" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="lk-title">' + rich(l.title) + '</span><span class="lk-date">' + num(esc(l.date)) + '</span></a>').join('');
+
+  R['ron-sources'] = s =>
+    '<div>מקורות: ' + rich(s) + '</div><div class="so-legend">' +
+    '<span><i style="background:var(--ron-ink-2)"></i>עובדה: מדוח או הודעה</span>' +
+    '<span><i style="background:var(--ron-accent)"></i>הנחיה: מה שההנהלה אמרה</span>' +
+    '<span><i style="background:var(--ron-est)"></i>הערכה: חישוב או הנחה של המודל</span></div>';
+
+  Object.keys(R).forEach(name => {
+    if (customElements.get(name)) return;
+    customElements.define(name, class extends HTMLElement {
+      set data(d) { this._d = d; this.innerHTML = d == null ? '' : R[name](d); if (d != null && AFTER[name]) AFTER[name](this, d); }
+      get data() { return this._d; }
+    });
+  });
+
+  const toast = msg => {
+    const t = document.createElement('ion-toast');
+    t.message = msg; t.duration = 1800; t.position = 'top';
+    document.body.appendChild(t);
+    if (t.present) t.present();
+    t.addEventListener('ionToastDidDismiss', () => t.remove());
+  };
+
+  /* Tabs: <ion-tab-button tab="x"> shows <section data-tab="x"> and hides the rest.
+     The open tab is kept in the address as #x, so a link can open a tab directly. */
+  const tabs = () => {
+    const bar = document.querySelector('ion-tab-bar');
+    if (!bar) return;
+    const panes = [...document.querySelectorAll('[data-tab]')];
+    const names = [...bar.querySelectorAll('ion-tab-button')].map(b => b.getAttribute('tab'));
+    const show = (name, scroll) => {
+      if (!panes.some(p => p.dataset.tab === name)) { toast(bar.dataset.empty || 'המסך הזה עוד לא מוכן'); return false; }
+      panes.forEach(p => { p.hidden = p.dataset.tab !== name; });
+      bar.selectedTab = name;
+      try { history.replaceState(null, '', '#' + name); } catch (e) {}
+      const c = document.querySelector('ion-content');
+      if (scroll && c && c.scrollToTop) c.scrollToTop(0);
+      return true;
+    };
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('ion-tab-button');
+      if (!b) return;
+      const name = b.getAttribute('tab');
+      if (!show(name, true)) bar.selectedTab = panes.find(p => !p.hidden)?.dataset.tab || names[0];
+    });
+    const start = location.hash.slice(1);
+    if (!(start && names.includes(start) && show(start, false))) show(names[0], false);
+  };
+
+  const boot = () => {
+    if (location.hostname === 'ron-apps.vercel.app') document.querySelectorAll('[data-ron-home]').forEach(el => { el.hidden = false; });
+    const block = document.getElementById('ron-data');
+    let data = null;
+    if (block) {
+      try { data = JSON.parse(block.textContent); }
+      catch (e) {
+        const p = document.createElement('p');
+        p.className = 'ron-sub';
+        p.textContent = 'הנתונים בקובץ לא תקינים: ' + e.message;
+        (document.querySelector('.ron-page') || document.body).prepend(p);
+      }
+    }
+    if (data) window.RonUI.mount(document, data);
+    tabs();
+  };
+
+  window.RonUI = {
+    version: '0.5.0',
+    format: { usd, signed, pct, rich },
+    toast,
+    mount(root, data) {
+      root.querySelectorAll('[data-bind]').forEach(el => { el.data = get(data, el.dataset.bind); });
+      root.querySelectorAll('[data-text]').forEach(el => { el.innerHTML = rich(get(data, el.dataset.text)); });
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<!-- סרט הביקורת: מקום לכפתור התפריט, ובמסך רחב מקום לתפריט הקבוע בצד -->
+<style>
+.topbar-inner{display:flex;align-items:center;padding-inline:4px}
+@media(min-width:1180px){body.sm-ready ion-app{right:var(--sm-w,292px);left:0;width:auto}}
+@media print{body.sm-ready ion-app{right:0}}
+</style>
+</head>
+<body>
+<ion-app>
+  <ion-header translucent="true">
+    <ion-toolbar>
+      <div slot="start" class="topbar-inner"></div>
+      <ion-title>נהלים מבססים</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content fullscreen="true">
+    <ion-header collapse="condense">
+      <ion-toolbar><ion-title size="large">נהלים מבססים</ion-title></ion-toolbar>
+    </ion-header>
+
+    <main class="ron-page">
+      <p class="ron-sub" data-text="meta.subtitle"></p>
+      <p class="ron-fresh" data-text="meta.fresh"></p>
+
+      <section data-tab="table">
+        <h2 class="ron-h">המצג אומר מאיפה להתחיל</h2>
+        <ron-note data-bind="rule"></ron-note>
+        <h2 class="ron-h">שבעה מצגים, שבעה כיוונים</h2>
+        <ron-table data-bind="method"></ron-table>
+        <h2 class="ron-h">כל הסעיפים במבט אחד</h2>
+        <ron-table data-bind="matrix"></ron-table>
+        <h2 class="ron-h">תקן <span class="ron-num">500</span> נותן כלים, לא נהלים</h2>
+        <ron-table data-bind="tech"></ron-table>
+      </section>
+
+      <section data-tab="work" hidden>
+        <h2 class="ron-h">נכנסים ללקוח: מה עושים בכל סעיף</h2>
+        <ron-procedures data-bind="proc"></ron-procedures>
+      </section>
+
+      <section data-tab="mark" hidden>
+        <h2 class="ron-h">מסמנים מקום, לא כותבים נהלים</h2>
+        <ron-note data-bind="warn"></ron-note>
+        <h2 class="ron-h">אם מסמנים רק מעט, אלה הסעיפים</h2>
+        <ron-table data-bind="top"></ron-table>
+        <h2 class="ron-h">כל הסעיפים שהטבלה נשענת עליהם</h2>
+        <ron-table data-bind="full"></ron-table>
+      </section>
+
+      <section data-tab="exam" hidden>
+        <h2 class="ron-h">נוהל טוב כולל מדגם, מסמך ומצג</h2>
+        <ron-note data-bind="answer"></ron-note>
+        <h2 class="ron-h">כך זה כבר נשאל</h2>
+        <ron-rows data-bind="exam"></ron-rows>
+      </section>
+
+      <p class="ron-fresh" style="margin-top:20px">מקורות: <span data-text="sources"></span></p>
+    </main>
+  </ion-content>
+
+  <ion-footer>
+    <ion-tab-bar data-empty="המסך הזה עוד לא מוכן">
+      <ion-tab-button tab="table"><svg class="ron-icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg><ion-label>הטבלה</ion-label></ion-tab-button>
+      <ion-tab-button tab="work"><svg class="ron-icon" viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg><ion-label>בפועל</ion-label></ion-tab-button>
+      <ion-tab-button tab="mark"><svg class="ron-icon" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><ion-label>לסימון</ion-label></ion-tab-button>
+      <ion-tab-button tab="exam"><svg class="ron-icon" viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18zM14 7l3 3"/></svg><ion-label>במבחן</ion-label></ion-tab-button>
+    </ion-tab-bar>
+  </ion-footer>
+</ion-app>
+
+<!-- The page's content. Updates change only this block. -->
+<script type="application/json" id="ron-data">
+{
+ "meta": {
+  "subtitle": "[[28]] סעיפים: מה עושים בפועל, ומה מזה כתוב בספר",
+  "fresh": "העמודים לפי קובץ התקנים, חלק א', [[2026]]. המספר הוא העמוד המודפס בתחתית הדף"
+ },
+ "rule": {
+  "summary": "כל נוהל הוא משפט אחד: בוחרים מדגם ממקום אחד, ומשווים אותו למסמך במקום אחר. המצג אומר לך מאיפה להתחיל.",
+  "more": [
+   "קיום: אני חושש שרשמו משהו שלא קיים. לכן מתחילים ממה שרשום, ומחפשים הוכחה בחוץ.",
+   "שלמות: אני חושש שלא רשמו משהו. אי אפשר למצוא חוסר בתוך הרשימה, ולכן מתחילים מבחוץ ומחפשים בספרים.",
+   "הערכה: הדבר קיים ורשום, והשאלה היא אם הסכום נכון. לכן מחפשים מה קרה אחרי המאזן, או בודקים את ההנחות.",
+   "הכיוון הזה כתוב בספר: תקן [[330]] סעיף [[54]], עמ' [[300]]."
+  ]
+ },
+ "method": {
+  "cols": [
+   {
+    "label": "מצג"
+   },
+   {
+    "label": "מאיפה מתחילים"
+   },
+   {
+    "label": "לאן הולכים"
+   },
+   {
+    "label": "הדוגמה הקלאסית"
+   }
+  ],
+  "rows": [
+   {
+    "cells": [
+     "קיום, התרחשות",
+     "מהספרים",
+     "אל המסמך, הנכס או הלקוח",
+     "יתרת לקוח, ואז אישור יתרה"
+    ]
+   },
+   {
+    "cells": [
+     "שלמות",
+     "מהמסמך או מהשטח",
+     "אל הספרים",
+     "תשלום בינואר, ואז האם נרשם ספק"
+    ]
+   },
+   {
+    "cells": [
+     "הערכה",
+     "מהמספר שנרשם",
+     "אל מה שהוא באמת שווה",
+     "מחיר מכירה אחרי המאזן"
+    ]
+   },
+   {
+    "cells": [
+     "דיוק",
+     "מהסכום שבספרים",
+     "אל חוזה ומחירון, וחישוב מחדש",
+     "כמות כפול מחיר"
+    ]
+   },
+   {
+    "cells": [
+     "חתך",
+     "ממסמכים סביב [[31.12]]",
+     "אל תאריך הרישום",
+     "תעודת משלוח אחרונה"
+    ]
+   },
+   {
+    "cells": [
+     "זכויות ומחויבויות",
+     "מהנכס או החוב",
+     "אל מסמך בעלות",
+     "נסח טאבו, אישור בנק"
+    ]
+   },
+   {
+    "cells": [
+     "מיון",
+     "מהכרטיס",
+     "אל מהות העסקה",
+     "תיקון או מכונה חדשה"
+    ]
+   }
+  ],
+  "wide": true
+ },
+ "matrix": {
+  "cols": [
+   {
+    "label": "סעיף"
+   },
+   {
+    "label": "קיום או התרחשות"
+   },
+   {
+    "label": "שלמות"
+   },
+   {
+    "label": "הערכה ודיוק"
+   },
+   {
+    "label": "חתך"
+   }
+  ],
+  "rows": [
+   {
+    "cells": [
+     "לקוחות",
+     "אישור יתרה ישירות מהלקוח",
+     "תעודות משלוח של סוף השנה מול הספרים",
+     "גיול ותקבולים אחרי המאזן",
+     "משלוחים לפני ואחרי [[31.12]]"
+    ]
+   },
+   {
+    "cells": [
+     "מלאי",
+     "נוכחות בספירה: מהרשימה למדף",
+     "מהמדף לרשימה",
+     "חשבונית ספק לעלות, מחיר מכירה אחרי המאזן",
+     "תעודות אחרונות לפני ואחרי הספירה"
+    ]
+   },
+   {
+    "cells": [
+     "מזומנים ובנקים",
+     "אישור ישיר מהבנק",
+     "אישור מכל בנק, גם ביתרה אפס",
+     "שער יציג ל־[[31.12]]",
+     "התאמת בנק מול דף ינואר"
+    ]
+   },
+   {
+    "cells": [
+     "רכוש קבוע",
+     "רואים את הנכס פיזית",
+     "מהמפעל לרשימה, וכרטיס תיקונים",
+     "חישוב פחת וסימני ירידת ערך",
+     "תאריך הפעלה מול תחילת פחת"
+    ]
+   },
+   {
+    "cells": [
+     "נכסים בלתי מוחשיים ופיתוח",
+     "תנאי הכרה מול תוכנית ופרוטוקול",
+     "לא העיקר כאן",
+     "אורך חיים ומודל ירידת ערך",
+     "לא העיקר כאן"
+    ]
+   },
+   {
+    "cells": [
+     "מוניטין",
+     "לא העיקר כאן",
+     "לא העיקר כאן",
+     "שיטה, נתונים, הנחות, רגישות, מומחה",
+     "לא העיקר כאן"
+    ]
+   },
+   {
+    "cells": [
+     "נדל\"ן להשקעה",
+     "נסח טאבו וביקור בנכס",
+     "לא העיקר כאן",
+     "הערכת שמאי: נתונים והנחות",
+     "לא העיקר כאן"
+    ]
+   },
+   {
+    "cells": [
+     "השקעות וניירות ערך",
+     "אישור מהברוקר",
+     "תנועות הברוקר מול הספרים",
+     "מחיר בורסה או מודל",
+     "לא העיקר כאן"
+    ]
+   },
+   {
+    "cells": [
+     "ספקים",
+     "חשבונית ותשלום אחרי המאזן",
+     "תשלומים בינואר, כרטסת מהספק",
+     "חשבונית מול הזמנה, שער יציג",
+     "תעודות כניסה סביב [[31.12]]"
+    ]
+   },
+   {
+    "cells": [
+     "הוצאות לשלם",
+     "חוזה או הזמנה",
+     "חשבוניות ותשלומים בינואר",
+     "חישוב מחדש מול חשבונית שהגיעה",
+     "לאיזה חודש שייך השירות"
+    ]
+   },
+   {
+    "cells": [
+     "הפרשות ותביעות משפטיות",
+     "כתב תביעה לכל סכום",
+     "פרוטוקולים והוצאות משפטיות",
+     "מכתב מעורך הדין",
+     "עדכון עד תאריך הדוח"
+    ]
+   },
+   {
+    "cells": [
+     "הפרשה לאחריות",
+     "לא העיקר כאן",
+     "חוזי מכירה עם אחריות",
+     "תיקונים בפועל מול הפרשה קודמת",
+     "לא העיקר כאן"
+    ]
+   },
+   {
+    "cells": [
+     "התחייבויות לעובדים",
+     "לא העיקר כאן",
+     "מרשימת השכר לקובץ האקטואר",
+     "הנחות, שיטה ונתונים",
+     "לא העיקר כאן"
+    ]
+   },
+   {
+    "cells": [
+     "הלוואות ואג\"ח",
+     "אישור מהמלווה",
+     "אישור מכל הבנקים, תשלומי ריבית",
+     "חישוב ריבית לפי ההסכם",
+     "לא העיקר כאן"
+    ]
+   },
+   {
+    "cells": [
+     "מקדמות והכנסות מראש",
+     "אספקה מול חוזה",
+     "תקבולי דצמבר מול אספקה",
+     "חלוקה לפי תקופת החוזה",
+     "לא העיקר כאן"
+    ]
+   },
+   {
+    "cells": [
+     "מסים",
+     "תדפיס מרשות המסים",
+     "שומות והתכתבות",
+     "חישוב מחדש, תחזית לניצול הפסדים",
+     "לא העיקר כאן"
+    ]
+   },
+   {
+    "cells": [
+     "חכירות",
+     "לא העיקר כאן",
+     "תשלומים קבועים בבנק מול חוזים",
+     "חישוב מחדש לפי החוזה",
+     "לא העיקר כאן"
+    ]
+   },
+   {
+    "cells": [
+     "הון עצמי",
+     "פרוטוקול, רשם, בנק",
+     "כל הפרוטוקולים מול הספרים",
+     "מודל תמחור אופציות",
+     "לא העיקר כאן"
+    ]
+   },
+   {
+    "cells": [
+     "הכנסות",
+     "מהספרים להזמנה, משלוח ותקבול",
+     "מתעודות משלוח לספרים",
+     "מחיר מול חוזה, חישוב מחדש",
+     "משלוחים וזיכויים סביב [[31.12]]"
+    ]
+   },
+   {
+    "cells": [
+     "הכנסות מפרויקטים",
+     "הזמנות שינוי חתומות",
+     "הזמנות שינוי מול הספרים",
+     "אומדן עלויות ושיעור השלמה",
+     "לאורך זמן או בנקודת זמן"
+    ]
+   },
+   {
+    "cells": [
+     "קניות ועלות המכר",
+     "הזמנה, כניסה, חשבונית, תשלום",
+     "מתעודת כניסה לספרים",
+     "חשבונית מול הזמנה",
+     "תעודות כניסה סביב [[31.12]]"
+    ]
+   },
+   {
+    "cells": [
+     "הוצאות הנהלה, מכירה וכלליות",
+     "חשבונית, חוזה, הוכחת שירות",
+     "חשבוניות אחרי המאזן",
+     "חוזה כפול [[12]], השוואה חודשית",
+     "תקופה שעל החשבונית"
+    ]
+   },
+   {
+    "cells": [
+     "שכר",
+     "חוזה, תיק, נוכחות, חשבונות כפולים",
+     "מרשימת נוכחות לשכר, בונוסים",
+     "תלוש מול חוזה, עובדים כפול ממוצע",
+     "שכר דצמבר בהוצאות לשלם"
+    ]
+   },
+   {
+    "cells": [
+     "הוצאות והכנסות מימון",
+     "לא העיקר כאן",
+     "חיובי ריבית בבנק בלי הלוואה",
+     "הלוואה כפול ריבית",
+     "ריבית צבורה עד [[31.12]]"
+    ]
+   },
+   {
+    "cells": [
+     "צדדים קשורים",
+     "אישור מהצד הקשור",
+     "רשימה עצמאית: רשם, פרוטוקולים",
+     "תנאים מול שוק",
+     "לא העיקר כאן"
+    ]
+   },
+   {
+    "cells": [
+     "פקודות יומן ואומדנים",
+     "פקודות חריגות מול תימוכין",
+     "לא העיקר כאן",
+     "הטיה באומדנים",
+     "פקודות סוף תקופה"
+    ]
+   },
+   {
+    "cells": [
+     "אירועים אחרי המאזן ועסק חי",
+     "לא העיקר כאן",
+     "פרוטוקולים ודוחות ביניים",
+     "הנחות תחזית התזרים",
+     "עד תאריך דוח המבקר"
+    ]
+   },
+   {
+    "cells": [
+     "דוח תזרים מזומנים",
+     "התאמה למאזן ולרווח",
+     "התאמה להנהלת החשבונות",
+     "נוסחאות הקובץ",
+     "תקופת התשלום בפועל"
+    ]
+   }
+  ],
+  "wide": true,
+  "note": "זו גרסת השליפה. הנוסח המלא לתשובה נמצא בלשונית \"בפועל\"."
+ },
+ "tech": {
+  "cols": [
+   {
+    "label": "טכניקה"
+   },
+   {
+    "label": "איפה בספר"
+   },
+   {
+    "label": "דוגמה"
+   }
+  ],
+  "rows": [
+   {
+    "cells": [
+     "בדיקת מסמכים",
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[26]], עמ' [[332]]"
+     },
+     "פותחים חשבונית, חוזה או תעודת משלוח"
+    ]
+   },
+   {
+    "cells": [
+     "בדיקת נכס מוחשי",
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[28]], עמ' [[333]]"
+     },
+     "רואים את המכונה, נוגעים בסחורה"
+    ]
+   },
+   {
+    "cells": [
+     "תצפית",
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[29]], עמ' [[333]]"
+     },
+     "מסתכלים איך העובדים סופרים מלאי"
+    ]
+   },
+   {
+    "cells": [
+     "בירורים",
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[30]], עמ' [[333]]"
+     },
+     "שואלים את מנהל האשראי. אף פעם לא מספיק לבד (סעיף [[32]])"
+    ]
+   },
+   {
+    "cells": [
+     "קבלת אישורים",
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[35]], עמ' [[334]]"
+     },
+     "מכתב ישיר ללקוח, לבנק, לספק"
+    ]
+   },
+   {
+    "cells": [
+     "חישוב בלתי תלוי",
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[36]], עמ' [[334]]"
+     },
+     "מחשבים פחת או ריבית מחדש"
+    ]
+   },
+   {
+    "cells": [
+     "ביצוע בלתי תלוי",
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[37]], עמ' [[334]]"
+     },
+     "בונים בעצמנו את גיול החייבים"
+    ]
+   },
+   {
+    "cells": [
+     "נוהל אנליטי",
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[38]], עמ' [[334]]"
+     },
+     "עובדים כפול שכר ממוצע מול הספרים"
+    ]
+   }
+  ]
+ },
+ "proc": {
+  "steps_label": "מה עושים בפועל",
+  "recall_label": "מצב שינון: להסתיר את הנהלים",
+  "show_label": "הצג את הנוהל",
+  "groups": [
+   {
+    "title": "נכסים",
+    "items": [
+     {
+      "title": "לקוחות",
+      "meta": "כסף שלקוחות חייבים לחברה ביום המאזן.",
+      "steps": [
+       "מבקשים מהנהלת החשבונות רשימת יתרות לקוחות ל־[[31.12]], ובודקים שהסך שווה למספר שבמאזן.",
+       "בוחרים את מי לבדוק: הלקוחות הגדולים, החריגים, ומדגם מהשאר.",
+       "שולחים להם בעצמנו מכתב: \"לפי הספרים אתם חייבים [[X]], נא לאשר\". התשובה חוזרת ישירות אלינו, לא דרך החברה.",
+       "מי שלא ענה: פותחים את דפי הבנק של ינואר ופברואר ובודקים אם שילם, ומבקשים תעודת משלוח חתומה.",
+       "עוברים עם מנהל הכספים על דוח הגיול, ושואלים על כל חוב ישן: למה לא שולם, ומה ההוכחה שישולם."
+      ],
+      "rows": [
+       {
+        "label": "קיום",
+        "risk": "החוב לא קיים, או שהלקוח בדוי.",
+        "text": "בוחרים לקוחות מהיתרות שבספרים ושולחים להם ישירות בקשת אישור יתרה. מי שלא ענה: בודקים תקבול ממנו אחרי המאזן בדף הבנק, ותעודת משלוח חתומה.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[505]] סעיפים [[14]], [[32]], [[33]], עמ' [[349]], [[352]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה",
+        "risk": "החוב קיים אבל לא ישולם, וההפרשה קטנה מדי.",
+        "text": "לוקחים את החובות הישנים מדוח הגיול ובודקים לכל אחד אם נכנס תקבול אחרי המאזן, מה כתוב בהתכתבות איתו ומה אומר עורך הדין. משווים את ההפרשה של שנה שעברה למה שבאמת לא נגבה.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיפים [[15]], [[21]], [[24]], עמ' [[384]], [[385]], [[386]]. תקן [[520]] סעיף [[15]], עמ' [[362]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "דיוק הגיול",
+        "risk": "חוב ישן מופיע בדוח הגיול כחדש.",
+        "text": "בוחרים חשבוניות מדוח הגיול ומשווים את התאריך שבדוח לתאריך שעל החשבונית. מחשבים מחדש את הגיול.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[37]], עמ' [[334]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות וחתך",
+        "risk": "מכירה של דצמבר לא נרשמה, או מכירה של ינואר נרשמה בדצמבר.",
+        "text": "לוקחים תעודות משלוח מהימים שלפני [[31.12]] ואחריו, ומשווים לתאריך שבו נרשמה כל חשבונית בכרטיס הלקוח.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[505]] סעיף [[33]], עמ' [[352]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "זכויות",
+        "risk": "החוב נמכר לגורם אחר או משועבד.",
+        "text": "קוראים הסכמי ניכיון ומכירת חובות, ומבקשים מהבנק אישור הכולל בטחונות ושעבודים.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[505]] סעיף [[6]], עמ' [[347]]",
+          "kind": "tech"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "אישור יתרה מוכיח שהחוב קיים. הוא לא מוכיח שהלקוח ישלם ([[505]] סעיף [[14]]).",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "title": "מלאי",
+      "meta": "הסחורה, חומרי הגלם והתוצרת שיש לחברה ביום המאזן.",
+      "steps": [
+       "לפני הספירה קוראים את הוראות הספירה של החברה ומחליטים לאילו מחסנים נוסעים.",
+       "מגיעים למחסן ביום הספירה ומסתכלים איך העובדים סופרים. אנחנו לא סופרים הכול במקומם.",
+       "סופרים בעצמנו מדגם לשני הכיוונים: מהרשימה למדף, ומהמדף לרשימה.",
+       "פותחים קופסאות, מחפשים אבק, פריטים פגומים וסחורה של אחרים, ורושמים את מספרי תעודות המשלוח והכניסה האחרונות.",
+       "חוזרים למשרד: בודקים שהרשימה הסופית תואמת את הספירה, ואז בודקים מחירים, גם עלות וגם מחיר מכירה."
+      ],
+      "rows": [
+       {
+        "label": "קיום",
+        "risk": "המלאי שבספרים לא נמצא במחסן.",
+        "text": "נוכחים בספירה, בוחרים פריטים מרשימת המלאי והולכים למצוא אותם על המדף.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[501]] סעיפים [[5]], [[9]], [[13]], עמ' [[336]], [[337]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות",
+        "risk": "יש סחורה במחסן שלא נרשמה.",
+        "text": "בוחרים פריטים מהמדף ומחפשים אותם ברשימת הספירה. אחר כך משווים את גיליונות הספירה לרשימה הסופית.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[501]] סעיפים [[13]], [[17]], עמ' [[337]], [[338]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: עלות",
+        "risk": "מחיר העלות ליחידה שגוי.",
+        "text": "בוחרים פריטים מרשימת המלאי ומשווים את העלות לחשבונית הספק. בתוצרת בודקים גם את תמחיר הייצור, ומחשבים מחדש כמות כפול מחיר.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[36]], עמ' [[334]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: שווי מימוש",
+        "risk": "המלאי ישן, פגום או נמכר בפחות מהעלות.",
+        "text": "משווים את העלות למחיר בחשבוניות המכירה של ינואר ופברואר, פחות עלויות מכירה. מאתרים פריטים שלא זזו, ובודקים מכירות עבר, צבר הזמנות ותחזיות ענף.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיפים [[14]], [[24]], עמ' [[384]], [[386]]. תקן [[501]] סעיף [[12]], עמ' [[337]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "חתך",
+        "risk": "סחורה נספרה אבל הקנייה לא נרשמה, או נמכרה ועדיין רשומה במלאי.",
+        "text": "רושמים בספירה את תעודות הכניסה והמשלוח האחרונות, ובודקים שכל אחת נרשמה בתקופה הנכונה.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[501]] סעיפים [[14]], [[12]], עמ' [[337]], [[338]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "זכויות",
+        "risk": "הסחורה במחסן שייכת למישהו אחר, או שלנו ונמצאת אצל אחר.",
+        "text": "מזהים בספירה מלאי במשגור. לסחורה שלנו אצל צד שלישי מבקשים ממנו אישור על הכמות והמצב, ואם היא מהותית שוקלים להיות נוכחים שם.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[501]] סעיפים [[12]], [[18]], עמ' [[337]], [[338]]. תקן [[505]] סעיף [[15]], עמ' [[349]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "ספירה מוכיחה שהמלאי קיים, לא שהוא שווה את הסכום. ואם ספרו בתאריך אחר, חייבים לבדוק את הכניסות והיציאות שבין הספירה ל־[[31.12]].",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "אביב [[2022]], שאלה [[7]]: מלאי."
+       }
+      ]
+     },
+     {
+      "title": "מזומנים ובנקים",
+      "meta": "הכסף בבנק ובקופה.",
+      "steps": [
+       "שולחים לכל בנק שהחברה עובדת איתו בקשת אישור, גם לבנק עם יתרה אפס.",
+       "מקבלים מהחברה התאמת בנק: היתרה בספרים, היתרה בבנק, ומה מסביר את ההפרש.",
+       "לוקחים את דף הבנק של ינואר ובודקים שההפרשים באמת נפרעו.",
+       "אם יש קופה מהותית, סופרים אותה ליד הקופאי ומחתימים אותו."
+      ],
+      "rows": [
+       {
+        "label": "קיום",
+        "risk": "הכסף לא נמצא בבנק.",
+        "text": "שולחים ישירות לבנק בקשת אישור יתרה, ומשווים לספרים ולהתאמת הבנק. קופה סופרים.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[505]] סעיף [[6]], עמ' [[347]]. תקן [[240]] נספח [[2]], עמ' [[153]] עד [[155]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות",
+        "risk": "יש חשבון בנק, הלוואה או ערבות שלא נרשמו.",
+        "text": "מבקשים אישור מכל בנק שהחברה עבדה איתו בשנה, גם עם יתרה אפס, הכולל הלוואות, ערבויות ונגזרים.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[505]] סעיף [[6]], עמ' [[347]]. תקן [[550]] סעיף [[9]], עמ' [[410]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה",
+        "risk": "מט\"ח תורגם בשער לא נכון.",
+        "text": "מחשבים מחדש את יתרת המט\"ח לפי השער היציג של [[31.12]].",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[36]], עמ' [[334]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "חתך",
+        "risk": "אותו כסף נספר בשני חשבונות, או תקבול של ינואר נרשם בדצמבר.",
+        "text": "לוקחים העברות בין חשבונות וצ'קים פתוחים מהתאמת הבנק, ובודקים בדף הבנק של ינואר באיזה תאריך נפרעו.",
+        "refs": [
+         {
+          "text": "לא כתוב בספר, צריך לזכור",
+          "kind": "none"
+         }
+        ]
+       },
+       {
+        "label": "זכויות והצגה",
+        "risk": "הכסף משועבד או חסום ומוצג כמזומן רגיל.",
+        "text": "קוראים באישור הבנק את סעיף השעבודים, ובודקים שהפיקדון עומד בהגדרת מזומנים ושווי מזומנים.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[505]] סעיף [[6]], עמ' [[347]]",
+          "kind": "tech"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "הבנק הוא גם המקור הכי טוב למצוא דברים שההנהלה לא סיפרה: הלוואות, ערבויות ושעבודים.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "title": "רכוש קבוע",
+      "meta": "מכונות, רכבים, ציוד, קרקע ומבנים.",
+      "steps": [
+       "מקבלים טבלת תנועה: יתרת פתיחה, קניות, מכירות, פחת, יתרת סגירה.",
+       "לוקחים את הקניות הגדולות של השנה ופותחים חשבונית, הזמנה והעברה בנקאית.",
+       "הולכים למפעל, מוצאים את המכונה לפי המספר הסידורי, ורואים אם היא פועלת.",
+       "עוברים על הוצאות התיקונים ומחפשים שם משהו שבעצם היה צריך להיות נכס, ולהפך."
+      ],
+      "rows": [
+       {
+        "label": "קיום",
+        "risk": "הנכס לא קיים, נמכר או נגנב.",
+        "text": "בוחרים נכסים מכרטיס הרכוש הקבוע והולכים לראות אותם פיזית, כולל מספר סידורי ומצב.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[28]], עמ' [[333]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות",
+        "risk": "נכס נקנה ונרשם כהוצאה, או עומד במפעל ולא רשום.",
+        "text": "בוחרים מכונות במפעל ומחפשים אותן ברשימת הנכסים. עוברים על כרטיס תיקונים ואחזקה ופותחים חשבוניות גדולות.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "זכויות",
+        "risk": "הנכס לא של החברה, או משועבד.",
+        "text": "קרקע ומבנה: נסח טאבו. רכב: רישיון רכב. ציוד: חשבונית על שם החברה. שעבודים: אישור בנק ודוח מרשם החברות.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[26]], עמ' [[332]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: עלות ופחת",
+        "risk": "העלות או הפחת שגויים.",
+        "text": "משווים תוספות השנה לחשבוניות, ומחשבים מחדש פחת לפי עלות, אורך חיים ותאריך התחלה. משווים את אורך החיים לשימוש בפועל.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[36]], עמ' [[334]]. תקן [[540]] סעיף [[7]], עמ' [[383]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: ירידת ערך",
+        "risk": "המכונה מושבתת ושווה פחות מהרשום.",
+        "text": "מחפשים סימנים בסיור ובפרוטוקולים. אם יש, בודקים את חישוב הסכום בר ההשבה: תזרים, שיעור היוון, והנחות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[545]] סעיף [[51]], עמ' [[402]]",
+          "kind": "book"
+         },
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[545]] סעיף [[39]], עמ' [[400]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "חתך",
+        "risk": "נכס הופעל בינואר ומופחת מדצמבר, או להפך.",
+        "text": "משווים את תאריך תחילת הפחת לתעודת מסירה או לפרוטוקול הפעלה.",
+        "refs": [
+         {
+          "text": "לא כתוב בספר, צריך לזכור",
+          "kind": "none"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "לראות את המכונה מוכיח קיום. זה לא מוכיח שהיא של החברה ולא כמה היא שווה ([[500]] סעיף [[28]]).",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "סתיו [[2025]], שאלה [[2]]: רכוש קבוע ונכסים בלתי מוחשיים, לפי מצגים."
+       }
+      ]
+     },
+     {
+      "title": "נכסים בלתי מוחשיים ופיתוח",
+      "meta": "פטנטים, תוכנה, רישיונות ועלויות פיתוח שנרשמו כנכס.",
+      "steps": [
+       "מבקשים רשימת פרויקטי פיתוח, ולכל אחד שואלים את מנהל הפיתוח: מה מצב המוצר, ומתי הוא יימכר.",
+       "בודקים שמה שהוא מספר מתאים למצגות הדירקטוריון ולתקציב.",
+       "בודקים דוחות שעות ותלושים של המהנדסים שהשכר שלהם הועבר לנכס."
+      ],
+      "rows": [
+       {
+        "label": "קיום",
+        "risk": "נרשם נכס למרות שהתנאים להכרה לא התקיימו.",
+        "text": "בוחרים פרויקטים שהוונו ובודקים מול תוכנית עסקית, תקציב, בדיקות היתכנות ופרוטוקולים שכל תנאי ההכרה התקיימו.",
+        "refs": [
+         {
+          "text": "לא כתוב בספר, צריך לזכור",
+          "kind": "none"
+         }
+        ]
+       },
+       {
+        "label": "זכויות",
+        "risk": "הפטנט או הרישיון לא על שם החברה.",
+        "text": "קוראים את הסכם הרכישה או הרישיון ובודקים רישום ברשם הפטנטים. בהסכם מורכב נעזרים בעורך דין או מומחה.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[620]] סעיף [[8]], עמ' [[489]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "דיוק",
+        "risk": "הוונו עלויות שלא שייכות לפיתוח.",
+        "text": "בוחרים עלויות מהכרטיס ומשווים לדוחות שעות, תלושי שכר וחשבוניות ספקים.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[26]], עמ' [[332]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "הערכה",
+        "risk": "הנכס שווה פחות, או מופחת לאט מדי.",
+        "text": "בודקים את אורך החיים מול תקופת החוזה והמכירות. אם יש סימן לירידת ערך, בודקים את מודל התזרים וההנחות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיף [[16]], עמ' [[384]]. תקן [[545]] סעיף [[39]], עמ' [[400]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "אי אפשר לראות נכס בלתי מוחשי, ולכן אי אפשר לענות \"בדיקה פיזית\". הראיה היא הסכם, רישום ותיעוד.",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "סתיו [[2025]], שאלות [[2]] ו־[[4]]: נכסים בלתי מוחשיים, לפי מצגים."
+       }
+      ]
+     },
+     {
+      "title": "מוניטין",
+      "meta": "מה ששולם על חברה נרכשת מעבר לשווי הנכסים שלה.",
+      "steps": [
+       "ההנהלה מביאה חוברת של מעריך שווי: כמה היחידה שווה לפי תזרים עתידי.",
+       "אנחנו לא מחליפים אותו. אנחנו מפרקים את החוברת להנחות: צמיחה, רווחיות, שיעור היוון.",
+       "כל הנחה בודקים מול משהו מחוץ לחוברת: תקציב מאושר, ביצועי עבר, נתוני ענף.",
+       "משחקים עם המספרים: כמה שיעור ההיוון צריך לעלות כדי שתהיה ירידת ערך?"
+      ],
+      "rows": [
+       {
+        "label": "הערכה: שיטה",
+        "risk": "המודל לא מתאים.",
+        "text": "בוחנים את שיטת החישוב של הסכום בר ההשבה ואת החלוקה ליחידות מניבות מזומנים, ואם היא עקבית לשנה קודמת.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[545]] סעיפים [[49]], [[27]], עמ' [[396]], [[401]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: נתונים",
+        "risk": "המספרים שנכנסו למודל שגויים.",
+        "text": "משווים את נתוני הבסיס לדוחות ולתקציב שהדירקטוריון אישר, ומחשבים מחדש את המודל.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[545]] סעיף [[51]], עמ' [[402]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: הנחות",
+        "risk": "הנחות אופטימיות מדי.",
+        "text": "בודקים צמיחה, רווחיות ושיעור היוון מול ביצועי עבר ונתוני שוק. עורכים ניתוח רגישות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[545]] סעיפים [[39]], [[45]], [[47]], עמ' [[400]], [[401]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: מומחה",
+        "risk": "אין לנו ידע לבדוק את שיעור ההיוון.",
+        "text": "משתמשים במעריך שווי מטעמנו, אחרי שבדקנו את כישוריו ואת האובייקטיביות שלו.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[620]] סעיפים [[8]], [[9]], [[12]], עמ' [[489]], [[490]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הצגה וגילוי",
+        "risk": "הביאור לא מגלה את ההנחות.",
+        "text": "משווים את הביאור להנחות שבמודל ולדרישות התקן החשבונאי.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[545]] סעיף [[56]], עמ' [[403]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "כמעט הכול כאן הוא הערכה.",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "סתיו [[2025]], שאלה [[2]], נדרש [[2]]: ירידת ערך מוניטין."
+       }
+      ]
+     },
+     {
+      "title": "נדל\"ן להשקעה",
+      "meta": "מבנים שמושכרים לאחרים, בדרך כלל לפי שווי הוגן.",
+      "steps": [
+       "קוראים את הערכת השמאי ומסמנים: שטח, שכירות, תפוסה, שיעור היוון.",
+       "לוקחים את חוזי השכירות ובודקים שהמספרים של השמאי נכונים.",
+       "מחפשים עסקאות דומות באזור, ואם הנכס נמכר בפברואר, זו הראיה הכי טובה.",
+       "נוסעים לראות את הנכס: עומד? מושכר? במצב טוב?"
+      ],
+      "rows": [
+       {
+        "label": "קיום וזכויות",
+        "risk": "הנכס לא קיים או לא של החברה.",
+        "text": "נסח טאבו וחוזה רכישה. מבקרים בנכס.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[28]], עמ' [[333]]. תקן [[545]] סעיף [[36]], עמ' [[398]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: נתונים",
+        "risk": "השמאי קיבל נתונים שגויים.",
+        "text": "משווים דמי שכירות, שטח ותפוסה שבהערכה לחוזי השכירות ולתקבולים.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[545]] סעיף [[51]], עמ' [[402]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: הנחות",
+        "risk": "שיעור היוון או שכירות ראויה לא סבירים.",
+        "text": "משווים לעסקאות דומות ולנתוני שוק, ונעזרים בשמאי מטעמנו.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[545]] סעיפים [[39]], [[52]], עמ' [[400]], [[402]]. תקן [[620]] סעיף [[12]], עמ' [[490]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: אירועים אחרי המאזן",
+        "risk": "השווי לא תואם את מה שקרה אחר כך.",
+        "text": "בודקים אם הנכס נמכר או הוצע למכירה אחרי המאזן, ובאיזה מחיר.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[545]] סעיפים [[53]], [[54]], עמ' [[402]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הצגה וגילוי",
+        "risk": "הביאור חסר.",
+        "text": "בודקים שהביאור כולל שיטה, הנחות ודרגת אי ודאות לפי התקן החשבונאי.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[545]] סעיף [[56]], עמ' [[403]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "הצהרת הנהלה שהשווי נכון לא מספיקה.",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "אביב [[2023]], שאלה [[3]]: עניין מפתח בנדל\"ן להשקעה."
+       }
+      ]
+     },
+     {
+      "title": "השקעות וניירות ערך",
+      "meta": "מניות, אג\"ח, קרנות והשקעות בחברות אחרות.",
+      "steps": [
+       "מבקשים אישור ישיר מהבנק או מהברוקר: אילו ניירות ערך מוחזקים וכמה.",
+       "פותחים את אתר הבורסה ובודקים את המחיר ביום [[31.12]].",
+       "בהשקעה בחברה פרטית מבקשים את הדוחות הכספיים שלה."
+      ],
+      "rows": [
+       {
+        "label": "קיום וזכויות",
+        "risk": "ניירות הערך לא קיימים או לא של החברה.",
+        "text": "שולחים בקשת אישור לברוקר או לבנק על הכמות, הבעלות והשעבודים. בחברה פרטית: הסכם רכישה ומרשם בעלי המניות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[505]] סעיף [[6]], עמ' [[347]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: סחיר",
+        "risk": "המחיר שגוי.",
+        "text": "כמות מהאישור כפול מחיר הסגירה בבורסה ביום המאזן.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[545]] סעיפים [[20]], [[35]], עמ' [[395]], [[398]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: לא סחיר",
+        "risk": "השווי מבוסס על מודל לא סביר או שיש ירידת ערך.",
+        "text": "בודקים דוחות כספיים של החברה המושקעת ואת המודל וההנחות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[501]] סעיפים [[28]], [[29]], עמ' [[340]]. תקן [[545]] סעיף [[39]], עמ' [[400]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "סיווג",
+        "risk": "ההשקעה מוצגת לזמן ארוך אבל עומדת להימכר.",
+        "text": "דנים עם ההנהלה ביכולת ובכוונה להמשיך להחזיק, ומשווים לפרוטוקולים ולמכירות אחרי המאזן. מקבלים הצהרה בכתב.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[501]] סעיף [[27]], עמ' [[339]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות",
+        "risk": "רווח, דיבידנד או השקעה לא נרשמו.",
+        "text": "בודקים תנועות באישור הברוקר לאורך השנה ומשווים לספרים.",
+        "refs": [
+         {
+          "text": "לא כתוב בספר, צריך לזכור",
+          "kind": "none"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "מחיר בורסה פעילה הוא הראיה הטובה ביותר לשווי הוגן ([[545]] סעיף [[35]]). לא צריך מודל.",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "התחייבויות והון",
+    "items": [
+     {
+      "title": "ספקים",
+      "meta": "כסף שהחברה חייבת לספקים ביום המאזן.",
+      "steps": [
+       "כאן הפחד הפוך: לא שרשמו יותר מדי, אלא שהסתירו חוב.",
+       "לכן לא מתחילים מהרשימה של החברה. פותחים את דף הבנק של ינואר ופברואר, ולכל תשלום גדול שואלים: על מה זה? אם על סחורה של דצמבר, היא הייתה צריכה להופיע ב־[[31.12]].",
+       "מבקשים מהספקים הגדולים שישלחו ישירות אלינו כרטסת, גם אם אצלנו היתרה אפס.",
+       "משווים את תעודות הכניסה למחסן של סוף דצמבר לחשבוניות שנרשמו."
+      ],
+      "rows": [
+       {
+        "label": "שלמות",
+        "risk": "יש חוב שלא נרשם.",
+        "text": "בוחרים תשלומים מדפי הבנק של אחרי המאזן וחשבוניות שהגיעו בינואר, ובודקים אם הן על דצמבר ואם נרשמו.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות: אישורים",
+        "risk": "ספק מרכזי מופיע ביתרה אפס.",
+        "text": "מבקשים מהספקים העיקריים מצב חשבון ישירות, גם כשאין יתרה בספרים, ומשווים לכרטסת.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[505]] סעיף [[16]], עמ' [[349]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "קיום ומחויבויות",
+        "risk": "החוב לא אמיתי או לא של החברה.",
+        "text": "בוחרים ספקים מהיתרות שבספרים ובודקים חשבונית על שם החברה, תעודת כניסה ותשלום אחרי המאזן.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[505]] סעיף [[33]], עמ' [[352]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "חתך",
+        "risk": "סחורה הגיעה בדצמבר והחשבונית נרשמה בינואר.",
+        "text": "לוקחים תעודות כניסה למחסן מהימים שסביב [[31.12]] ומשווים לתאריך הרישום.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[505]] סעיף [[33]], עמ' [[352]]. תקן [[501]] סעיף [[14]], עמ' [[338]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "דיוק והערכה",
+        "risk": "סכום או שער מט\"ח שגויים.",
+        "text": "משווים חשבונית להזמנה ולתעודת הכניסה, ומחשבים מחדש יתרות מט\"ח לפי השער היציג.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[36]], עמ' [[334]]",
+          "kind": "tech"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "בספקים בוחרים ספקים לפי היקף הקניות בשנה, לא לפי גודל היתרה. חוב מוסתר נמצא אצל מי שהיתרה שלו קטנה מדי.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "title": "הוצאות לשלם",
+      "meta": "חשמל, שכר דירה, ריבית ושירותים שהתקבלו ועוד לא התקבלה עליהם חשבונית.",
+      "steps": [
+       "משווים את הרשימה של השנה לרשימה של שנה שעברה ושואלים: מה נעלם?",
+       "עוברים על חשבוניות שהגיעו בינואר ובפברואר ומחפשים שירות של דצמבר."
+      ],
+      "rows": [
+       {
+        "label": "שלמות",
+        "risk": "הוצאה של דצמבר לא נרשמה.",
+        "text": "בוחרים תשלומים וחשבוניות מאחרי המאזן ובודקים לאיזו תקופה השירות שייך.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות: השוואה",
+        "risk": "ספק קבוע חסר השנה.",
+        "text": "משווים את ההרכב לשנה קודמת ולמספר החודשים. חשמל שיש לו רק [[11]] חשבוניות הוא סימן.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[520]] סעיף [[4]], עמ' [[360]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה",
+        "risk": "הסכום הוא אומדן שגוי.",
+        "text": "מחשבים מחדש לפי חוזה או חשבונית אחרונה, ומשווים לחשבונית שהגיעה בפועל.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיפים [[23]], [[24]], עמ' [[385]], [[386]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "קיום",
+        "risk": "נרשמה הפרשה סתם כדי להוריד רווח.",
+        "text": "בוחרים סכומים מהרשימה ומבקשים חוזה או הזמנה שמוכיחים שהשירות התקבל.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[26]], עמ' [[332]]",
+          "kind": "tech"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "אותו רעיון כמו ספקים: הראיה הכי טובה נמצאת אחרי המאזן.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "title": "הפרשות ותביעות משפטיות",
+      "meta": "כסף שהחברה תצטרך כנראה לשלם בגלל תביעה.",
+      "steps": [
+       "שואלים את ההנהלה אם יש תביעות. התשובה היא רק התחלה.",
+       "קוראים פרוטוקולים, ומחפשים בכרטיס הוצאות משפטיות עורכי דין שלא סיפרו לנו עליהם.",
+       "ההנהלה מכינה מכתב לעורך הדין, אנחנו שולחים אותו, והתשובה חוזרת ישירות אלינו.",
+       "עורך הדין כותב מה הסיכוי וכמה כסף. לפי זה בודקים אם צריך הפרשה, גילוי, או כלום."
+      ],
+      "rows": [
+       {
+        "label": "שלמות",
+        "risk": "יש תביעה שלא סיפרו עליה.",
+        "text": "בירור עם ההנהלה, קריאת פרוטוקולים של הדירקטוריון והתכתבות עם עורכי הדין, ובחינת חשבוניות על הוצאות משפטיות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[501]] סעיף [[20]], עמ' [[338]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה",
+        "risk": "הסיכוי או הסכום לא סבירים.",
+        "text": "שולחים מכתב ליועץ המשפטי ומקבלים ממנו ישירות הערכת סיכוי וסכום. במקרה מורכב נפגשים איתו.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[501]] סעיפים [[21]], [[22]], [[24]], עמ' [[339]]. תקן [[540]] סעיף [[14]], עמ' [[384]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "עדכניות",
+        "risk": "קרה משהו בין המאזן לחתימה.",
+        "text": "מעדכנים את תשובת עורך הדין קרוב לתאריך דוח המבקר, ובודקים פסקי דין ופשרות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[501]] סעיף [[23]], עמ' [[339]]. תקן [[540]] סעיף [[24]], עמ' [[386]]. תקן [[560]] סעיף [[7]], עמ' [[417]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "קיום ומחויבויות",
+        "risk": "נרשמה הפרשה בלי תביעה אמיתית.",
+        "text": "מבקשים את כתב התביעה או מכתב הדרישה לכל סכום שנרשם.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[26]], עמ' [[332]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "הצגה וגילוי",
+        "risk": "תביעה אפשרית לא מוזכרת בביאור.",
+        "text": "משווים את מכתב עורך הדין לביאור, ומקבלים הצהרה בכתב שכל התביעות נמסרו לנו.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[501]] סעיף [[25]]א, עמ' [[339]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "אם ההנהלה לא מרשה לדבר עם עורך הדין, זו הגבלה בהיקף הביקורת ועוברים ל־[[705]] ([[501]] סעיף [[25]]).",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "title": "הפרשה לאחריות",
+      "meta": "אומדן של תיקונים שהחברה תיתן על מוצרים שכבר מכרה.",
+      "steps": [
+       "מבקשים את החישוב: מכירות כפול אחוז תיקונים.",
+       "בודקים את המכירות מול הספרים ואת האחוז מול תיקונים אמיתיים בשנים קודמות."
+      ],
+      "rows": [
+       {
+        "label": "הערכה: נתונים",
+        "risk": "בסיס המכירות שגוי.",
+        "text": "משווים את המוצרים שעדיין באחריות לנתוני המכירות בהנהלת החשבונות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיף [[13]], עמ' [[384]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: הנחות",
+        "risk": "אחוז התיקונים נמוך מדי.",
+        "text": "משווים את ההפרשה של שנה שעברה לעלות התיקונים בפועל.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיפים [[21]], [[17]], עמ' [[384]], [[385]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: אחרי המאזן",
+        "risk": "התגלתה תקלה סדרתית.",
+        "text": "בודקים תביעות ותיקונים בינואר ופברואר ומדברים עם מנהל השירות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיף [[24]], עמ' [[386]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות",
+        "risk": "מוצר חדש עם אחריות לא נכלל.",
+        "text": "בוחרים חוזי מכירה, מזהים מי כולל אחריות, ובודקים שהוא נמצא בחישוב.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "דיוק",
+        "risk": "טעות בחישוב.",
+        "text": "מחשבים מחדש.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיף [[20]], עמ' [[385]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "זו התבנית של כל אומדן: נתונים, הנחות, חישוב, השוואה לעבר, אירועים אחרי המאזן ([[540]] סעיפים [[11]] ו־[[12]]).",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "title": "התחייבויות לעובדים",
+      "meta": "פיצויים, פנסיה וחופשה שהחברה חייבת לעובדים.",
+      "steps": [
+       "בהטבה מוגדרת אקטואר מחשב כמה תעלה הפרישה בעתיד. מבקשים ממנו את הדוח ואת קובץ העובדים.",
+       "לוקחים עובדים מהקובץ ובודקים שתאריך ההתחלה והשכר נכונים.",
+       "בודקים שההנחות הגיוניות: ריבית, עליית שכר, עזיבה."
+      ],
+      "rows": [
+       {
+        "label": "הערכה: הנחות",
+        "risk": "הנחות לא סבירות.",
+        "text": "מעריכים את עליית השכר, שיעור העזיבה, התמותה ושיעור ההיוון, ומשווים אומדני עבר לתוצאות בפועל.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיפים [[16]], [[21]], עמ' [[384]], [[385]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: שיטה",
+        "risk": "השיטה האקטוארית לא מקובלת או השתנתה.",
+        "text": "בוחנים את השיטה ואת עקביותה לשנים קודמות, ושוקלים מומחה מטעמנו.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[620]] סעיפים [[8]], [[12]], עמ' [[489]], [[490]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "דיוק ושלמות: נתונים",
+        "risk": "קובץ העובדים שנמסר לאקטואר חסר או שגוי.",
+        "text": "משווים עובדים מהקובץ לחוזה, לתלוש ולתאריך תחילת עבודה, וגם מרשימת השכר אל הקובץ.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיף [[13]], עמ' [[384]]. תקן [[500]] סעיף [[11]], עמ' [[329]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "דיוק: חישוב",
+        "risk": "טעות אריתמטית.",
+        "text": "בודקים את החישובים של החברה ושל האקטואר.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיף [[20]], עמ' [[385]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "חופשה",
+        "risk": "אין הפרשה לימי חופשה שנצברו.",
+        "text": "בוחרים עובדים, לוקחים יתרת ימים מהתלוש וכופלים בשכר יומי.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[36]], עמ' [[334]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הצגה וגילוי",
+        "risk": "הביאור חסר.",
+        "text": "משווים את הביאור לדרישות [[IAS 19]] ולדוח האקטואר.",
+        "refs": [
+         {
+          "text": "לא כתוב בספר, צריך לזכור",
+          "kind": "none"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "בודקים גם את מה שנכנס לאקטואר, לא רק את מה שיצא ממנו.",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "אביב [[2024]], שאלה [[2]]: התחייבויות לעובדים."
+       }
+      ]
+     },
+     {
+      "title": "הלוואות ואג\"ח",
+      "meta": "כסף שהחברה לוותה.",
+      "steps": [
+       "אותו אישור בנק ששלחנו בשביל המזומנים מכסה גם הלוואות.",
+       "קוראים את הסכם ההלוואה ומסמנים: סכום, ריבית, מועדים, בטחונות, אמות מידה.",
+       "בודקים אם החברה הפרה אמת מידה. אם כן, ייתכן שהלוואה לזמן ארוך הופכת לשוטפת."
+      ],
+      "rows": [
+       {
+        "label": "שלמות",
+        "risk": "הלוואה לא נרשמה.",
+        "text": "שולחים אישור לכל הבנקים, קוראים פרוטוקולים, ומחפשים תשלומי ריבית שאין מולם הלוואה.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[505]] סעיף [[6]], עמ' [[347]]. תקן [[550]] סעיף [[9]], עמ' [[410]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "קיום",
+        "risk": "היתרה לא נכונה.",
+        "text": "מקבלים אישור ישירות מהמלווה, ובהלוואה חדשה גם הסכם וכניסת הכסף לבנק.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[505]] סעיף [[6]], עמ' [[347]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה ודיוק",
+        "risk": "ריבית והצמדה שגויות.",
+        "text": "מחשבים מחדש קרן, ריבית והצמדה לפי ההסכם ולוח הסילוקין.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[36]], עמ' [[334]]. תקן [[505]] סעיף [[11]], עמ' [[349]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הצגה: סיווג",
+        "risk": "חוב שוטף מוצג לזמן ארוך.",
+        "text": "בודקים מועדי פירעון ועמידה באמות מידה. ויתור של הבנק מאשרים ישירות מול מי שמוסמך אצלו.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[505]] סעיף [[29]], עמ' [[351]]. תקן [[570]] סעיף [[13]], עמ' [[428]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "גילוי: שעבודים",
+        "risk": "הבטחונות לא גולו.",
+        "text": "משווים אישור בנק ודוח מרשם החברות לביאור.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[505]] סעיף [[6]], עמ' [[347]]",
+          "kind": "tech"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "הפרת אמת מידה פותחת שתי שאלות: סיווג ההלוואה, ועסק חי ([[570]]).",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "title": "מקדמות והכנסות מראש",
+      "meta": "לקוח שילם, והחברה עוד לא סיפקה.",
+      "steps": [
+       "לוקחים תקבולים גדולים של סוף השנה ושואלים: כבר סיפקתם?",
+       "אם לא, זו התחייבות ולא הכנסה."
+      ],
+      "rows": [
+       {
+        "label": "שלמות",
+        "risk": "מקדמה נרשמה כהכנסה.",
+        "text": "בוחרים תקבולים מדצמבר, ולכל אחד בודקים בחוזה ובתעודת המשלוח אם הסחורה סופקה עד [[31.12]].",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "קיום",
+        "risk": "הסכום כבר סופק והיה צריך להפוך להכנסה.",
+        "text": "בוחרים מקדמות מהיתרה ובודקים אספקה בפועל וחוזה.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[26]], עמ' [[332]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "הערכה",
+        "risk": "החלוקה לתקופות שגויה.",
+        "text": "מחשבים מחדש לפי תקופת המנוי או החוזה.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[36]], עמ' [[334]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "שלמות של מקדמות היא הצד השני של התרחשות בהכנסות: אותו כסף, שני סעיפים.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "title": "מסים",
+      "meta": "מס שוטף, מע\"מ ומסים נדחים.",
+      "steps": [
+       "לוקחים את הרווח שבדוחות ועוברים שורה שורה על דוח ההתאמה למס.",
+       "בודקים שהמקדמות באמת שולמו, ושואלים אם יש ביקורת של רשות המסים.",
+       "במס נדחה על הפסדים שואלים: מאיפה יהיה רווח שינצל אותם?"
+      ],
+      "rows": [
+       {
+        "label": "הערכה: מס שוטף",
+        "risk": "החישוב שגוי.",
+        "text": "מחשבים מחדש את המס מהרווח דרך דוח ההתאמה, ובודקים כל התאמה גדולה מול מסמך.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[36]], עמ' [[334]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "קיום ושלמות",
+        "risk": "יתרת הרשות שגויה.",
+        "text": "משווים לאישור יתרה או תדפיס מרשות המסים, ולתשלומי המקדמות בבנק.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[505]] סעיף [[6]], עמ' [[347]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות: שומות",
+        "risk": "חשיפת מס לא נרשמה.",
+        "text": "קוראים שומות והתכתבות עם הרשות, ומבקשים עמדה מיועץ המס.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[501]] סעיף [[20]], עמ' [[338]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: מס נדחה",
+        "risk": "נרשם נכס מס על הפסדים שלא ינוצלו.",
+        "text": "בודקים תחזית רווחים מאושרת מול ביצועי עבר, ומשווים להנחות שבבדיקות אחרות, כמו מוניטין.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיפים [[17]], [[16]], עמ' [[384]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "ההנחות חייבות להיות עקביות: אי אפשר לצפות לרווח בשביל המס ולהפסד בשביל ירידת הערך.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "title": "חכירות",
+      "meta": "הזכות להשתמש במשרד, רכב או מחסן מול ההתחייבות לשלם.",
+      "steps": [
+       "מבקשים את כל חוזי השכירות, ולא מסתפקים ברשימה: מחפשים בכרטיס שכר דירה ורכב תשלומים קבועים."
+      ],
+      "rows": [
+       {
+        "label": "שלמות",
+        "risk": "חוזה שכירות לא נכלל.",
+        "text": "בוחרים תשלומים קבועים מכרטיס ההוצאות ומהבנק, ובודקים שלכל אחד יש חוזה בחישוב.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "דיוק והערכה",
+        "risk": "תקופה, תשלומים או ריבית שגויים.",
+        "text": "משווים את הנתונים בחישוב לחוזה, מחשבים מחדש ערך נוכחי, ובודקים את שיעור הריבית.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[36]], עמ' [[334]]. תקן [[540]] סעיף [[16]], עמ' [[384]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הערכה: אופציות",
+        "risk": "הוארכה או קוצרה תקופה שלא סבירה.",
+        "text": "דנים בכוונת ההנהלה לממש אופציה ומשווים להתנהגות בעבר ולתקציב.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[33]], עמ' [[333]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "הסיכון המרכזי הוא שלמות: חוזה ששכחו.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "title": "הון עצמי",
+      "meta": "הון מניות, פרמיה, קרנות, דיבידנד.",
+      "steps": [
+       "קוראים את פרוטוקולי האסיפה והדירקטוריון, ומשווים לרשם החברות.",
+       "כל הנפקה או דיבידנד: החלטה, ואז כסף בבנק."
+      ],
+      "rows": [
+       {
+        "label": "קיום",
+        "risk": "הנפקה לא התרחשה או לא שולמה.",
+        "text": "פרוטוקול, דיווח לרשם החברות וכניסת הכסף לבנק.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[26]], עמ' [[332]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "שלמות",
+        "risk": "דיבידנד, אופציות או הנפקה לא נרשמו.",
+        "text": "קוראים את כל הפרוטוקולים של השנה ואת הדוחות לרשם, ומחפשים כל החלטה בספרים.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[550]] סעיף [[6]], עמ' [[410]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "הערכה",
+        "risk": "הטבת אופציות לעובדים שגויה.",
+        "text": "בודקים את מודל התמחור, הנתונים מכתב ההענקה, ומחשבים מחדש את הפריסה.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[545]] סעיפים [[39]], [[51]], עמ' [[400]], [[402]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הצגה וגילוי",
+        "risk": "זכויות ומגבלות לא גולו.",
+        "text": "משווים את הביאור לתקנון ולהחלטות.",
+        "refs": [
+         {
+          "text": "לא כתוב בספר, צריך לזכור",
+          "kind": "none"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "מעט תנועות, ולכן בודקים את כולן ולא מדגם.",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "רווח והפסד",
+    "items": [
+     {
+      "title": "הכנסות",
+      "meta": "מכירות ושירותים של השנה. תמיד מניחים שיש כאן סיכון לתרמית.",
+      "steps": [
+       "משווים מכירות לפי חודש, לקוח ומוצר לשנה שעברה. דצמבר חזק מדי הוא מקום לחפור.",
+       "בוחרים מכירות מספר ההכנסות ומבקשים לכל אחת את השרשרת: הזמנה, תעודת משלוח חתומה, חשבונית, תקבול.",
+       "הולכים גם הפוך: מתעודות משלוח במחסן אל הספרים, לראות ששום מכירה לא נעלמה.",
+       "עוברים על זיכויים של ינואר: מכירה שבוטלה מיד אחרי המאזן אולי מעולם לא הייתה.",
+       "שואלים אנשי מכירות, לא רק כספים, אם היו תנאים מיוחדים או הסכמי צד."
+      ],
+      "rows": [
+       {
+        "label": "התרחשות",
+        "risk": "מכירה פיקטיבית, או לפני שהשליטה עברה.",
+        "text": "בוחרים רישומים מספר ההכנסות ומשווים להזמנה, לתעודת משלוח חתומה בידי הלקוח ולתקבול. בסיכון גבוה מאשרים ישירות עם הלקוח גם תנאים וזכות החזרה.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[330]] סעיפים [[51]], [[54]], עמ' [[299]], [[300]]. תקן [[240]] סעיף [[60]], עמ' [[132]], נספח [[2]], עמ' [[153]] עד [[155]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות",
+        "risk": "מכירה לא נרשמה.",
+        "text": "בוחרים תעודות משלוח מהמחסן ובודקים שלכל אחת יש חשבונית בספרים. בודקים שאין קפיצות במספור החשבוניות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "דיוק",
+        "risk": "מחיר, כמות או הנחה שגויים.",
+        "text": "משווים את החשבונית למחיר בחוזה או במחירון ולכמות בתעודת המשלוח, ומחשבים מחדש.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[36]], עמ' [[334]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "חתך",
+        "risk": "מכירת ינואר נרשמה בדצמבר, או להפך.",
+        "text": "בוחרים משלוחים מהימים שסביב [[31.12]] ומשווים את מועד העברת השליטה לתאריך הרישום. ביצוא בודקים שטר מטען ותנאי משלוח. בודקים זיכויים מינואר.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[240]] נספח [[2]], עמ' [[153]] עד [[155]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "מיון",
+        "risk": "הכנסה חד פעמית מוצגת כמכירות, או ברוטו במקום נטו.",
+        "text": "קוראים חוזים גדולים וחריגים ובודקים באיזה חשבון נרשמו.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[26]], עמ' [[332]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "כל המצגים: אנליטי",
+        "risk": "מגמה לא הגיונית.",
+        "text": "בונים צפי, למשל כמות כפול מחיר או שטח כפול תפוסה כפול שכירות, ומבררים כל פער חריג עם מסמך.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[240]] נספח [[2]], עמ' [[153]] עד [[155]]. תקן [[520]] סעיפים [[12]], [[17]], עמ' [[361]], [[363]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "מכירות חריגות או חוזים שינו תנאים? אישור מהלקוח צריך לכלול תנאים והיעדר הסכם צד, לא רק סכום.",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "אביב [[2023]], שאלה [[1]]: הכנסות ממכירות."
+       }
+      ]
+     },
+     {
+      "title": "הכנסות מפרויקטים",
+      "meta": "חוזה ארוך שההכנסה בו נרשמת לפי שיעור השלמה.",
+      "steps": [
+       "יושבים עם מנהל הפרויקט, לא רק עם החשב: כמה נשאר לעשות וכמה זה יעלה?",
+       "משווים את האומדן של שנה שעברה למה שקרה בפועל. מי שתמיד אופטימי, גם השנה.",
+       "לפעמים נוסעים לאתר עם מהנדס כדי לראות שהשלב שדווח אמיתי."
+      ],
+      "rows": [
+       {
+        "label": "דיוק: אומדן",
+        "risk": "עלויות להשלמה הוערכו בחסר, וההכנסה מנופחת.",
+        "text": "בודקים את תקציב הפרויקט מול הצעות ספקים וחוזים, משווים פרויקטים שהסתיימו לאומדן שלהם, ומבררים עם מנהל הפרויקט.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיפים [[12]], [[21]], עמ' [[384]], [[385]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "דיוק: שיעור השלמה",
+        "risk": "השלב שדווח לא אמיתי.",
+        "text": "משווים עלויות שנצברו לחשבוניות ולדוחות שעות, מחשבים מחדש, ובמורכבים נעזרים במהנדס.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[540]] סעיפים [[18]], [[20]], עמ' [[385]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "דיוק: מחיר העסקה",
+        "risk": "בונוס או קנס לא נאמדו נכון.",
+        "text": "קוראים את החוזה והשינויים בו ומשווים למחיר שבחישוב.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[27]], עמ' [[332]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "התרחשות ושלמות",
+        "risk": "שינוי בחוזה נרשם לפני אישור, או לא נרשם.",
+        "text": "בוחרים הזמנות שינוי ובודקים אישור חתום של הלקוח.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[26]], עמ' [[332]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "חתך",
+        "risk": "הכנסה בנקודת זמן נרשמה לאורך זמן.",
+        "text": "בוחרים חוזים ובודקים מול [[IFRS 15]] אם התנאים להכרה לאורך זמן מתקיימים.",
+        "refs": [
+         {
+          "text": "לא כתוב בספר, צריך לזכור",
+          "kind": "none"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "הסכום הכי מסוכן הוא העלות שעוד לא קרתה.",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "אביב [[2023]], שאלה [[1]]: הכנסות מפרויקטים."
+       }
+      ]
+     },
+     {
+      "title": "קניות ועלות המכר",
+      "meta": "מה עלתה הסחורה שנמכרה.",
+      "steps": [
+       "מחשבים: מלאי פתיחה, ועוד קניות, פחות מלאי סגירה. משווים לספרים.",
+       "בודקים רווח גולמי מול שנה שעברה. ירידה או קפיצה בלי סיבה עסקית אומרת שמשהו שגוי במלאי, בקניות או במכירות."
+      ],
+      "rows": [
+       {
+        "label": "התרחשות",
+        "risk": "קנייה פיקטיבית או פרטית.",
+        "text": "בוחרים קניות מהספרים ומשווים הזמנה, תעודת כניסה למחסן, חשבונית ותשלום.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות",
+        "risk": "קנייה לא נרשמה.",
+        "text": "בוחרים תעודות כניסה למחסן ומחפשים את החשבונית בספרים.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "חתך",
+        "risk": "קניית דצמבר נרשמה בינואר.",
+        "text": "תעודות כניסה סביב [[31.12]] מול תאריך הרישום, ותיאום עם מה שנספר.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[501]] סעיף [[14]], עמ' [[338]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "דיוק",
+        "risk": "מחיר או כמות שגויים.",
+        "text": "חשבונית מול הזמנה ותעודת כניסה.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[26]], עמ' [[332]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "כל המצגים: אנליטי",
+        "risk": "רווח גולמי חריג.",
+        "text": "משווים שיעור רווח גולמי לשנה קודמת ולפי מוצר, ומבררים פערים.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[520]] סעיפים [[5]], [[15]], [[17]], עמ' [[360]], [[362]], [[363]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "קניות, ספקים ומלאי הם אותה תעודת כניסה. נוהל חתך אחד משרת את שלושתם.",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "title": "הוצאות הנהלה, מכירה וכלליות",
+      "meta": "שכר דירה, פרסום, ייעוץ, נסיעות.",
+      "steps": [
+       "רוב הסכומים קטנים, לכן מתחילים בהשוואה: חודש מול חודש ושנה מול שנה.",
+       "רק מה שקפץ או נראה מוזר נפתח למסמך: חשבונית, חוזה, אישור מנהל."
+      ],
+      "rows": [
+       {
+        "label": "כל המצגים: אנליטי",
+        "risk": "הוצאה חריגה או חסרה.",
+        "text": "משווים לפי חודש, שנה ותקציב. שכר דירה: חוזה כפול [[12]]. מבררים פערים עם מסמך.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[520]] סעיפים [[4]], [[15]], [[17]], עמ' [[360]], [[362]], [[363]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "התרחשות",
+        "risk": "הוצאה פרטית או פיקטיבית.",
+        "text": "בוחרים הוצאות מהכרטיס ומבקשים חשבונית על שם החברה, חוזה והוכחה שהשירות ניתן. דגש על ייעוץ ודמי תיווך.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[330]] סעיף [[54]], עמ' [[300]]. תקן [[240]] נספח [[2]], עמ' [[153]] עד [[155]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות",
+        "risk": "הוצאה לא נרשמה.",
+        "text": "חשבוניות ותשלומים מאחרי המאזן.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "מיון",
+        "risk": "נכס נרשם כהוצאה, או הוצאה כנכס.",
+        "text": "עוברים על הכרטיס ופותחים את הסכומים הגדולים.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[26]], עמ' [[332]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "חתך",
+        "risk": "הוצאה של השנה הבאה, כמו ביטוח.",
+        "text": "בודקים את התקופה שכתובה בחשבונית או בפוליסה ומחשבים את החלק של השנה.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[36]], עמ' [[334]]",
+          "kind": "tech"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "נוהל אנליטי לבדו מתאים כשכל פריט לא מהותי בפני עצמו ([[520]] סעיף [[15]]).",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "אביב [[2022]], שאלה [[6]]: תשלום למתווך."
+       }
+      ]
+     },
+     {
+      "title": "שכר",
+      "meta": "משכורות, תוספות והפרשות סוציאליות.",
+      "steps": [
+       "עושים חישוב גס: מספר עובדים כפול שכר ממוצע כפול [[12]]. קרוב לספרים? טוב.",
+       "בוחרים עובדים ופותחים תיק: חוזה, תלוש, העברה לבנק.",
+       "מחפשים עובדי רפאים: שני עובדים עם אותו חשבון בנק, או תיק ריק."
+      ],
+      "rows": [
+       {
+        "label": "התרחשות",
+        "risk": "עובד שלא קיים.",
+        "text": "בוחרים עובדים מקובץ השכר ומשווים לחוזה, לתיק האישי ולנוכחות. מחפשים בקובץ חשבונות בנק וכתובות כפולים.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[240]] נספח [[2]], עמ' [[153]] עד [[155]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "דיוק",
+        "risk": "שכר או ניכויים שגויים.",
+        "text": "משווים תלוש לחוזה ולדוח נוכחות ומחשבים מחדש.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[36]], עמ' [[334]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות",
+        "risk": "עובד או בונוס לא נרשמו.",
+        "text": "בוחרים מנהלים מחוזים ופרוטוקולים ובודקים שהבונוס נרשם. לוקחים עובדים מרשימת הנוכחות ומחפשים בשכר.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "חתך",
+        "risk": "שכר דצמבר ששולם בינואר לא נרשם.",
+        "text": "בודקים שתשלומי השכר והניכויים של ינואר מופיעים בהוצאות לשלם.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "כל המצגים: אנליטי",
+        "risk": "סך השכר לא הגיוני.",
+        "text": "עובדים כפול שכר ממוצע, מתוקן להעלאות ולגיוסים, מול הספרים.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[520]] סעיף [[5]], עמ' [[360]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "אם השכר מעובד בלשכת שירות, צריך לזכור גם את תקן [[402]].",
+        "tone": "risk"
+       }
+      ]
+     },
+     {
+      "title": "הוצאות והכנסות מימון",
+      "meta": "ריבית, הפרשי שער, רווחי ניירות ערך.",
+      "steps": [
+       "לוקחים את ההלוואות שכבר בדקנו וכופלים בריבית. זה אמור להסביר את רוב המספר."
+      ],
+      "rows": [
+       {
+        "label": "דיוק",
+        "risk": "ריבית שגויה.",
+        "text": "יתרת הלוואה ממוצעת כפול שיעור הריבית בהסכם, מול הספרים.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[36]], עמ' [[334]]. תקן [[520]] סעיף [[12]], עמ' [[361]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות",
+        "risk": "ריבית על הלוואה שלא נרשמה.",
+        "text": "מחפשים בדפי הבנק חיובי ריבית שאין להם הלוואה בספרים.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[330]] סעיף [[54]], עמ' [[300]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "חתך",
+        "risk": "ריבית שנצברה ולא שולמה.",
+        "text": "מחשבים את הימים מהתשלום האחרון עד [[31.12]].",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[500]] סעיף [[36]], עמ' [[334]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "ריבית גבוהה מדי ביחס להלוואות אומרת שאולי יש הלוואה שלא סיפרו עליה.",
+        "tone": "risk"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "נושאים שחוצים את כל הדוחות",
+    "items": [
+     {
+      "title": "צדדים קשורים",
+      "meta": "עסקאות עם בעלים, מנהלים, קרובים וחברות שלהם.",
+      "steps": [
+       "שואלים מי קשור, אבל לא סומכים רק על התשובה.",
+       "קוראים רשימת בעלי מניות, פרוטוקולים ודוחות לרשם, ובונים רשימה משלנו.",
+       "כשעסקה נראית מוזרה, כמו הלוואה בלי ריבית, בודקים מי עומד בצד השני."
+      ],
+      "rows": [
+       {
+        "label": "שלמות: מי קשור",
+        "risk": "יש צד קשור שלא גולה.",
+        "text": "בירור עם ההנהלה, רשימת בעלי מניות, קשרי דירקטורים, פרוטוקולים, ודוחות לרשם החברות ולרשות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[550]] סעיף [[6]], עמ' [[410]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "שלמות: עסקאות",
+        "risk": "עסקה עם צד קשור לא גולתה.",
+        "text": "סוקרים עסקאות גדולות או חריגות, במיוחד מסוף השנה, ואישורי בנקים, הלוואות וערבויות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[550]] סעיפים [[9]], [[10]], עמ' [[410]], [[411]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "התרחשות ודיוק",
+        "risk": "התנאים שונים ממה שנמסר.",
+        "text": "מקבלים אישור ישיר מהצד הקשור על העסקה, הסכום והתנאים, ומידע מבנקים, עורכי דין וערבים.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[550]] סעיף [[12]], עמ' [[411]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "צידוק עסקי",
+        "risk": "העסקה נועדה להסתיר משהו.",
+        "text": "בודקים למה נעשתה, מי הצד השני, ואם התנאים דומים לעסקאות עם אחרים.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[240]] סעיף [[82]], עמ' [[138]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הצגה וגילוי",
+        "risk": "הביאור חסר.",
+        "text": "משווים את הרשימה שלנו לביאור, ומקבלים הצהרה בכתב.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[550]] סעיף [[16]], עמ' [[412]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "הנוהל הכי חשוב הוא שלמות: למצוא את מי שלא סיפרו עליו.",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "אביב [[2022]], שאלה [[6]], וגם סתיו [[2025]], שאלה [[5]]: עסקאות עם צדדים קשורים."
+       }
+      ]
+     },
+     {
+      "title": "פקודות יומן ואומדנים",
+      "meta": "הנהלה יכולה לעקוף כל בקרה. לכן זה חובה בכל ביקורת.",
+      "steps": [
+       "מורידים את כל פקודות היומן לקובץ ומסננים: מי רשם, מתי, סכום עגול, בלי הסבר, אחרי סוף השנה.",
+       "על כל פקודה חריגה מבקשים מסמך ושואלים מי אישר.",
+       "עוברים על כל האומדנים יחד ובודקים אם כולם נוטים לאותו צד."
+      ],
+      "rows": [
+       {
+        "label": "פקודות יומן",
+        "risk": "רישום ידני שמנפח רווח.",
+        "text": "בוחרים פקודות חריגות, במיוחד מסוף התקופה, ומשווים לתימוכין. מבררים עם מי שעוסק בדיווח.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[240]] סעיפים [[76]], [[77]], [[78]], [[79]], עמ' [[136]], [[137]]. תקן [[330]] סעיף [[50]], עמ' [[299]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הטיה באומדנים",
+        "risk": "כל האומדנים נוטים לכיוון אחד.",
+        "text": "בודקים את האומדנים כמכלול, ומשווים את ההנחות של שנה שעברה לתוצאות.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[240]] סעיף [[80]], עמ' [[137]]. תקן [[540]] סעיף [[28]], עמ' [[387]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "עסקאות חריגות",
+        "risk": "עסקה בלי היגיון עסקי.",
+        "text": "מבינים את הצידוק העסקי מול הסכם, פרוטוקול וזהות הצד השני.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[240]] סעיף [[82]], עמ' [[138]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "שלושת אלה חובה גם כשההנהלה נראית ישרה.",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "סתיו [[2025]], שאלה [[4]], נדרש [[4]]: נהלים על פקודות יומן."
+       }
+      ]
+     },
+     {
+      "title": "אירועים אחרי המאזן ועסק חי",
+      "meta": "מה קרה מ־[[1.1]] עד החתימה, והאם החברה תשרוד.",
+      "steps": [
+       "ביום החתימה מדברים שוב עם ההנהלה ושואלים מה חדש.",
+       "קוראים פרוטוקולים ודוחות של ינואר עד מרץ.",
+       "אם יש הפסדים או בעיית מזומן, מבקשים תחזית תזרים ובודקים אם יש מי שיממן."
+      ],
+      "rows": [
+       {
+        "label": "אירועים: שלמות",
+        "risk": "קרה משהו ולא טופל בדוחות.",
+        "text": "הבנת הנוהל של ההנהלה, בירורים, קריאת פרוטוקולים ודוחות ביניים, והצהרה בכתב. עד תאריך דוח המבקר.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[560]] סעיפים [[7]], [[9]], עמ' [[417]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "עסק חי: תזרים",
+        "risk": "התחזית אופטימית.",
+        "text": "בודקים את תחזית התזרים ואת ההנחות שלה מול ביצועי עבר.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[570]] סעיף [[13]], עמ' [[428]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "עסק חי: מימון",
+        "risk": "אין מי שיממן.",
+        "text": "קוראים הסכמי הלוואה ואמות מידה, ובודקים שהבעלים או הבנק מסוגלים ומחויבים לתמוך.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[570]] סעיף [[13]], עמ' [[428]]",
+          "kind": "book"
+         }
+        ]
+       },
+       {
+        "label": "הצגה וגילוי",
+        "risk": "הספקות לא גולו.",
+        "text": "משווים את הביאור למה שמצאנו, ומחליטים על ההשפעה על הדוח.",
+        "refs": [
+         {
+          "text": "כתוב בספר: תקן [[570]] סעיף [[17]], עמ' [[429]]",
+          "kind": "book"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "מכתב תמיכה מבעל השליטה שווה רק אם יש לו כסף לעמוד בו ([[570]] סעיף [[13.8]]).",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "אביב [[2025]], שאלה [[4]]: עסק חי ותחזית תזרים."
+       }
+      ]
+     },
+     {
+      "title": "דוח תזרים מזומנים",
+      "meta": "מיון של כל הכסף שנכנס ויצא: שוטף, השקעה, מימון.",
+      "steps": [
+       "לא סופרים כסף מחדש. לוקחים את המאזן והרווח שכבר בדקנו ובודקים שהתזרים נבנה מהם נכון."
+      ],
+      "rows": [
+       {
+        "label": "דיוק והערכה",
+        "risk": "נוסחה שגויה בקובץ.",
+        "text": "בודקים את המערכת והנוסחאות שבונות את הדוח ומחשבים מחדש.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[500]] סעיף [[36]], עמ' [[334]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "התרחשות, שלמות וחתך",
+        "risk": "הדוח לא מתאים לדוחות האחרים.",
+        "text": "משווים כל שורה למאזן, לרווח והפסד, לביאורים ולהנהלת החשבונות.",
+        "refs": [
+         {
+          "text": "בספר יש רק את הטכניקה: תקן [[330]] סעיף [[50]], עמ' [[299]]",
+          "kind": "tech"
+         }
+        ]
+       },
+       {
+        "label": "מיון",
+        "risk": "פעולה בפעילות הלא נכונה.",
+        "text": "בודקים סיווג לשוטפת, השקעה ומימון, ושהמזומנים עומדים בהגדרה.",
+        "refs": [
+         {
+          "text": "לא כתוב בספר, צריך לזכור",
+          "kind": "none"
+         }
+        ]
+       },
+       {
+        "label": "מיון: קיזוז",
+        "risk": "תקבולים ותשלומים הוצגו נטו בלי הצדקה.",
+        "text": "בודקים כל סכום שהוצג נטו מול דרישות התקן.",
+        "refs": [
+         {
+          "text": "לא כתוב בספר, צריך לזכור",
+          "kind": "none"
+         }
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "label": "לזכור:",
+        "text": "קיטון בלקוחות מגדיל את התזרים, וגידול במלאי מקטין אותו.",
+        "tone": "risk"
+       },
+       {
+        "label": "במבחן:",
+        "text": "אביב [[2025]], שאלה [[2]]: דוח על תזרימי המזומנים."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "warn": {
+  "summary": "מותר לסמן בספר הבחינה רק לפי ההוראות של המועצה: בלשוניות כותבים רק את מספר התקן. כל תוספת כתיבה בספר עלולה לפסול אותו.",
+  "more": [
+   "לכן את הנהלים עצמם לא כותבים בספר. מסמנים את המקום, וזוכרים מה מחפשים שם.",
+   "לא מצאתי בהוראות אמירה ברורה על מרקר. לפני שמסמנים במרקר בספר שנכנסים איתו לבחינה, כדאי לבדוק מול המועצה."
+  ],
+  "tone": "risk"
+ },
+ "top": {
+  "cols": [
+   {
+    "label": "תקן"
+   },
+   {
+    "label": "עמוד"
+   },
+   {
+    "label": "למה"
+   }
+  ],
+  "rows": [
+   {
+    "cells": [
+     {
+      "v": "[[240]]",
+      "sub": "נספח [[2]]"
+     },
+     "[[153]] עד [[155]]",
+     "נספח [[2]]: נהלים מוכנים להכנסות, מלאי ושכר"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[330]]",
+      "sub": "סעיף [[54]]"
+     },
+     "[[300]]",
+     "הכיוון: קיום מול שלמות, ותשלומים אחרי המאזן"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[13]]"
+     },
+     "[[337]]",
+     "מדגם לשני הכיוונים: שלמות וקיום"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[14]]"
+     },
+     "[[338]]",
+     "נהלי חתך בספירה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[20]]"
+     },
+     "[[338]]",
+     "איך מאתרים תביעות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[22]]"
+     },
+     "[[339]]",
+     "ההנהלה מכינה מכתב, המבקר שולח"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[14]]"
+     },
+     "[[349]]",
+     "לקוחות: מוכיח קיום וחתך, לא הערכה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[16]]"
+     },
+     "[[349]]",
+     "ספקים: לשלוח גם כשהיתרה אפס"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[33]]"
+     },
+     "[[352]]",
+     "מה הם הנהלים החלופיים ללקוחות ולספקים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[12]]"
+     },
+     "[[384]]",
+     "ארבעת שלבי הבדיקה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[21]]"
+     },
+     "[[385]]",
+     "אומדן קודם מול תוצאה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[24]]"
+     },
+     "[[386]]",
+     "אירועים אחרי המאזן"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[39]]"
+     },
+     "[[400]]",
+     "הנחות משמעותיות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[550]]",
+      "sub": "סעיף [[6]]"
+     },
+     "[[410]]",
+     "איך מוצאים צדדים קשורים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[550]]",
+      "sub": "סעיף [[9]]"
+     },
+     "[[410]]",
+     "איך מוצאים עסקאות איתם"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[570]]",
+      "sub": "סעיף [[13]]"
+     },
+     "[[428]]",
+     "[[11]] נהלים לעסק חי"
+    ]
+   }
+  ]
+ },
+ "full": {
+  "cols": [
+   {
+    "label": "תקן"
+   },
+   {
+    "label": "עמוד"
+   },
+   {
+    "label": "מה כתוב שם"
+   }
+  ],
+  "rows": [
+   {
+    "cells": [
+     {
+      "v": "[[240]]",
+      "sub": "סעיף [[60]]"
+     },
+     "[[132]]",
+     "הנחת תרמית בהכנסות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[240]]",
+      "sub": "סעיף [[76]]"
+     },
+     "[[136]]",
+     "שלושת הנהלים שתמיד חובה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[240]]",
+      "sub": "סעיף [[77]]"
+     },
+     "[[136]]",
+     "פקודות יומן: מה עושים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[240]]",
+      "sub": "סעיף [[78]]"
+     },
+     "[[136]]",
+     "סימנים לפקודה חשודה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[240]]",
+      "sub": "סעיף [[79]]"
+     },
+     "[[137]]",
+     "עיתוי הבדיקה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[240]]",
+      "sub": "סעיף [[80]]"
+     },
+     "[[137]]",
+     "הטיה באומדנים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[240]]",
+      "sub": "סעיף [[82]]"
+     },
+     "[[138]]",
+     "צידוק עסקי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[240]]",
+      "sub": "נספח [[2]]"
+     },
+     "[[153]] עד [[155]]",
+     "נספח [[2]]: נהלים מוכנים להכנסות, מלאי ושכר"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[330]]",
+      "sub": "סעיף [[49]]"
+     },
+     "[[299]]",
+     "תמיד מבססים לכל סעיף מהותי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[330]]",
+      "sub": "סעיף [[50]]"
+     },
+     "[[299]]",
+     "התאמה לספרים ופקודות יומן"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[330]]",
+      "sub": "סעיף [[51]]"
+     },
+     "[[299]]",
+     "סיכון משמעותי, דוגמת אישור תנאי מכירה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[330]]",
+      "sub": "סעיף [[52]]"
+     },
+     "[[299]]",
+     "מבססים בלבד: חייב בדיקת פרטים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[330]]",
+      "sub": "סעיף [[54]]"
+     },
+     "[[300]]",
+     "הכיוון: קיום מול שלמות, ותשלומים אחרי המאזן"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[330]]",
+      "sub": "סעיף [[56]]"
+     },
+     "[[301]]",
+     "בדיקה בביניים: להשלים עד סוף השנה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[11]]"
+     },
+     "[[329]]",
+     "מידע שהחברה הפיקה: לבדוק שהוא שלם ומדויק"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[17]]"
+     },
+     "[[330]]",
+     "רשימת כל המצגים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[26]]"
+     },
+     "[[332]]",
+     "בדיקת מסמכים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[28]]"
+     },
+     "[[333]]",
+     "בדיקת נכס: קיום, לא בעלות ולא שווי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[29]]"
+     },
+     "[[333]]",
+     "תצפית"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[30]]"
+     },
+     "[[333]]",
+     "בירורים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[32]]"
+     },
+     "[[333]]",
+     "בירור לבד לא מספיק"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[33]]"
+     },
+     "[[333]]",
+     "איך בודקים כוונת הנהלה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[35]]"
+     },
+     "[[334]]",
+     "אישורים מצד שלישי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[36]]"
+     },
+     "[[334]]",
+     "חישוב מחדש"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[37]]"
+     },
+     "[[334]]",
+     "ביצוע מחדש, כולל דוגמת גיול חייבים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[500]]",
+      "sub": "סעיף [[38]]"
+     },
+     "[[334]]",
+     "נוהל אנליטי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[5]]"
+     },
+     "[[336]]",
+     "נוכחות בספירה כשהמלאי מהותי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[6]]"
+     },
+     "[[337]]",
+     "לא הגענו לספירה: ספירה חלופית ובדיקת התנועות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[7]]"
+     },
+     "[[337]]",
+     "נוכחות לא מעשית: נהלים חלופיים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[9]]"
+     },
+     "[[337]]",
+     "פיקוח וספירות מדגמיות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[12]]"
+     },
+     "[[337]]",
+     "מלאי איטי, פגום, משגור, חתך"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[13]]"
+     },
+     "[[337]]",
+     "מדגם לשני הכיוונים: שלמות וקיום"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[14]]"
+     },
+     "[[338]]",
+     "נהלי חתך בספירה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[15]]"
+     },
+     "[[338]]",
+     "ספירה בתאריך אחר"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[17]]"
+     },
+     "[[338]]",
+     "הרשימה הסופית מול הספירה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[18]]"
+     },
+     "[[338]]",
+     "מלאי אצל צד שלישי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[20]]"
+     },
+     "[[338]]",
+     "איך מאתרים תביעות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[21]]"
+     },
+     "[[339]]",
+     "פנייה ישירה ליועץ המשפטי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[22]]"
+     },
+     "[[339]]",
+     "ההנהלה מכינה מכתב, המבקר שולח"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[23]]"
+     },
+     "[[339]]",
+     "עדכון עד תאריך הדוח"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[24]]"
+     },
+     "[[339]]",
+     "פגישה עם היועץ המשפטי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[25]]"
+     },
+     "[[339]]",
+     "ההנהלה מסרבת: הגבלה בהיקף"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[25]]א"
+     },
+     "[[339]]",
+     "הצהרה בכתב על תביעות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[27]]"
+     },
+     "[[339]]",
+     "יכולת וכוונה להחזיק השקעה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[28]]"
+     },
+     "[[340]]",
+     "דוחות החברה המושקעת ושערי שוק"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[501]]",
+      "sub": "סעיף [[29]]"
+     },
+     "[[340]]",
+     "ירידת ערך השקעה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[6]]"
+     },
+     "[[347]]",
+     "למי שולחים: בנקים, לקוחות, מלאי, הלוואות, ספקים, רשויות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[11]]"
+     },
+     "[[349]]",
+     "הלוואה ישנה: מתי מספיק לבדוק תשלומים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[14]]"
+     },
+     "[[349]]",
+     "לקוחות: מוכיח קיום וחתך, לא הערכה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[15]]"
+     },
+     "[[349]]",
+     "משגור: קיום וזכויות, לא הערכה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[16]]"
+     },
+     "[[349]]",
+     "ספקים: לשלוח גם כשהיתרה אפס"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[24]]"
+     },
+     "[[350]]",
+     "ארבעת התנאים לאישור שלילי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[29]]"
+     },
+     "[[351]]",
+     "אישור על ויתור מאמות מידה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[31]]"
+     },
+     "[[351]]",
+     "המבקר שולט במשלוח ובתשובות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[32]]"
+     },
+     "[[352]]",
+     "לא ענו: נהלים חלופיים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[505]]",
+      "sub": "סעיף [[33]]"
+     },
+     "[[352]]",
+     "מה הם הנהלים החלופיים ללקוחות ולספקים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[520]]",
+      "sub": "סעיף [[4]]"
+     },
+     "[[360]]",
+     "השוואה לשנה קודמת, תקציב, ענף"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[520]]",
+      "sub": "סעיף [[5]]"
+     },
+     "[[360]]",
+     "יחסים: רווח גולמי, שכר לעובד"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[520]]",
+      "sub": "סעיף [[12]]"
+     },
+     "[[361]]",
+     "מה בודקים לפני שסומכים על אנליטי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[520]]",
+      "sub": "סעיף [[15]]"
+     },
+     "[[362]]",
+     "מתי אנליטי לא מספיק: מלאי מהותי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[520]]",
+      "sub": "סעיף [[17]]"
+     },
+     "[[363]]",
+     "פער חריג: הסבר וראיה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[7]]"
+     },
+     "[[383]]",
+     "אומדן שגרתי, כמו פחת"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[11]]"
+     },
+     "[[383]]",
+     "שלוש הדרכים לבדוק אומדן"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[12]]"
+     },
+     "[[384]]",
+     "ארבעת שלבי הבדיקה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[13]]"
+     },
+     "[[384]]",
+     "נתונים שלמים, דוגמת אחריות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[14]]"
+     },
+     "[[384]]",
+     "מלאי מיושן ותביעות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[15]]"
+     },
+     "[[384]]",
+     "גיול חייבים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[16]]"
+     },
+     "[[384]]",
+     "נאותות ההנחות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[17]]"
+     },
+     "[[384]]",
+     "סבירות ועקביות ההנחות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[18]]"
+     },
+     "[[385]]",
+     "מומחה, דוגמת מהנדס"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[20]]"
+     },
+     "[[385]]",
+     "בדיקת החישוב"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[21]]"
+     },
+     "[[385]]",
+     "אומדן קודם מול תוצאה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[23]]"
+     },
+     "[[385]]",
+     "אומדן בלתי תלוי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[24]]"
+     },
+     "[[386]]",
+     "אירועים אחרי המאזן"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[540]]",
+      "sub": "סעיף [[28]]"
+     },
+     "[[387]]",
+     "כל האומדנים מוטים לכיוון אחד"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[20]]"
+     },
+     "[[395]]",
+     "מחיר שוק מול מודל"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[27]]"
+     },
+     "[[396]]",
+     "עקביות השיטה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[35]]"
+     },
+     "[[398]]",
+     "ציטוט בשוק פעיל: הראיה הטובה ביותר"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[36]]"
+     },
+     "[[398]]",
+     "בחינת הנכס עצמו"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[39]]"
+     },
+     "[[400]]",
+     "הנחות משמעותיות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[45]]"
+     },
+     "[[401]]",
+     "ניתוח רגישות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[47]]"
+     },
+     "[[401]]",
+     "עקביות ההנחות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[49]]"
+     },
+     "[[401]]",
+     "נאותות המודל"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[51]]"
+     },
+     "[[402]]",
+     "נתונים מדויקים ושלמים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[52]]"
+     },
+     "[[402]]",
+     "אומדן בלתי תלוי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[53]]"
+     },
+     "[[402]]",
+     "אירועים אחרי המאזן"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[54]]"
+     },
+     "[[402]]",
+     "מכירת הנכס אחרי המאזן"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[545]]",
+      "sub": "סעיף [[56]]"
+     },
+     "[[403]]",
+     "גילוי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[550]]",
+      "sub": "סעיף [[6]]"
+     },
+     "[[410]]",
+     "איך מוצאים צדדים קשורים"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[550]]",
+      "sub": "סעיף [[9]]"
+     },
+     "[[410]]",
+     "איך מוצאים עסקאות איתם"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[550]]",
+      "sub": "סעיף [[10]]"
+     },
+     "[[411]]",
+     "סימנים לעסקה חריגה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[550]]",
+      "sub": "סעיף [[12]]"
+     },
+     "[[411]]",
+     "בדיקת עסקה שזוהתה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[550]]",
+      "sub": "סעיף [[16]]"
+     },
+     "[[412]]",
+     "הצהרה בכתב"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[560]]",
+      "sub": "סעיף [[7]]"
+     },
+     "[[417]]",
+     "ארבעת הנהלים עד תאריך הדוח"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[560]]",
+      "sub": "סעיף [[9]]"
+     },
+     "[[417]]",
+     "הצהרה בכתב"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[570]]",
+      "sub": "סעיף [[13]]"
+     },
+     "[[428]]",
+     "[[11]] נהלים לעסק חי"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[570]]",
+      "sub": "סעיף [[17]]"
+     },
+     "[[429]]",
+     "הגילוי הנדרש"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[620]]",
+      "sub": "סעיף [[8]]"
+     },
+     "[[489]]",
+     "כישורי המומחה"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[620]]",
+      "sub": "סעיף [[9]]"
+     },
+     "[[489]]",
+     "אובייקטיביות"
+    ]
+   },
+   {
+    "cells": [
+     {
+      "v": "[[620]]",
+      "sub": "סעיף [[12]]"
+     },
+     "[[490]]",
+     "נאותות עבודתו"
+    ]
+   }
+  ]
+ },
+ "answer": {
+  "summary": "תבנית לתשובה: בוחרים [מדגם] מתוך [רשימה], ומשווים ל[מסמך], כדי לוודא ש[המצג].",
+  "more": [
+   "לקוחות, קיום: נבחר מדגם לקוחות מרשימת היתרות ל־[[31.12]] ונשלח להם ישירות בקשת אישור יתרה, כדי לוודא שהחוב קיים.",
+   "ספקים, שלמות: נבחר מדגם תשלומים מדפי הבנק של ינואר ופברואר ונשווה לחשבוניות, כדי לוודא שחוב של דצמבר נרשם.",
+   "מלאי, הערכה: נבחר מדגם פריטים מרשימת המלאי ונשווה את העלות למחיר בחשבוניות מכירה אחרי המאזן, כדי לוודא שהמלאי לא מוצג מעל שווי המימוש.",
+   "\"נבדוק את הלקוחות\" הוא לא נוהל. חסרים בו המדגם, המסמך והמצג."
+  ]
+ },
+ "exam": [
+  {
+   "title": "מלאי",
+   "detail": "אביב [[2022]], שאלה [[7]]: מלאי."
+  },
+  {
+   "title": "רכוש קבוע",
+   "detail": "סתיו [[2025]], שאלה [[2]]: רכוש קבוע ונכסים בלתי מוחשיים, לפי מצגים."
+  },
+  {
+   "title": "נכסים בלתי מוחשיים ופיתוח",
+   "detail": "סתיו [[2025]], שאלות [[2]] ו־[[4]]: נכסים בלתי מוחשיים, לפי מצגים."
+  },
+  {
+   "title": "מוניטין",
+   "detail": "סתיו [[2025]], שאלה [[2]], נדרש [[2]]: ירידת ערך מוניטין."
+  },
+  {
+   "title": "נדל\"ן להשקעה",
+   "detail": "אביב [[2023]], שאלה [[3]]: עניין מפתח בנדל\"ן להשקעה."
+  },
+  {
+   "title": "התחייבויות לעובדים",
+   "detail": "אביב [[2024]], שאלה [[2]]: התחייבויות לעובדים."
+  },
+  {
+   "title": "הכנסות",
+   "detail": "אביב [[2023]], שאלה [[1]]: הכנסות ממכירות."
+  },
+  {
+   "title": "הכנסות מפרויקטים",
+   "detail": "אביב [[2023]], שאלה [[1]]: הכנסות מפרויקטים."
+  },
+  {
+   "title": "הוצאות הנהלה, מכירה וכלליות",
+   "detail": "אביב [[2022]], שאלה [[6]]: תשלום למתווך."
+  },
+  {
+   "title": "צדדים קשורים",
+   "detail": "אביב [[2022]], שאלה [[6]], וגם סתיו [[2025]], שאלה [[5]]: עסקאות עם צדדים קשורים."
+  },
+  {
+   "title": "פקודות יומן ואומדנים",
+   "detail": "סתיו [[2025]], שאלה [[4]], נדרש [[4]]: נהלים על פקודות יומן."
+  },
+  {
+   "title": "אירועים אחרי המאזן ועסק חי",
+   "detail": "אביב [[2025]], שאלה [[4]]: עסק חי ותחזית תזרים."
+  },
+  {
+   "title": "דוח תזרים מזומנים",
+   "detail": "אביב [[2025]], שאלה [[2]]: דוח על תזרימי המזומנים."
+  }
+ ],
+ "sources": "תקני ביקורת [[240]], [[330]], [[500]], [[501]], [[505]], [[520]], [[540]], [[545]], [[550]], [[560]], [[570]], [[620]], ופתרונות המועצה מאביב [[2022]] עד סתיו [[2025]]. נוהל שמסומן \"לא כתוב בספר\" הוא מהמקובל בעבודת ביקורת."
+}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="site-menu.js" defer></script>
+</body>
+</html>
